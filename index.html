@@ -136,7 +136,8 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:24px 16px;font
   <section id="v-vendor" class="vp" hidden></section>
   <section id="v-schedule" hidden></section>
 </div></main>
-<footer>2026 耶YEAH!市集 ReNEW! · 攤位地圖雛形</footer>
+<footer>2026 耶YEAH!市集 ReNEW! · 攤位地圖<span id="views"></span></footer>
+<script data-goatcounter="https://yeshuayeah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
 <script src="rough.js"></script>
 <script>
@@ -374,6 +375,9 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
 new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(route==='map'||route==='vendor')render()});
 redraw();
+/* page-view counter (GoatCounter) */
+if(location.hostname.endsWith('github.io'))fetch('https://yeshuayeah.goatcounter.com/counter/'+encodeURIComponent(location.pathname)+'.json')
+  .then(r=>r.ok?r.json():null).then(d=>{if(d&&d.count)document.getElementById('views').textContent=` · 已有 ${String(d.count).replace(/[^0-9,]/g,'')} 人次瀏覽`}).catch(()=>{});
 }
 </script>
 </body>
