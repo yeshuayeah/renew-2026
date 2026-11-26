@@ -157,6 +157,59 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:4px 16px 30px}
 footer img{width:84px;margin:0 auto 6px}
 @media(max-width:600px){.sheet{margin:10px;border-radius:24px}}
 
+
+/* ---------- 回到最上面：探頭小人物 ---------- */
+#cats{position:sticky;top:70px;z-index:4;background:var(--card);margin:0 -4px 4px;padding:8px 4px 10px}
+.totop{position:fixed;right:max(14px,calc(50% - 480px + 14px));bottom:0;z-index:20;width:92px;height:118px;border:0;background:none;padding:0;cursor:pointer;
+  transform:translateY(110%);transition:transform .45s cubic-bezier(.3,1.5,.5,1);-webkit-tap-highlight-color:transparent}
+.totop.on{transform:translateY(22%)}
+.totop:hover,.totop:focus-visible{transform:translateY(8%)}
+.totop img{width:88px;margin:0 auto;filter:drop-shadow(0 3px 0 rgba(62,58,57,.12))}
+.totop.on img{animation:peek 2.8s ease-in-out infinite}
+.totop .say{position:absolute;left:50%;bottom:calc(100% - 16px);translate:-50% 0;white-space:nowrap;font:700 13px/1 var(--font);color:var(--ink);background:var(--paper);
+  border:1.5px solid var(--line-2);padding:7px 11px;border-radius:999px;opacity:0;transition:opacity .25s .2s}
+.totop .say::after{content:"";position:absolute;left:50%;top:100%;translate:-50% -1px;border:6px solid transparent;border-top-color:var(--line-2)}
+.totop.on .say{opacity:1}
+.totop.jump img{animation:jump .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes peek{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-3px)}}
+@keyframes jump{0%{transform:translateY(0) scale(1)}30%{transform:translateY(8px) scale(1.08,.9)}70%{transform:translateY(-34px) scale(.95,1.05)}100%{transform:translateY(-120px)}}
+@media(max-width:600px){.totop{width:78px;height:100px;right:auto;left:14px}.totop img{width:74px}}
+@media(prefers-reduced-motion:reduce){.totop,.totop img{animation:none!important;transition:none}}
+
+/* ---------- 倒數／進行中 ---------- */
+.count{display:inline-flex;align-items:center;gap:10px;margin:12px auto 2px;padding:6px 18px 6px 6px;border-radius:999px;background:var(--butter);font-size:15px;color:var(--ink);text-decoration:none}
+.count img{width:36px;height:36px;object-fit:contain}
+.count b{font-size:22px;font-weight:900;margin:0 2px;font-variant-numeric:tabular-nums}
+.count.live{background:#fee0ec}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--coral);flex:none;margin-left:8px;box-shadow:0 0 0 0 rgba(240,96,96,.6);animation:live 1.6s infinite}
+@keyframes live{70%{box-shadow:0 0 0 10px rgba(240,96,96,0)}100%{box-shadow:0 0 0 0 rgba(240,96,96,0)}}
+.nowbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 16px;border-radius:18px;background:#fee0ec;margin:0 0 16px;font-size:15px}
+.nowbar .dot{margin:0}
+.nowbar b{font-size:17px}
+.nowbar small{color:var(--mute);font-size:14px}
+.nowline{position:absolute;left:-6px;right:-2px;height:0;border-top:2.5px solid var(--coral);z-index:3;pointer-events:none}
+.nowline::before{content:"";position:absolute;left:-4px;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--coral)}
+.blk.now{box-shadow:0 0 0 2.5px var(--coral);z-index:2}
+.tcol span.nowt{right:0;z-index:3;background:var(--coral);color:var(--ink-deep);font-size:12px;padding:1px 6px;border-radius:999px}
+/* ---------- 收藏回饋 ---------- */
+.heart{position:relative}
+.heart.pop svg{animation:hp .5s cubic-bezier(.3,1.6,.5,1)}
+.heart.pop::after{content:"";position:absolute;inset:6px;border-radius:50%;border:3px solid var(--coral);animation:ring .55s ease-out forwards;pointer-events:none}
+@keyframes hp{0%{transform:scale(.5)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(1.6);opacity:0}}
+.btn.pop{animation:sq .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes sq{0%{transform:scale(.9)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.chip.bump{animation:sq .5s cubic-bezier(.3,1.6,.5,1)}
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:28px;z-index:30;display:flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;border-radius:999px;background:var(--paper);border:1.5px solid var(--line-2);
+  box-shadow:0 6px 20px rgba(62,58,57,.12);font-weight:700;font-size:15px;white-space:nowrap;translate:-50% 0;transform:translateY(180%);opacity:0;transition:transform .4s cubic-bezier(.3,1.4,.5,1),opacity .25s}
+.toast.on{transform:none;opacity:1}
+.toast img{width:46px;height:42px;object-fit:contain}
+.toast.on img{animation:tj .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tj{0%{transform:translateY(10px) scale(.7)}60%{transform:translateY(-8px) scale(1.1)}100%{transform:none}}
+@media(max-width:600px){.toast{bottom:104px}}
+@media(prefers-reduced-motion:reduce){.dot,.heart.pop svg,.heart.pop::after,.btn.pop,.chip.bump,.toast img{animation:none!important}}
+
 @keyframes inR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 @keyframes inL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
 @keyframes inF{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -178,6 +231,7 @@ footer img{width:84px;margin:0 auto 6px}
   </div>
   <h1 class="vh-only">2026 耶YEAH!市集 ReNEW!</h1>
   <div class="meta"><span><b>日期</b>12/12（六）– 12/13（日）</span><span><b>時間</b>待公布</span><span><b>地點</b>台塑王氏昆仲公園</span></div>
+  <a class="count" id="count" href="#schedule" hidden></a>
 </div></header>
 <nav><div class="wrap">
   <a class="tab" href="#brands" id="t-brands">攤商</a>
@@ -202,6 +256,8 @@ footer img{width:84px;margin:0 auto 6px}
 </div></main>
 <footer><img src="images/logo-yeah-market.png" alt="耶YEAH!市集">2026 耶YEAH!市集 ReNEW!<span id="views"></span></footer>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"><img alt="" src="images/char-pink-sparkle.png"><span></span></div>
+<button class="totop" id="totop" type="button" aria-label="回到最上面" tabindex="-1"><span class="say">回到最上面！</span><img src="images/char-sky-notes.png" alt=""></button>
 <script data-goatcounter="https://yeshuayeah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
 <script>
@@ -242,7 +298,16 @@ const byId=id=>V.find(v=>v.id.toLowerCase()===String(id).toLowerCase());
 const FAC=[{t:'入口',x:985,y:560},{t:'洗手間',x:778,y:953},{t:'服務台',x:585,y:640},{t:'主舞台',x:388,y:887},{t:'站立飲食區',x:442,y:440},{t:'好食光餐車',x:799,y:831},{t:'祝福牆',x:530,y:515},{t:'微光降生',x:470,y:716}];
 let favs=[];try{favs=JSON.parse(localStorage.getItem('yeah-favs')||'[]')}catch(e){}
 const isFav=id=>favs.includes(id);
-function toggleFav(id){favs=isFav(id)?favs.filter(x=>x!==id):[...favs,id];try{localStorage.setItem('yeah-favs',JSON.stringify(favs))}catch(e){}render()}
+let popId=null;
+function toggleFav(id){const add=!isFav(id);favs=add?[...favs,id]:favs.filter(x=>x!==id);try{localStorage.setItem('yeah-favs',JSON.stringify(favs))}catch(e){}
+  const v=byId(id);popId=add?id:null;render();
+  if(add){document.querySelectorAll(`[data-f="${id}"]`).forEach(b=>b.classList.add('pop'));document.querySelector('[data-c="我的最愛"]')?.classList.add('bump');
+    toast('char-pink-sparkle.png',`已把「${v.name}」加入最愛！`)}
+  else toast('char-peach.png',`已取消收藏「${v.name}」`)}
+/* ---------- toast ---------- */
+let toastT=0;
+function toast(img,msg){const t=document.getElementById('toast');t.querySelector('img').src=IMG+img;t.querySelector('span').textContent=msg;
+  t.classList.remove('on');void t.offsetWidth;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
 
 /* ---------- small pieces ---------- */
 const HEART='M50 84 C10 58 12 22 34 20 C44 19 50 28 50 34 C50 28 56 19 66 20 C88 22 90 58 50 84 Z';
@@ -336,7 +401,7 @@ function vendorView(v){
   <div class="gal">${GAL[v.cat].map(g=>`<div style="--t:${CTINT[v.cat]}"><img src="${IMG+g}" alt="" loading="lazy"></div>`).join('')}</div>
   <p class="note">＊攤商照片示意</p>
   <p>${esc(v.desc)}</p>
-  <div class="row"><button class="btn f" type="button" data-f="${v.id}" aria-pressed="${f}">${f?'♥ 已加入最愛':'♡ 加入我的最愛'}</button><a class="btn" href="${esc(v.ig)}" target="_blank" rel="noopener">Instagram ↗</a></div>
+  <div class="row"><button class="btn f" type="button" data-f="${v.id}" aria-pressed="${f}">${f?'♥ 已加入最愛':'♡ 加入我的最愛'}</button><button class="btn" type="button" data-share="${v.id}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>分享這攤</button><a class="btn" href="${esc(v.ig)}" target="_blank" rel="noopener">Instagram ↗</a></div>
   <h3>攤位位置</h3>
   <div class="mapbox"><svg id="mini" class="pan" viewBox="${fit(z,150).join(' ')}" role="img" aria-label="${esc(v.name)} 位於 ${v.id}"></svg><div class="tools"><button class="btn z" type="button" data-zin="mini" aria-label="放大">＋</button><button class="btn z" type="button" data-zout="mini" aria-label="縮小">－</button></div></div>
   <p class="hint">可以拖曳地圖看看周邊。</p>
@@ -353,15 +418,51 @@ const RECUR=[['13:00','13:30'],['15:00','15:30'],['17:00','17:30']];
 const mins=t=>{const [a,b]=t.split(':');return +a*60+ +b};
 function scheduleView(){
   const H=(S1-S0)*PX;let hours='';for(let m=S0;m<=S1;m+=60)hours+=`<span style="top:${(m-S0)*PX}px">${String(m/60).padStart(2,'0')}:00</span>`;
-  const col=d=>{let lines='';for(let m=S0;m<=S1;m+=60)lines+=`<div class="hl" style="top:${(m-S0)*PX}px"></div>`;
-    const blk=d.items.map((it,i)=>{const a=mins(it[0]),b=mins(it[1]);return `<div class="blk ${i%2?'p':'g'}" style="top:${(a-S0)*PX}px;height:${(b-a)*PX-4}px"><span class="tm">${it[0]}–${it[1]}</span><b>${esc(it[2])}</b><i>${esc(it[3])}</i></div>`}).join('');
-    const rec=RECUR.map(r=>{const a=mins(r[0]),b=mins(r[1]);return `<div class="blk r" style="top:${(a-S0)*PX}px;height:${(b-a)*PX-4}px"><div class="pill"><em>${r[0]}–${r[1]}</em><b>聖誕老人巡場</b><i>發糖果・合照</i></div></div>`}).join('');
-    return `<div class="col" style="height:${H}px">${lines}${blk}${rec}</div>`};
-  document.getElementById('v-schedule').innerHTML=`<div class="sch-h"><img src="${IMG}char-sky-notes.png" alt=""><h2>主舞台節目時刻表</h2></div>
+  const st=status(),live=st.k==='live'?st:null;
+  const col=(d,di)=>{let lines='';for(let m=S0;m<=S1;m+=60)lines+=`<div class="hl" style="top:${(m-S0)*PX}px"></div>`;
+    const blk=d.items.map((it,i)=>{const a=mins(it[0]),b=mins(it[1]);const now=live&&live.di===di&&live.m>=a&&live.m<b;return `<div class="blk ${i%2?'p':'g'}${now?' now':''}" style="top:${(a-S0)*PX}px;height:${(b-a)*PX-4}px"><span class="tm">${it[0]}–${it[1]}</span><b>${esc(it[2])}</b><i>${esc(it[3])}</i></div>`}).join('');
+    const rec=RECUR.map(r=>{const a=mins(r[0]),b=mins(r[1]);const now=live&&live.di===di&&live.m>=a&&live.m<b;return `<div class="blk r${now?' now':''}" style="top:${(a-S0)*PX}px;height:${(b-a)*PX-4}px"><div class="pill"><em>${r[0]}–${r[1]}</em><b>聖誕老人巡場</b><i>發糖果・合照</i></div></div>`}).join('');
+    const nl=live&&live.di===di?`<div class="nowline" style="top:${(live.m-S0)*PX}px"></div>`:'';
+    return `<div class="col" style="height:${H}px">${lines}${blk}${rec}${nl}</div>`};
+  let bar='';
+  if(live){const {cur,next}=nowItem(live.di,live.m);bar=`<div class="nowbar"><span class="dot"></span><b>${cur?'現在：'+esc(cur.t):'中場休息中'}</b>${cur?`<small>${esc(cur.s)}・到 ${hm(cur.b)}</small>`:''}${next?`<small>接下來 ${hm(next.a)}　${esc(next.t)}</small>`:''}</div>`}
+  else if(st.k==='before'){const dd=Math.ceil(st.left/864e5);bar=`<div class="nowbar" style="background:var(--butter)"><b>還有 ${dd} 天開幕</b><small>活動當天這裡會即時標出正在進行的節目</small></div>`}
+  document.getElementById('v-schedule').innerHTML=`<div class="sch-h"><img src="${IMG}char-sky-notes.png" alt=""><h2>主舞台節目時刻表</h2></div>${bar}
   <div class="sch"><div></div>${DAYS.map(d=>`<div class="dh">${d.d}<small>${d.w}</small></div>`).join('')}
-  <div class="tcol" style="height:${H}px">${hours}</div>${DAYS.map(col).join('')}</div>
+  <div class="tcol" style="height:${H}px">${hours}${live?`<span class="nowt" style="top:${(live.m-S0)*PX}px">${hm(live.m)}</span>`:''}</div>${DAYS.map((d,i)=>col(d,i)).join('')}</div>
   <div class="sch-foot"><a class="btn k" href="#map" data-ping="3">主舞台在哪裡？看地圖 →</a></div>`;
 }
+
+/* ---------- 分享攤商 ---------- */
+async function shareVendor(v){
+  const url=location.origin+location.pathname+'#v-'+v.id.toLowerCase(),title=`${v.name}｜2026 耶YEAH!市集`,text=`${v.name}（攤位 ${v.id}）在 12/12–12/13 耶YEAH!市集，一起去逛！`;
+  if(navigator.share){try{await navigator.share({title,text,url});return}catch(e){if(e.name==='AbortError')return}}
+  let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){
+    const t=document.createElement('textarea');t.value=url;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(_){}t.remove()}
+  toast('char-lavender-notes.png',ok?'連結已複製，貼給朋友吧！':'請手動複製網址列的連結')}
+
+/* ---------- 倒數與正在進行 ----------
+   時間以台灣時間計算。正式營業時間公布後改 OPEN / CLOSE 即可。
+   預覽用：網址加 ?now=2026-12-12T12:40 可以模擬當下時間。 */
+const OPEN='11:00',CLOSE='18:00',EVDAYS=['2026-12-12','2026-12-13'];
+const T0=Date.now(),SIM=(()=>{const q=new URLSearchParams(location.search).get('now');if(!q)return null;const m=q.match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/);return m?Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5]):null})();
+const tpNow=()=>SIM!=null?SIM+(Date.now()-T0):Date.now()+8*3600e3; /* 「台灣時間當作 UTC」的毫秒數 */
+const tpAt=(day,hm)=>{const [y,mo,d]=day.split('-').map(Number),[h,mi]=hm.split(':').map(Number);return Date.UTC(y,mo-1,d,h,mi)};
+function status(){const n=tpNow(),d=new Date(n),day=d.toISOString().slice(0,10),di=EVDAYS.indexOf(day),m=d.getUTCHours()*60+d.getUTCMinutes();
+  if(n<tpAt(EVDAYS[0],OPEN))return {k:'before',left:tpAt(EVDAYS[0],OPEN)-n};
+  if(di>=0&&m>=mins(OPEN)&&m<mins(CLOSE))return {k:'live',di,m};
+  if(n<tpAt(EVDAYS[EVDAYS.length-1],CLOSE))return {k:'between',morning:di>=0&&m<mins(OPEN)};
+  return {k:'after'}}
+function nowItem(di,m){const its=DAYS[di].items.map(i=>({a:mins(i[0]),b:mins(i[1]),t:i[2],s:i[3],r:i})).concat(RECUR.map(r=>({a:mins(r[0]),b:mins(r[1]),t:'聖誕老人巡場',s:'發糖果・合照',r})));
+  its.sort((x,y)=>x.a-y.a);return {cur:its.find(x=>m>=x.a&&m<x.b),next:its.find(x=>x.a>m)}}
+const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function updateCount(){const c=document.getElementById('count'),st=status();c.hidden=false;c.classList.toggle('live',st.k==='live');
+  if(st.k==='before'){const mm=Math.floor(st.left/60000),d=Math.floor(mm/1440),h=Math.floor(mm%1440/60),mi=mm%60;
+    c.innerHTML=`<img src="${IMG}char-mango.png" alt="">距離開幕還有 ${d?`<b>${d}</b>天<b>${h}</b>小時`:`<b>${h}</b>小時<b>${mi}</b>分`}`}
+  else if(st.k==='live'){const {cur}=nowItem(st.di,st.m);c.innerHTML=`<span class="dot"></span>市集進行中！${cur?`主舞台：<strong>${esc(cur.t)}</strong>`:'快來逛逛'}`}
+  else if(st.k==='between')c.innerHTML=`<img src="${IMG}char-sky-cloud.png" alt="">${st.morning?`今天 ${OPEN} 開門，等你喔！`:`今天辛苦了，明天 ${OPEN} 見！`}`;
+  else c.innerHTML=`<img src="${IMG}char-coral-arms.png" alt="">2026 市集圓滿落幕，謝謝大家！`;
+  if(route==='schedule')scheduleView()}
 let route='brands',prev=null,pendingZoom=null,pendingPing=null;
 function render(){
   const h=location.hash.slice(1)||'brands',v=h.startsWith('v-')?byId(h.slice(2)):null,r=v?'vendor':(['map','schedule'].includes(h)?h:'brands');
@@ -393,7 +494,8 @@ addEventListener('hashchange',()=>{
 });
 document.addEventListener('click',e=>{
   const f=e.target.closest('[data-f]');if(f){e.preventDefault();toggleFav(f.dataset.f);return}
-  const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;listView();return}
+  const sh=e.target.closest('[data-share]');if(sh){shareVendor(byId(sh.dataset.share));return}
+  const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;listView();const L=document.getElementById('list'),y=L.getBoundingClientRect().top+scrollY-140;if(scrollY>y)scrollTo({top:y,behavior:'instant'});return}
   const zm=e.target.closest('[data-zoom]');if(zm)pendingZoom=zm.dataset.zoom;
   const pg=e.target.closest('[data-ping]');if(pg)pendingPing=+pg.dataset.ping;
   const zi=e.target.closest('[data-zin]');if(zi){PANS[zi.dataset.zin]?.zoomBy(.7);return}
@@ -405,7 +507,15 @@ document.addEventListener('click',e=>{
   const z=e.target.closest('#bigmap .zone');if(z)zoomTo(fit(ZONES.find(x=>x.id===z.dataset.z),60));
 });
 big.addEventListener('keydown',e=>{const s=e.target.closest('.stall');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash='v-'+s.dataset.b.toLowerCase()}});
-route=render();
+route=render();updateCount();setInterval(updateCount,30000);
+
+/* ---------- 回到最上面 ---------- */
+const TT=document.getElementById('totop');
+const onScroll=()=>{const on=scrollY>Math.max(600,innerHeight*.9);TT.classList.toggle('on',on);TT.tabIndex=on?0:-1};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+TT.addEventListener('click',()=>{TT.classList.remove('jump');void TT.offsetWidth;TT.classList.add('jump');
+  const smooth=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+  setTimeout(()=>{scrollTo({top:0,behavior:smooth?'smooth':'instant'});TT.classList.remove('jump')},smooth?380:0)});
 /* page-view counter (GoatCounter) */
 if(location.hostname.endsWith('github.io'))fetch('https://yeshuayeah.goatcounter.com/counter/'+encodeURIComponent(location.pathname)+'.json')
   .then(r=>r.ok?r.json():null).then(d=>{if(d&&d.count)document.getElementById('views').textContent=` · 已有 ${String(d.count).replace(/[^0-9,]/g,'')} 人次瀏覽`}).catch(()=>{});
