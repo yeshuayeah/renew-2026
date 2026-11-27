@@ -149,6 +149,10 @@ b.nm{display:block;font-size:18px;font-weight:700;line-height:1.35}
 .gal>div{flex:0 0 min(72%,260px);aspect-ratio:1;scroll-snap-align:start;background:var(--t);border-radius:22px;display:grid;place-items:center}
 .gal img{width:62%;height:62%;object-fit:contain}
 .note{font-size:13px;color:var(--mute);margin:0}
+.items{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.items span{font-size:15px;font-weight:500;padding:4px 14px;border-radius:999px;background:var(--t,#ffe3e2)}
+.gal.ph>div{flex:0 0 min(80%,320px);aspect-ratio:4/5;background:var(--cream);overflow:hidden}
+.gal.ph img{width:100%;height:100%;object-fit:cover}
 .vp p{font-size:17px;max-width:60ch}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}
 .vp h3{font-size:20px;margin:0 0 10px}
@@ -318,6 +322,16 @@ for(const z of ZONES){const pad=8,g=6,bw=(z.w-pad*2-g*(z.n-1))/z.n;
   for(let i=0;i<z.n;i++){const cat=z.food?'餐飲':MIX[k++%MIX.length],L=NAMES[cat],u=used[cat]=(used[cat]||0)+1;
     V.push({id:z.id+'-'+String(i+1).padStart(2,'0'),zone:z.id,cat,name:L[(u-1)%L.length]+(u>L.length?' '+Math.ceil(u/L.length):''),
       desc:DESC[cat],ig:'https://www.instagram.com/',x:z.x+pad+i*(bw+g),y:z.y+pad,w:bw,h:z.h-pad*2});}}}
+/* ---------- 真實攤商資料 ----------
+   用攤位號碼對應，會蓋掉上面自動產生的範例。欄位：
+   name 店名・cat 分類・desc 一句介紹・ig 連結・items 招牌品項（選填）・from 來自哪裡（選填）
+   photos 攤商照片（選填，放在 images/vendors/ 裡，例如 ['images/vendors/dede-1.jpg']） */
+const REAL={
+ 'A-03':{name:'DeDe cafe',cat:'甜點',desc:'布朗尼專賣＆英式司康，濃郁手作布朗尼一口就愛上。',ig:'https://www.instagram.com/dedecatcake',
+   photos:['images/vendors/dede-1.jpg'],
+   items:['海鹽焦糖','乳酪黑白配','好！是花生','苦甜大人味','經典核桃','蔓越莓酒香'],from:'高雄市三民區・實體店'}
+};
+for(const id in REAL){const v=V.find(x=>x.id===id);if(v)Object.assign(v,REAL[id])}
 const byId=id=>V.find(v=>v.id.toLowerCase()===String(id).toLowerCase());
 const FAC=[{t:'入口',x:985,y:560},{t:'洗手間',x:778,y:953},{t:'服務台',x:585,y:640},{t:'主舞台',x:388,y:887},{t:'站立飲食區',x:442,y:440},{t:'好食光餐車',x:799,y:831},{t:'祝福牆',x:530,y:515},{t:'微光降生',x:470,y:716}];
 let favs=[];try{favs=JSON.parse(localStorage.getItem('yeah-favs')||'[]')}catch(e){}
@@ -422,9 +436,11 @@ function vendorView(v){
   el2.innerHTML=`<button class="btn back" id="back" type="button">← 返回</button>
   <div class="vh">${thumb(v.cat)}<div><h2>${esc(v.name)}</h2>
   <span class="tag n">攤位 ${v.id}</span><span class="tag">${esc(v.cat)}</span><span class="tag">${z.food?'好食光餐車區':z.id+' 區'}</span></div></div>
-  <div class="gal">${GAL[v.cat].map(g=>`<div style="--t:${CTINT[v.cat]}"><img src="${IMG+g}" alt="" loading="lazy"></div>`).join('')}</div>
-  <p class="note">＊攤商照片示意</p>
+  ${v.photos&&v.photos.length?`<div class="gal ph">${v.photos.map(src=>`<div><img src="${esc(src)}" alt="${esc(v.name)} 的商品照片" loading="lazy"></div>`).join('')}</div>`
+   :`<div class="gal">${GAL[v.cat].map(g=>`<div style="--t:${CTINT[v.cat]}"><img src="${IMG+g}" alt="" loading="lazy"></div>`).join('')}</div><p class="note">＊攤商照片示意</p>`}
   <p>${esc(v.desc)}</p>
+  ${v.items?`<h3>招牌品項</h3><div class="items" style="--t:${CTINT[v.cat]}">${v.items.map(i=>`<span>${esc(i)}</span>`).join('')}</div>`:''}
+  ${v.from?`<p class="note">${esc(v.from)}</p>`:''}
   <div class="row"><button class="btn f" type="button" data-f="${v.id}" aria-pressed="${f}">${f?'♥ 已加入最愛':'♡ 加入我的最愛'}</button><button class="btn" type="button" data-share="${v.id}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>分享這攤</button><a class="btn" href="${esc(v.ig)}" target="_blank" rel="noopener">Instagram ↗</a></div>
   <h3>攤位位置</h3>
   <div class="mapbox"><svg id="mini" class="pan" viewBox="${fit(z,150).join(' ')}" role="img" aria-label="${esc(v.name)} 位於 ${v.id}"></svg><div class="tools"><button class="btn z" type="button" data-zin="mini" aria-label="放大">＋</button><button class="btn z" type="button" data-zout="mini" aria-label="縮小">－</button></div></div>
