@@ -210,6 +210,25 @@ footer img{width:84px;margin:0 auto 6px}
 @media(max-width:600px){.toast{bottom:104px}}
 @media(prefers-reduced-motion:reduce){.dot,.heart.pop svg,.heart.pop::after,.btn.pop,.chip.bump,.toast img{animation:none!important}}
 
+/* ---------- 地圖攤位浮出卡片 ---------- */
+.bsheet{position:fixed;left:50%;bottom:0;z-index:25;width:min(100%,560px);translate:-50% 0;transform:translateY(105%);transition:transform .35s cubic-bezier(.25,1.2,.5,1);
+  background:var(--paper);border-radius:26px 26px 0 0;box-shadow:0 -6px 28px rgba(62,58,57,.16);padding:8px 18px calc(16px + env(safe-area-inset-bottom));touch-action:pan-x}
+.bsheet.on{transform:none}
+.bsheet.drag{transition:none}
+.bsheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line-2);margin:2px auto 10px}
+.bsheet .x{position:absolute;right:10px;top:10px;width:40px;height:40px;border:0;border-radius:50%;background:var(--cream);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.bs-top{display:flex;gap:14px;align-items:center;padding-right:40px}
+.bs-top .thumb{width:68px;height:68px}
+.bs-top b{display:block;font-size:20px;line-height:1.3}
+.bs-top small{color:var(--mute);font-size:14px}
+.bsheet p{margin:10px 0 12px;font-size:15px;color:var(--ink)}
+.bs-act{display:flex;gap:10px}
+.bs-act .btn.k{flex:1;justify-content:center}
+.bs-act .heart{border:1.5px solid var(--line-2);width:48px;height:48px}
+body.sheet-open .totop{transform:translateY(110%)!important}
+body.sheet-open .toast{bottom:calc(var(--sh,220px) + 12px)}
+@media(prefers-reduced-motion:reduce){.bsheet{transition:none}}
+
 @keyframes inR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 @keyframes inL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
 @keyframes inF{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -246,7 +265,7 @@ footer img{width:84px;margin:0 auto 6px}
   </section>
   <section id="v-map" hidden>
     <div class="chips" id="fac" role="group" aria-label="設施快速找"></div>
-    <div class="legend"><span><i style="background:var(--coral)"></i>我的最愛 <b id="favn" style="font-weight:400"></b></span><span>點區域放大，點攤位看攤商介紹</span></div>
+    <div class="legend"><span><i style="background:var(--coral)"></i>我的最愛 <b id="favn" style="font-weight:400"></b></span><span><i style="background:var(--sky-deep)"></i>選中的攤位</span><span>點區域放大，點攤位看簡介</span></div>
     <div class="mapbox"><svg id="bigmap" class="pan" role="img" aria-label="台塑王氏昆仲公園場地地圖"></svg>
       <div class="tools"><button class="btn z" type="button" data-zin="bigmap" aria-label="放大">＋</button><button class="btn z" type="button" data-zout="bigmap" aria-label="縮小">－</button><button class="btn k" id="all" type="button">全區</button></div></div>
     <p class="hint">可以用手指拖曳地圖、雙指縮放。</p>
@@ -256,6 +275,7 @@ footer img{width:84px;margin:0 auto 6px}
 </div></main>
 <footer><img src="images/logo-yeah-market.png" alt="耶YEAH!市集">2026 耶YEAH!市集 ReNEW!<span id="views"></span></footer>
 </div>
+<div class="bsheet" id="bsheet" role="dialog" aria-modal="false" aria-labelledby="bs-name" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><img alt="" src="images/char-pink-sparkle.png"><span></span></div>
 <button class="totop" id="totop" type="button" aria-label="回到最上面" tabindex="-1"><span class="say">回到最上面！</span><img src="images/char-sky-notes.png" alt=""></button>
 <script>
@@ -467,6 +487,26 @@ function updateCount(){const c=document.getElementById('count'),st=status();c.hi
   else if(st.k==='between')c.innerHTML=`<img src="${IMG}char-sky-cloud.png" alt="">${st.morning?`今天 ${OPEN} 開門，等你喔！`:`今天辛苦了，明天 ${OPEN} 見！`}`;
   else c.innerHTML=`<img src="${IMG}char-coral-arms.png" alt="">2026 市集圓滿落幕，謝謝大家！`;
   if(route==='schedule')scheduleView()}
+
+/* ---------- 地圖攤位浮出卡片 ---------- */
+let sel=null;const BS=document.getElementById('bsheet');
+function fillSheet(){const v=byId(sel);if(!v)return;const z=ZONES.find(x=>x.id===v.zone),f=isFav(v.id);
+  BS.innerHTML=`<div class="grab"></div><button class="x" type="button" data-close aria-label="關閉">×</button>
+  <div class="bs-top">${thumb(v.cat)}<div><b id="bs-name">${esc(v.name)}</b><small>攤位 ${v.id}・${esc(v.cat)}・${z.food?'好食光餐車區':z.id+' 區'}</small></div></div>
+  <p>${esc(v.desc)}</p>
+  <div class="bs-act"><a class="btn k" href="#v-${v.id.toLowerCase()}">看攤商介紹 →</a><button class="heart" type="button" data-f="${v.id}" aria-pressed="${f}" aria-label="${f?'取消收藏':'加入我的最愛'}">${heart(f)}</button></div>`;
+  document.documentElement.style.setProperty('--sh',BS.offsetHeight+'px')}
+function openSheet(id,kb){sel=byId(id).id;drawMap(big,sel);fillSheet();BS.classList.add('on');BS.setAttribute('aria-hidden','false');document.body.classList.add('sheet-open');
+  if(kb)BS.querySelector('.btn.k').focus({preventScroll:true})}
+function closeSheet(redraw=true){if(!sel&&!BS.classList.contains('on'))return;const was=sel;sel=null;BS.classList.remove('on');BS.setAttribute('aria-hidden','true');document.body.classList.remove('sheet-open');
+  if(redraw&&route==='map')drawMap(big,null);if(was)document.querySelector(`#bigmap [data-b="${was}"]`)?.focus({preventScroll:true})}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sel)closeSheet()});
+/* 往下滑關閉 */
+{let y0=null,dy=0;
+ BS.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;y0=e.clientY;dy=0;BS.classList.add('drag');BS.setPointerCapture(e.pointerId)});
+ BS.addEventListener('pointermove',e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);BS.style.transform=`translateY(${dy}px)`});
+ const end=()=>{if(y0==null)return;y0=null;BS.classList.remove('drag');BS.style.transform='';if(dy>60)closeSheet()};
+ BS.addEventListener('pointerup',end);BS.addEventListener('pointercancel',end);}
 let route='brands',prev=null,pendingZoom=null,pendingPing=null;
 function render(){
   const h=location.hash.slice(1)||'brands',v=h.startsWith('v-')?byId(h.slice(2)):null,r=v?'vendor':(['map','schedule'].includes(h)?h:'brands');
@@ -474,9 +514,10 @@ function render(){
   document.getElementById('t-brands').setAttribute('aria-current',r==='brands'||r==='vendor'?'page':'false');
   document.getElementById('t-schedule').setAttribute('aria-current',r==='schedule'?'page':'false');
   document.getElementById('t-map').setAttribute('aria-current',r==='map'?'page':'false');
+  if(r!=='map')closeSheet(false);
   if(r==='brands')listView();
   if(r==='map'){if(pendingPing!=null)ping=FAC[pendingPing];document.getElementById('fac').innerHTML=FAC.map((f,i)=>`<button class="chip" type="button" data-fac="${i}" aria-pressed="${ping===f}">${esc(f.t)}</button>`).join('');
-    document.getElementById('favn').textContent=favs.length?`（已收藏 ${favs.length} 攤）`:'';drawMap(big,null);
+    document.getElementById('favn').textContent=favs.length?`（已收藏 ${favs.length} 攤）`:'';drawMap(big,sel);if(sel)fillSheet();
     if(pendingPing!=null){const t=FAC[pendingPing];pendingPing=null;BP.set(VB.slice());zoomTo(fit({x:t.x-160,y:t.y-110,w:320,h:220},30))}
     if(pendingZoom){const z=ZONES.find(x=>x.id===pendingZoom);pendingZoom=null;BP.set(VB.slice());zoomTo(fit(z,60))}}
   if(r==='vendor')vendorView(v);
@@ -507,10 +548,12 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#back')){if(prev&&prev!=='vendor')history.back();else location.hash='brands';return}
   if(e.target.closest('#all')){ping=null;render();zoomTo(VB.slice());return}
   const fc=e.target.closest('[data-fac]');if(fc){const t=FAC[+fc.dataset.fac];ping=ping===t?null:t;render();zoomTo(ping?fit({x:t.x-160,y:t.y-110,w:320,h:220},30):VB.slice());return}
-  const s=e.target.closest('#bigmap .stall');if(s){location.hash='v-'+s.dataset.b.toLowerCase();return}
+  if(e.target.closest('[data-close]')){closeSheet();return}
+  const s=e.target.closest('#bigmap .stall');if(s){openSheet(s.dataset.b,e.detail===0);return}
+  if(sel&&e.target.closest('#bigmap')&&!e.target.closest('.zone')){closeSheet();return}
   const z=e.target.closest('#bigmap .zone');if(z)zoomTo(fit(ZONES.find(x=>x.id===z.dataset.z),60));
 });
-big.addEventListener('keydown',e=>{const s=e.target.closest('.stall');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash='v-'+s.dataset.b.toLowerCase()}});
+big.addEventListener('keydown',e=>{const s=e.target.closest('.stall');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openSheet(s.dataset.b,true)}});
 route=render();updateCount();setInterval(updateCount,30000);
 
 /* ---------- 回到最上面 ---------- */
