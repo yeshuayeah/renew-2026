@@ -258,6 +258,10 @@ footer img{width:84px;margin:0 auto 6px}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"><img alt="" src="images/char-pink-sparkle.png"><span></span></div>
 <button class="totop" id="totop" type="button" aria-label="回到最上面" tabindex="-1"><span class="say">回到最上面！</span><img src="images/char-sky-notes.png" alt=""></button>
+<script>
+/* 不管從哪個網址進來（/、/index.html、帶 ?fbclid= 等分享參數），都記在同一條路徑 */
+window.goatcounter={path:function(){return location.pathname.replace(/index\.html?$/,'')||'/'}};
+</script>
 <script data-goatcounter="https://yeshuayeah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
 <script>
@@ -517,7 +521,7 @@ TT.addEventListener('click',()=>{TT.classList.remove('jump');void TT.offsetWidth
   const smooth=!matchMedia('(prefers-reduced-motion:reduce)').matches;
   setTimeout(()=>{scrollTo({top:0,behavior:smooth?'smooth':'instant'});TT.classList.remove('jump')},smooth?380:0)});
 /* page-view counter (GoatCounter) */
-if(location.hostname.endsWith('github.io'))fetch('https://yeshuayeah.goatcounter.com/counter/'+encodeURIComponent(location.pathname)+'.json')
+if(location.hostname.endsWith('github.io'))fetch('https://yeshuayeah.goatcounter.com/counter/TOTAL.json') /* 全站總人數 */
   .then(r=>r.ok?r.json():null).then(d=>{if(d&&d.count)document.getElementById('views').textContent=` · 已有 ${String(d.count).replace(/[^0-9,]/g,'')} 人次瀏覽`}).catch(()=>{});
 }
 </script>
