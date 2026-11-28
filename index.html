@@ -221,9 +221,10 @@ footer img{width:84px;margin:0 auto 6px}
 .chip.bump{animation:sq .5s cubic-bezier(.3,1.6,.5,1)}
 /* ---------- toast ---------- */
 .toast{pointer-events:none;position:fixed;left:50%;bottom:28px;z-index:30;display:flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;border-radius:999px;background:var(--paper);border:1.5px solid var(--line-2);
-  box-shadow:0 6px 20px rgba(62,58,57,.12);font-weight:700;font-size:15px;white-space:nowrap;translate:-50% 0;transform:translateY(180%);opacity:0;transition:transform .4s cubic-bezier(.3,1.4,.5,1),opacity .25s}
+  box-shadow:0 6px 20px rgba(62,58,57,.12);font-weight:700;font-size:15px;line-height:1.4;width:max-content;max-width:calc(100vw - 32px);translate:-50% 0;transform:translateY(180%);opacity:0;transition:transform .4s cubic-bezier(.3,1.4,.5,1),opacity .25s}
 .toast.on{transform:none;opacity:1}
-.toast img{width:46px;height:42px;object-fit:contain}
+.toast img{flex:none;width:46px;height:42px;object-fit:contain}
+.toast span{min-width:0;overflow-wrap:anywhere}
 .toast.on img{animation:tj .6s cubic-bezier(.3,1.6,.5,1)}
 @keyframes tj{0%{transform:translateY(10px) scale(.7)}60%{transform:translateY(-8px) scale(1.1)}100%{transform:none}}
 @media(max-width:600px){.toast{bottom:104px}}
@@ -511,7 +512,9 @@ function drawMap(svg,here){
   /* B / C 攤位 */
   V.forEach(v=>{if(v.truck||v.unplaced)return;const f=isFav(v.id),h=here===v.id;
     const g=el(L1,'g',{class:'stall sm z'+v.zone+(v.tbd?' tbd':'')+(h?' here':f?' fav':''),'data-b':v.id,tabindex:0,role:'link','aria-label':sid(v)+' '+vname(v)});
-    rect(g,v.x,v.y,v.w,v.h,v.w<40?8:12);const n=txt(g,v.x+v.w/2,v.y+v.h/2+(v.w<40?5:6),v.id,v.w<40?14:(v.zone==='C'?22:16),'middle');n.setAttribute('font-weight',900)});
+    rect(g,v.x,v.y,v.w,v.h,v.w<40?8:12);const n=txt(g,v.x+v.w/2,v.y+v.h/2+(v.w<40?4.5:6),v.id,v.w<40?13:(v.zone==='C'?20:16),'middle');n.setAttribute('font-weight',v.w<40?800:900);
+    /* 字比格子寬時，壓縮到格子內（左右各留 4） */
+    const mw=v.w-8;try{if(n.getComputedTextLength()>mw){n.setAttribute('textLength',mw);n.setAttribute('lengthAdjust','spacingAndGlyphs')}}catch(e){}});
   if(ping)for(const [x,y] of (ping.pts||[]))el(svg,'circle',{class:'ping',cx:x,cy:y,r:60});
 }
 function fit(z,p){const ar=VB[3]/VB[2];let w=z.w+p*2,h=z.h+p*2;if(h/w>ar)w=h/ar;else h=w*ar;return [z.x+z.w/2-w/2,z.y+z.h/2-h/2,w,h]}
@@ -692,13 +695,14 @@ document.addEventListener('click',e=>{
   const s=e.target.closest('#bigmap .stall');if(s){
     /* 攤位在螢幕上太小（手機看全區時）：第一下先放大到附近，第二下才開小卡 */
     const r=s.getBoundingClientRect(),v=byId(s.dataset.b);
-    if(e.detail!==0&&Math.min(r.width,r.height)<22&&v){const b=vbox(v),cx=b.x+b.w/2,cy=b.y+b.h/2;zoomTo(fit({x:cx-120,y:cy-60,w:240,h:120},10));toast('char-sky-notes.png','放大了！再點一次攤位看介紹');return}
+    if(e.detail!==0&&Math.min(r.width,r.height)<22&&v){const b=vbox(v),cx=b.x+b.w/2,cy=b.y+b.h/2;zoomTo(fit({x:cx-120,y:cy-60,w:240,h:120},10));toast('char-sky-notes.png','放大了！再點一下看介紹');return}
     openSheet(s.dataset.b,e.detail===0);return}
   if(sel&&e.target.closest('#bigmap')&&!e.target.closest('.zone')){closeSheet();return}
   const z=e.target.closest('#bigmap .zone');if(z)zoomTo(fit(ZONES.find(x=>x.id===z.dataset.z),60));
 });
 big.addEventListener('keydown',e=>{const s=e.target.closest('.stall');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openSheet(s.dataset.b,true)}});
-route=render();updateCount();setInterval(updateCount,30000);
+route=render();updateCount();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(route==='map'||route==='vendor')render()});setInterval(updateCount,30000);
 
 /* ---------- 回到最上面 ---------- */
 const TT=document.getElementById('totop');
