@@ -105,6 +105,11 @@ b.nm{display:block;font-size:18px;font-weight:700;line-height:1.35}
 .stall.fav rect{fill:var(--coral);stroke:var(--coral)}
 .stall.here rect{fill:var(--sky-deep);stroke:var(--ink-deep);stroke-width:2.4}
 .stall text{font-size:13px;pointer-events:none}
+.tz rect{fill:var(--marigold);fill-opacity:.14;stroke:var(--marigold);stroke-opacity:.9;stroke-dasharray:7 6}
+.tz.hl rect{fill:var(--sky-deep);fill-opacity:.22;stroke:var(--sky-deep);stroke-dasharray:none;stroke-width:2.5}
+.truck rect{stroke-width:1.3}.truck .cab{fill:var(--line-2);stroke:none}
+.truck.empty{cursor:default}.truck.empty rect{fill:#fffdf6;stroke-dasharray:3 3}.truck.empty .cab{fill:#efe8d6}.truck.empty text{fill:var(--mute)}
+.truck text{font-size:11px}
 .stall.fav text,.stall.here text{fill:var(--ink-deep);font-weight:700}
 .fac rect{fill:var(--butter);stroke:#e9cf62;stroke-width:1}
 .fac.in rect{fill:var(--coral);stroke:var(--coral)}
@@ -297,11 +302,12 @@ const IMG='images/';
 /* ---------- data ---------- */
 const VB=[15,282,1055,735];
 const ZONES=[
- {id:'A',x:112,y:402,w:296,h:76,n:5},{id:'B',x:532,y:402,w:376,h:76,n:6},
+ {id:'J',x:112,y:402,w:296,h:76,n:5},{id:'B',x:532,y:402,w:376,h:76,n:6},
  {id:'C',x:112,y:528,w:336,h:68,n:5},{id:'D',x:566,y:538,w:364,h:68,n:5},
  {id:'E',x:62,y:630,w:172,h:68,n:3},{id:'F',x:268,y:630,w:178,h:68,n:3},
  {id:'G',x:548,y:926,w:186,h:54,n:3},{id:'H',x:822,y:926,w:112,h:54,n:2},
- {id:'I',x:706,y:802,w:186,h:58,n:3,food:1}];
+ {id:'I',x:738,y:810,w:154,h:54,n:3,food:1},
+ {id:'A',x:528,y:662,w:380,h:246,n:0,truck:1}];
 const CATS=['手作','選物','甜點','咖啡','花藝','餐飲'];
 /* 每個分類一隻代表角色＋一個淺色底（取自設計系統色票） */
 const CHAR={'手作':'char-mango.png','選物':'char-lavender-notes.png','甜點':'char-peach.png','咖啡':'char-plum-and-lavender.png','花藝':'char-pink-sparkle.png','餐飲':'char-coral-and-blue.png'};
@@ -327,13 +333,34 @@ for(const z of ZONES){const pad=8,g=6,bw=(z.w-pad*2-g*(z.n-1))/z.n;
    name 店名・cat 分類・desc 一句介紹・ig 連結・items 招牌品項（選填）・from 來自哪裡（選填）
    photos 攤商照片（選填，放在 images/vendors/ 裡，例如 ['images/vendors/dede-1.jpg']） */
 const REAL={
- 'A-03':{name:'DeDe cafe',cat:'甜點',desc:'布朗尼專賣＆英式司康，濃郁手作布朗尼一口就愛上。',ig:'https://www.instagram.com/dedecatcake',
+ 'J-03':{name:'DeDe cafe',cat:'甜點',desc:'布朗尼專賣＆英式司康，濃郁手作布朗尼一口就愛上。',ig:'https://www.instagram.com/dedecatcake',
    photos:['images/vendors/dede-1.jpg'],
    items:['海鹽焦糖','乳酪黑白配','好！是花生','苦甜大人味','經典核桃','蔓越莓酒香'],from:'高雄市三民區・實體店'}
 };
+
+/* ---------- A 區・貨卡車（依進場順序安排） ----------
+   TRUCKS：16 家貨卡車攤商。cat 用網頁分類（熟食→餐飲、文創→選物）。
+   SLOTS：活動當天進場後，在這裡填「車位號碼: 店名」，網頁就會把攤商指到那台車。
+   例如 'A-01':'力正讚好韓式炸雞',   沒填的攤商會顯示「位置當天公布」。 */
+const TRUCKS=[
+ ['力正讚好韓式炸雞','餐飲'],['DDMT pizza','餐飲'],['奇藝燒烤','餐飲'],['飛黃騰達雙享脆','餐飲'],['飛黃騰達滷味','餐飲'],
+ ['523製食處','餐飲'],['初衷披薩','餐飲'],['鯊道蚵仔煎','餐飲'],['漢堡粉絲','餐飲'],['巷內香腸','餐飲'],
+ ['一口口雞蛋糕','甜點'],['幸福地瓜球','甜點'],['法國道地吉拿棒','甜點'],['甜了點手作甜點','甜點'],['壹壹貳貳紅豆餅','甜點'],
+ ['靚百貨襪舖','選物']];
+const SLOTS={
+ /* 'A-01':'力正讚好韓式炸雞', */
+};
+const TDESC={'餐飲':'貨卡車熱食，在 A 區貨卡車街。','甜點':'貨卡車甜點，在 A 區貨卡車街。','選物':'貨卡車文創選物，在 A 區貨卡車街。'};
+TRUCKS.forEach(([name,cat],i)=>V.push({id:'TK'+String(i+1).padStart(2,'0'),zone:'A',truck:1,slot:null,cat,name,desc:TDESC[cat],ig:''}));
+for(const sl in SLOTS){const v=V.find(x=>x.truck&&x.name===SLOTS[sl]);if(v)v.slot=sl}
+/* 車位幾何：沿牛車廣場斜向走道，兩側交錯共 16 格 */
+const TSLOT=(()=>{const x0=540,y0=880,x1=895,y1=690,L=Math.hypot(x1-x0,y1-y0),ux=(x1-x0)/L,uy=(y1-y0)/L,px=-uy,py=ux,ang=Math.atan2(uy,ux)*180/Math.PI,out=[];
+  for(let k=0;k<16;k++){const i=k>>1,side=k%2?1:-1,t=(i+.5)/8*L;out.push({id:'A-'+String(k+1).padStart(2,'0'),cx:x0+ux*t+px*17*side,cy:y0+uy*t+py*17*side,ang})}
+  return {list:out,mid:[x0+ux*L/2,y0+uy*L/2],ang,L,ux,uy,px,py}})();
+const sid=v=>v.truck?(v.slot||'A 區'):v.id; /* 給人看的攤位號碼 */
 for(const id in REAL){const v=V.find(x=>x.id===id);if(v)Object.assign(v,REAL[id])}
 const byId=id=>V.find(v=>v.id.toLowerCase()===String(id).toLowerCase());
-const FAC=[{t:'入口',x:985,y:560},{t:'洗手間',x:778,y:953},{t:'服務台',x:585,y:640},{t:'主舞台',x:388,y:887},{t:'站立飲食區',x:442,y:440},{t:'好食光餐車',x:799,y:831},{t:'祝福牆',x:530,y:515},{t:'微光降生',x:470,y:716}];
+const FAC=[{t:'入口',x:985,y:560},{t:'洗手間',x:778,y:953},{t:'服務台',x:585,y:640},{t:'主舞台',x:388,y:887},{t:'站立飲食區',x:442,y:440},{t:'好食光餐車',x:815,y:837},{t:'祝福牆',x:530,y:515},{t:'微光降生',x:470,y:716}];
 let favs=[];try{favs=JSON.parse(localStorage.getItem('yeah-favs')||'[]')}catch(e){}
 const isFav=id=>favs.includes(id);
 let popId=null;
@@ -379,11 +406,21 @@ function drawMap(svg,here){
   /* trees & friends */
   [[50,742,62],[118,770,48],[180,850,58],[250,800,44],[925,430,40],[585,724,44]].forEach(([x,y,sz],i)=>pic(svg,i%2?'tree-red-star.png':'tree-gold-star.png',x,y-sz*.4,sz,sz*1.4));
   pic(svg,'note-star.png',30,288,40,40);pic(svg,'note-star.png',1022,500,36,36);
-  pic(svg,'char-mango.png',236,872,52,48);pic(svg,'char-sky-cloud.png',830,712,56,56);pic(svg,'char-lavender-spiky.png',600,812,60,48);
+  pic(svg,'char-mango.png',236,872,52,48);pic(svg,'char-sky-cloud.png',846,756,44,44);
   /* zones + booths */
-  for(const z of ZONES){const g=el(svg,'g',{class:'zone','data-z':z.id});
+  for(const z of ZONES){if(z.truck)continue;const g=el(svg,'g',{class:'zone','data-z':z.id});
     rect(g,z.x,z.y,z.w,z.h,14);txt(g,z.x+6,z.food?z.y+z.h+21:z.y-9,z.food?z.id+' 好食光餐車':z.id+' 區',16)}
-  V.forEach(v=>{const f=isFav(v.id),h=here===v.id;
+  /* A 區貨卡車街 */
+  {const T=TSLOT,hv=byId(here),hl=hv&&hv.truck&&!hv.slot,[mx,my]=T.mid;
+   const g=el(svg,'g',{class:'zone tz'+(hl?' hl':''),'data-z':'A',transform:`rotate(${T.ang} ${mx} ${my})`});
+   rect(g,mx-T.L/2-8,my-40,T.L+16,80,24);
+   const lx=mx-T.px*52,ly=my-T.py*52;txt(svg,lx,ly,'A 區・貨卡車（依進場順序）',15,'middle').setAttribute('transform',`rotate(${T.ang} ${lx} ${ly})`);
+   for(const sl of T.list){const v=V.find(x=>x.truck&&x.slot===sl.id),f=v&&isFav(v.id),h=v&&here===v.id;
+     const a=v?{class:'stall truck'+(h?' here':f?' fav':''),'data-b':v.id,tabindex:0,role:'link','aria-label':sl.id+' '+v.name}:{class:'stall truck empty'};
+     const t=el(svg,'g',a),b=el(t,'g',{transform:`rotate(${sl.ang} ${sl.cx} ${sl.cy})`});
+     rect(b,sl.cx-19,sl.cy-9,38,18,4);el(b,'rect',{x:sl.cx+11,y:sl.cy-9,width:8,height:18,rx:3,class:'cab'});
+     txt(t,sl.cx-3,sl.cy+4,sl.id.slice(2),11,'middle')}}
+  V.forEach(v=>{if(v.truck)return;const f=isFav(v.id),h=here===v.id;
     const g=el(svg,'g',{class:'stall'+(h?' here':f?' fav':''),'data-b':v.id,tabindex:0,role:'link','aria-label':v.id+' '+v.name});
     rect(g,v.x,v.y,v.w,v.h,8);txt(g,v.x+v.w/2,v.y+v.h/2+5,v.id,13,'middle')});
   /* points of interest */
@@ -422,12 +459,13 @@ const big=document.getElementById('bigmap');const BP=panner(big,VB);const zoomTo
 
 /* ---------- views ---------- */
 let cat='全部';
-const card=v=>`<div class="vc${isFav(v.id)?' fav':''}"><a href="#v-${v.id.toLowerCase()}">${thumb(v.cat)}<span><b class="nm">${esc(v.name)}</b><small>${v.id}・${esc(v.desc)}</small></span></a><button class="heart" type="button" data-f="${v.id}" aria-pressed="${isFav(v.id)}" aria-label="${isFav(v.id)?'取消收藏':'加入我的最愛'}">${heart(isFav(v.id))}</button></div>`;
+const card=v=>`<div class="vc${isFav(v.id)?' fav':''}"><a href="#v-${v.id.toLowerCase()}">${thumb(v.cat)}<span><b class="nm">${esc(v.name)}</b><small>${sid(v)}・${esc(v.desc)}</small></span></a><button class="heart" type="button" data-f="${v.id}" aria-pressed="${isFav(v.id)}" aria-label="${isFav(v.id)?'取消收藏':'加入我的最愛'}">${heart(isFav(v.id))}</button></div>`;
 function listView(){
-  const opts=['全部',...CATS,'我的最愛'];
+  const opts=['全部',...CATS,'貨卡車','我的最愛'];
   document.getElementById('cats').innerHTML=opts.map(c=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${c==='我的最愛'?'♡ ':''}${esc(c)}${c==='我的最愛'&&favs.length?' '+favs.length:''}</button>`).join('');
   let html;
   if(cat==='我的最愛'){const f=V.filter(v=>isFav(v.id));html=f.length?`<div class="cat"><h2><img src="${IMG}char-coral-arms.png" alt="">我的最愛 <small>${f.length} 攤</small></h2><div class="grid">${f.map(card).join('')}</div></div>`:`<div class="empty"><img src="${IMG}char-coral-arms.png" alt="">還沒有收藏的攤商，按攤商旁的愛心就能加入。</div>`}
+  else if(cat==='貨卡車'){const l=V.filter(v=>v.truck);html=`<div class="cat"><h2><img src="${IMG}char-coral-and-blue.png" alt="">A 區貨卡車 <small>${l.length} 攤</small></h2><p class="note" style="margin:-4px 0 12px">依進場順序停放，確切車位活動當天公布。</p><div class="grid">${l.map(card).join('')}</div></div>`}
   else html=CATS.filter(c=>cat==='全部'||c===cat).map(c=>{const l=V.filter(v=>v.cat===c);return `<div class="cat"><h2><img src="${IMG+CHAR[c]}" alt="">${esc(c)} <small>${l.length} 攤</small></h2><div class="grid">${l.map(card).join('')}</div></div>`}).join('');
   document.getElementById('list').innerHTML=html;
 }
@@ -435,19 +473,19 @@ function vendorView(v){
   const z=ZONES.find(x=>x.id===v.zone),f=isFav(v.id),el2=document.getElementById('v-vendor');
   el2.innerHTML=`<button class="btn back" id="back" type="button">← 返回</button>
   <div class="vh">${thumb(v.cat)}<div><h2>${esc(v.name)}</h2>
-  <span class="tag n">攤位 ${v.id}</span><span class="tag">${esc(v.cat)}</span><span class="tag">${z.food?'好食光餐車區':z.id+' 區'}</span></div></div>
+  <span class="tag n">${v.truck?(v.slot?'車位 '+v.slot:'A 區・位置當天公布'):'攤位 '+v.id}</span><span class="tag">${esc(v.cat)}</span><span class="tag">${z.truck?'A 區貨卡車':z.food?'好食光餐車區':z.id+' 區'}</span></div></div>
   ${v.photos&&v.photos.length?`<div class="gal ph">${v.photos.map(src=>`<div><img src="${esc(src)}" alt="${esc(v.name)} 的商品照片" loading="lazy"></div>`).join('')}</div>`
    :`<div class="gal">${GAL[v.cat].map(g=>`<div style="--t:${CTINT[v.cat]}"><img src="${IMG+g}" alt="" loading="lazy"></div>`).join('')}</div><p class="note">＊攤商照片示意</p>`}
   <p>${esc(v.desc)}</p>
   ${v.items?`<h3>招牌品項</h3><div class="items" style="--t:${CTINT[v.cat]}">${v.items.map(i=>`<span>${esc(i)}</span>`).join('')}</div>`:''}
   ${v.from?`<p class="note">${esc(v.from)}</p>`:''}
-  <div class="row"><button class="btn f" type="button" data-f="${v.id}" aria-pressed="${f}">${f?'♥ 已加入最愛':'♡ 加入我的最愛'}</button><button class="btn" type="button" data-share="${v.id}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>分享這攤</button><a class="btn" href="${esc(v.ig)}" target="_blank" rel="noopener">Instagram ↗</a></div>
+  <div class="row"><button class="btn f" type="button" data-f="${v.id}" aria-pressed="${f}">${f?'♥ 已加入最愛':'♡ 加入我的最愛'}</button><button class="btn" type="button" data-share="${v.id}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>分享這攤</button>${v.ig?`<a class="btn" href="${esc(v.ig)}" target="_blank" rel="noopener">Instagram ↗</a>`:''}</div>
   <h3>攤位位置</h3>
-  <div class="mapbox"><svg id="mini" class="pan" viewBox="${fit(z,150).join(' ')}" role="img" aria-label="${esc(v.name)} 位於 ${v.id}"></svg><div class="tools"><button class="btn z" type="button" data-zin="mini" aria-label="放大">＋</button><button class="btn z" type="button" data-zout="mini" aria-label="縮小">－</button></div></div>
-  <p class="hint">可以拖曳地圖看看周邊。</p>
+  <div class="mapbox"><svg id="mini" class="pan" viewBox="${fit(z,z.truck?30:150).join(' ')}" role="img" aria-label="${esc(v.name)} 位於 ${sid(v)}"></svg><div class="tools"><button class="btn z" type="button" data-zin="mini" aria-label="放大">＋</button><button class="btn z" type="button" data-zout="mini" aria-label="縮小">－</button></div></div>
+  <p class="hint">${v.truck&&!v.slot?'貨卡車依進場順序停放，確切車位活動當天公布，先找藍色那一區就對了！':'可以拖曳地圖看看周邊。'}</p>
   <div class="legend"><span><i style="background:var(--sky-deep)"></i>這個攤位</span><span><i style="background:var(--coral)"></i>我的最愛</span></div>
   <a class="btn k" href="#map" data-zoom="${z.id}">看完整場地地圖 →</a>`;
-  const mi=document.getElementById('mini');drawMap(mi,v.id);panner(mi,fit(z,150));
+  const mi=document.getElementById('mini');drawMap(mi,v.id);panner(mi,fit(z,z.truck?30:150));
 }
 
 /* ---------- schedule (sample) ---------- */
@@ -475,7 +513,7 @@ function scheduleView(){
 
 /* ---------- 分享攤商 ---------- */
 async function shareVendor(v){
-  const url=location.origin+location.pathname+'#v-'+v.id.toLowerCase(),title=`${v.name}｜2026 耶YEAH!市集`,text=`${v.name}（攤位 ${v.id}）在 12/12–12/13 耶YEAH!市集，一起去逛！`;
+  const url=location.origin+location.pathname+'#v-'+v.id.toLowerCase(),title=`${v.name}｜2026 耶YEAH!市集`,text=`${v.name}（${v.truck&&!v.slot?'A 區貨卡車':'攤位 '+sid(v)}）在 12/12–12/13 耶YEAH!市集，一起去逛！`;
   if(navigator.share){try{await navigator.share({title,text,url});return}catch(e){if(e.name==='AbortError')return}}
   let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){
     const t=document.createElement('textarea');t.value=url;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(_){}t.remove()}
@@ -508,7 +546,7 @@ function updateCount(){const c=document.getElementById('count'),st=status();c.hi
 let sel=null;const BS=document.getElementById('bsheet');
 function fillSheet(){const v=byId(sel);if(!v)return;const z=ZONES.find(x=>x.id===v.zone),f=isFav(v.id);
   BS.innerHTML=`<div class="grab"></div><button class="x" type="button" data-close aria-label="關閉">×</button>
-  <div class="bs-top">${thumb(v.cat)}<div><b id="bs-name">${esc(v.name)}</b><small>攤位 ${v.id}・${esc(v.cat)}・${z.food?'好食光餐車區':z.id+' 區'}</small></div></div>
+  <div class="bs-top">${thumb(v.cat)}<div><b id="bs-name">${esc(v.name)}</b><small>${v.truck?'A 區貨卡車・車位 '+sid(v):'攤位 '+v.id}・${esc(v.cat)}・${z.truck?'貨卡車':z.food?'好食光餐車區':z.id+' 區'}</small></div></div>
   <p>${esc(v.desc)}</p>
   <div class="bs-act"><a class="btn k" href="#v-${v.id.toLowerCase()}">看攤商介紹 →</a><button class="heart" type="button" data-f="${v.id}" aria-pressed="${f}" aria-label="${f?'取消收藏':'加入我的最愛'}">${heart(f)}</button></div>`;
   document.documentElement.style.setProperty('--sh',BS.offsetHeight+'px')}
