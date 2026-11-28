@@ -104,12 +104,14 @@ b.nm{display:block;font-size:18px;font-weight:700;line-height:1.35}
 .stall:hover rect{fill:var(--butter)}
 .stall.fav rect{fill:var(--coral);stroke:var(--coral)}
 .stall.here rect{fill:var(--sky-deep);stroke:var(--ink-deep);stroke-width:2.4}
-.stall text{font-size:13px;pointer-events:none}
+.stall text{pointer-events:none}
 .tz rect{fill:var(--marigold);fill-opacity:.14;stroke:var(--marigold);stroke-opacity:.9;stroke-dasharray:7 6}
 .tz.hl rect{fill:var(--sky-deep);fill-opacity:.22;stroke:var(--sky-deep);stroke-dasharray:none;stroke-width:2.5}
 .truck rect{stroke-width:1.3}.truck .cab{fill:var(--line-2);stroke:none}
 .truck.empty{cursor:default}.truck.empty rect{fill:#fffdf6;stroke-dasharray:3 3}.truck.empty .cab{fill:#efe8d6}.truck.empty text{fill:var(--mute)}
 .truck text{font-size:11px}
+.stall.sm rect{stroke-width:1.1}
+.stall.tbd rect{fill:#fffdf6;stroke-dasharray:3 2}
 .stall.fav text,.stall.here text{fill:var(--ink-deep);font-weight:700}
 .fac rect{fill:var(--butter);stroke:#e9cf62;stroke-width:1}
 .fac.in rect{fill:var(--coral);stroke:var(--coral)}
@@ -302,11 +304,12 @@ const IMG='images/';
 /* ---------- data ---------- */
 const VB=[15,282,1055,735];
 const ZONES=[
- {id:'J',x:112,y:402,w:296,h:76,n:5},{id:'B',x:532,y:402,w:376,h:76,n:6},
- {id:'C',x:112,y:528,w:336,h:68,n:5},{id:'D',x:566,y:538,w:364,h:68,n:5},
- {id:'E',x:62,y:630,w:172,h:68,n:3},{id:'F',x:268,y:630,w:178,h:68,n:3},
+ {id:'K',x:112,y:402,w:296,h:76,n:5},{id:'L',x:532,y:402,w:376,h:76,n:6},
+ {id:'M',x:112,y:528,w:336,h:68,n:5},{id:'N',x:566,y:538,w:364,h:68,n:5},
+ {id:'P',x:62,y:630,w:172,h:68,n:3},{id:'Q',x:268,y:630,w:178,h:68,n:3},
  {id:'G',x:548,y:926,w:186,h:54,n:3},{id:'H',x:822,y:926,w:112,h:54,n:2},
- {id:'I',x:738,y:810,w:154,h:54,n:3,food:1},
+ {id:'I',x:736,y:812,w:140,h:52,n:3,food:1},
+ {id:'B',x:484,y:614,w:424,h:274,n:0,ring:1},{id:'C',x:878,y:632,w:90,h:256,n:0,ring:1},
  {id:'A',x:528,y:662,w:380,h:246,n:0,truck:1}];
 const CATS=['手作','選物','甜點','咖啡','花藝','餐飲'];
 /* 每個分類一隻代表角色＋一個淺色底（取自設計系統色票） */
@@ -333,7 +336,7 @@ for(const z of ZONES){const pad=8,g=6,bw=(z.w-pad*2-g*(z.n-1))/z.n;
    name 店名・cat 分類・desc 一句介紹・ig 連結・items 招牌品項（選填）・from 來自哪裡（選填）
    photos 攤商照片（選填，放在 images/vendors/ 裡，例如 ['images/vendors/dede-1.jpg']） */
 const REAL={
- 'J-03':{name:'DeDe cafe',cat:'甜點',desc:'布朗尼專賣＆英式司康，濃郁手作布朗尼一口就愛上。',ig:'https://www.instagram.com/dedecatcake',
+ 'K-03':{name:'DeDe cafe',cat:'甜點',desc:'布朗尼專賣＆英式司康，濃郁手作布朗尼一口就愛上。',ig:'https://www.instagram.com/dedecatcake',
    photos:['images/vendors/dede-1.jpg'],
    items:['海鹽焦糖','乳酪黑白配','好！是花生','苦甜大人味','經典核桃','蔓越莓酒香'],from:'高雄市三民區・實體店'}
 };
@@ -369,13 +372,33 @@ const TDESC={'餐飲':'貨卡車熱食，在 A 區貨卡車街。','甜點':'貨
 TRUCKS.forEach(([name,cat],i)=>V.push({id:'TK'+String(i+1).padStart(2,'0'),zone:'A',truck:1,slot:null,cat,name,desc:TDESC[cat],ig:''}));
 for(const sl in SLOTS){const v=V.find(x=>x.truck&&x.name===SLOTS[sl]);if(v)v.slot=sl}
 /* 車位幾何：沿牛車廣場斜向走道，兩側交錯共 16 格 */
-const TSLOT=(()=>{const x0=540,y0=880,x1=895,y1=690,L=Math.hypot(x1-x0,y1-y0),ux=(x1-x0)/L,uy=(y1-y0)/L,px=-uy,py=ux,ang=Math.atan2(uy,ux)*180/Math.PI,out=[];
+const TSLOT=(()=>{const x0=576,y0=868,x1=860,y1=700,L=Math.hypot(x1-x0,y1-y0),ux=(x1-x0)/L,uy=(y1-y0)/L,px=-uy,py=ux,ang=Math.atan2(uy,ux)*180/Math.PI,out=[];
   for(let k=0;k<16;k++){const i=k>>1,side=k%2?1:-1,t=(i+.5)/8*L;out.push({id:'A-'+String(k+1).padStart(2,'0'),cx:x0+ux*t+px*17*side,cy:y0+uy*t+py*17*side,ang})}
   return {list:out,mid:[x0+ux*L/2,y0+uy*L/2],ang,L,ux,uy,px,py}})();
-const sid=v=>v.truck?(v.slot||'A 區'):v.id; /* 給人看的攤位號碼 */
+
+/* ---------- 牛車廣場四周：B 區、C 區 ----------
+   位置照 2026 牛車廣場配置圖。RING 填「攤位: [店名, 分類]」，分類用網頁的六種。
+   還沒填的攤位會顯示「攤商資料整理中」，不會出現在攤商列表。
+   ★ 下面的店名是從配置圖照片辨識的，比較模糊的先空著，請再核對一次。 */
+const RING={
+ 'B3':['走心泰泰','餐飲'],'B7':['小阿米甜甜圈','甜點'],'B9':['Sing Homei','選物'],'B12':['CoCo手作飾品雜貨','手作'],
+ 'B16':['CaFi故事屋','咖啡'],'B22':['月光森林','選物'],'B29':['Wei-Maker','手作'],'BM':['創客工作室','手作'],
+ 'C5':['緣來幸福','選物'],
+};
+{const add=(id,zone,x,y,w,h)=>{const r=RING[id];V.push({id,zone,ring:1,tbd:!r,name:r?r[0]:'',cat:r?r[1]:'選物',desc:r?(r[1]+'・牛車廣場 '+zone+' 區'):'攤商資料整理中',ig:'',x,y,w,h})};
+ for(let k=1;k<=19;k++)add('B'+k,'B',883-(k-1)*19,624,17,30);          /* 上方一排，B1 在東側 */
+ add('BM','B',522,666,28,44);                                            /* 創客工作室 */
+ for(let k=20;k<=29;k++)add('B'+k,'B',522,714+(k-20)*17,28,15);        /* 西側一列 */
+ for(let k=30;k<=32;k++)add('B'+k,'B',486,836+(k-30)*17,20,15);        /* 西側外圍 */
+ add('C1','C',884,676,22,28);
+ for(let k=2;k<=6;k++)add('C'+k,'C',884,712+(k-2)*28,22,26);           /* 內側一列 */
+ for(let k=7;k<=15;k++)add('C'+k,'C',938,640+(k-7)*28,26,26);          /* 外側一列，靠中山三路 */
+}
+const sid=v=>v.truck?(v.slot||'A 區'):v.id==='BM'?'B 區':v.id;
+const vname=v=>v.name||sid(v)+' 攤位'; /* 給人看的攤位號碼 */
 for(const id in REAL){const v=V.find(x=>x.id===id);if(v)Object.assign(v,REAL[id])}
 const byId=id=>V.find(v=>v.id.toLowerCase()===String(id).toLowerCase());
-const FAC=[{t:'入口',x:985,y:560},{t:'洗手間',x:778,y:953},{t:'服務台',x:585,y:640},{t:'主舞台',x:388,y:887},{t:'站立飲食區',x:442,y:440},{t:'好食光餐車',x:815,y:837},{t:'祝福牆',x:530,y:515},{t:'微光降生',x:470,y:716}];
+const FAC=[{t:'入口',x:985,y:560},{t:'洗手間',x:778,y:953},{t:'站立飲食區',x:442,y:440},{t:'好食光餐車',x:806,y:838}];
 let favs=[];try{favs=JSON.parse(localStorage.getItem('yeah-favs')||'[]')}catch(e){}
 const isFav=id=>favs.includes(id);
 let popId=null;
@@ -408,9 +431,7 @@ function drawMap(svg,here){
   /* park */
   rect(svg,35,340,935,660,28,'m-park');
   rect(svg,35,706,440,244,26,'m-lawn');rect(svg,520,662,388,226,26,'m-lawn');
-  rect(svg,306,734,164,86,16,'m-area');txt(svg,388,782,'主舞台野餐區',17,'middle');
-  rect(svg,306,828,164,118,16,'m-stage');rect(svg,338,870,100,32,16,'m-area');txt(svg,388,892,'主舞台',18,'middle');
-  txt(svg,94,935,'老樹廣場',18,'middle');txt(svg,600,700,'牛車廣場',18);
+  txt(svg,94,935,'老樹廣場',18,'middle');txt(svg,600,708,'牛車廣場',18);
   rect(svg,414,402,56,76,14,'m-food');txt(svg,442,436,'站立',13,'middle');txt(svg,442,454,'飲食區',13,'middle');
   /* walkways */
   [[481,350,481,995],[509,350,509,905],[512,672,894,672],[540,880,895,690]].forEach(([a,b,c,d])=>el(svg,'line',{x1:a,y1:b,x2:c,y2:d,class:'m-path'}));
@@ -419,11 +440,12 @@ function drawMap(svg,here){
   const bulbs=['var(--marigold)','var(--coral)','var(--sky)','var(--lavender)','var(--pink)'];
   [[60,362],[150,370],[240,368],[330,358],[600,368],[690,358],[780,366],[880,366]].forEach(([x,y],i)=>el(svg,'circle',{cx:x,cy:y+3,r:6,fill:bulbs[i%5],class:'deco'}));
   /* trees & friends */
-  [[50,742,62],[118,770,48],[180,850,58],[250,800,44],[925,430,40],[585,724,44]].forEach(([x,y,sz],i)=>pic(svg,i%2?'tree-red-star.png':'tree-gold-star.png',x,y-sz*.4,sz,sz*1.4));
+  [[50,742,62],[118,770,48],[180,850,58],[250,800,44],[925,430,40],[640,724,40]].forEach(([x,y,sz],i)=>pic(svg,i%2?'tree-red-star.png':'tree-gold-star.png',x,y-sz*.4,sz,sz*1.4));
   pic(svg,'note-star.png',30,288,40,40);pic(svg,'note-star.png',1022,500,36,36);
-  pic(svg,'char-mango.png',236,872,52,48);pic(svg,'char-sky-cloud.png',846,756,44,44);
+  pic(svg,'char-mango.png',236,872,52,48);pic(svg,'char-sky-cloud.png',380,800,58,58);pic(svg,'char-lavender-spiky.png',300,880,56,46);
   /* zones + booths */
-  for(const z of ZONES){if(z.truck)continue;const g=el(svg,'g',{class:'zone','data-z':z.id});
+  txt(svg,541,616,'B 區',15);txt(svg,936,630,'C 區',15);
+  for(const z of ZONES){if(z.truck||z.ring)continue;const g=el(svg,'g',{class:'zone','data-z':z.id});
     rect(g,z.x,z.y,z.w,z.h,14);txt(g,z.x+6,z.food?z.y+z.h+21:z.y-9,z.food?z.id+' 好食光餐車':z.id+' 區',16)}
   /* A 區貨卡車街 */
   {const T=TSLOT,hv=byId(here),hl=hv&&hv.truck&&!hv.slot,[mx,my]=T.mid;
@@ -433,11 +455,14 @@ function drawMap(svg,here){
    for(const sl of T.list){const v=V.find(x=>x.truck&&x.slot===sl.id),f=v&&isFav(v.id),h=v&&here===v.id;
      const a=v?{class:'stall truck'+(h?' here':f?' fav':''),'data-b':v.id,tabindex:0,role:'link','aria-label':sl.id+' '+v.name}:{class:'stall truck empty'};
      const t=el(svg,'g',a),b=el(t,'g',{transform:`rotate(${sl.ang} ${sl.cx} ${sl.cy})`});
-     rect(b,sl.cx-19,sl.cy-9,38,18,4);el(b,'rect',{x:sl.cx+11,y:sl.cy-9,width:8,height:18,rx:3,class:'cab'});
+     rect(b,sl.cx-17,sl.cy-9,34,18,4);el(b,'rect',{x:sl.cx+10,y:sl.cy-9,width:7,height:18,rx:3,class:'cab'});
      txt(t,sl.cx-3,sl.cy+4,sl.id.slice(2),11,'middle')}}
   V.forEach(v=>{if(v.truck)return;const f=isFav(v.id),h=here===v.id;
-    const g=el(svg,'g',{class:'stall'+(h?' here':f?' fav':''),'data-b':v.id,tabindex:0,role:'link','aria-label':v.id+' '+v.name});
-    rect(g,v.x,v.y,v.w,v.h,8);txt(g,v.x+v.w/2,v.y+v.h/2+5,v.id,13,'middle')});
+    const g=el(svg,'g',{class:'stall'+(v.ring?' sm':'')+(v.tbd?' tbd':'')+(h?' here':f?' fav':''),'data-b':v.id,tabindex:0,role:'link','aria-label':sid(v)+' '+vname(v)});
+    if(v.ring){rect(g,v.x,v.y,v.w,v.h,4);const t=v.id==='BM'?'創客':v.id;
+      if(v.h>v.w&&t.length>2){txt(g,v.x+v.w/2,v.y+v.h/2-2,t.slice(0,1),8,'middle');txt(g,v.x+v.w/2,v.y+v.h/2+7,t.slice(1),8,'middle')}
+      else txt(g,v.x+v.w/2,v.y+v.h/2+3,t,v.w<20?7:9,'middle')}
+    else{rect(g,v.x,v.y,v.w,v.h,8);txt(g,v.x+v.w/2,v.y+v.h/2+5,v.id,13,'middle')}});
   /* points of interest */
   for(const f of FAC){if(f.t==='主舞台'||f.t==='站立飲食區'||f.t==='好食光餐車')continue;
     const w=f.t.length*17+30,g=el(svg,'g',{class:'fac deco'+(f.t==='入口'?' in':'')});
@@ -479,16 +504,16 @@ function listView(){
   const opts=['全部',...CATS,'貨卡車','我的最愛'];
   document.getElementById('cats').innerHTML=opts.map(c=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${c==='我的最愛'?'♡ ':''}${esc(c)}${c==='我的最愛'&&favs.length?' '+favs.length:''}</button>`).join('');
   let html;
-  if(cat==='我的最愛'){const f=V.filter(v=>isFav(v.id));html=f.length?`<div class="cat"><h2><img src="${IMG}char-coral-arms.png" alt="">我的最愛 <small>${f.length} 攤</small></h2><div class="grid">${f.map(card).join('')}</div></div>`:`<div class="empty"><img src="${IMG}char-coral-arms.png" alt="">還沒有收藏的攤商，按攤商旁的愛心就能加入。</div>`}
+  if(cat==='我的最愛'){const f=V.filter(v=>isFav(v.id)&&!v.tbd);html=f.length?`<div class="cat"><h2><img src="${IMG}char-coral-arms.png" alt="">我的最愛 <small>${f.length} 攤</small></h2><div class="grid">${f.map(card).join('')}</div></div>`:`<div class="empty"><img src="${IMG}char-coral-arms.png" alt="">還沒有收藏的攤商，按攤商旁的愛心就能加入。</div>`}
   else if(cat==='貨卡車'){const l=V.filter(v=>v.truck);html=`<div class="cat"><h2><img src="${IMG}char-coral-and-blue.png" alt="">A 區貨卡車 <small>${l.length} 攤</small></h2><p class="note" style="margin:-4px 0 12px">依進場順序停放，確切車位活動當天公布。</p><div class="grid">${l.map(card).join('')}</div></div>`}
-  else html=CATS.filter(c=>cat==='全部'||c===cat).map(c=>{const l=V.filter(v=>v.cat===c);return `<div class="cat"><h2><img src="${IMG+CHAR[c]}" alt="">${esc(c)} <small>${l.length} 攤</small></h2><div class="grid">${l.map(card).join('')}</div></div>`}).join('');
+  else html=CATS.filter(c=>cat==='全部'||c===cat).map(c=>{const l=V.filter(v=>v.cat===c&&!v.tbd);return `<div class="cat"><h2><img src="${IMG+CHAR[c]}" alt="">${esc(c)} <small>${l.length} 攤</small></h2><div class="grid">${l.map(card).join('')}</div></div>`}).join('');
   document.getElementById('list').innerHTML=html;
 }
 function vendorView(v){
   const z=ZONES.find(x=>x.id===v.zone),f=isFav(v.id),el2=document.getElementById('v-vendor');
   el2.innerHTML=`<button class="btn back" id="back" type="button">← 返回</button>
   <div class="vh">${thumb(v.cat)}<div><h2>${esc(v.name)}</h2>
-  <span class="tag n">${v.truck?(v.slot?'車位 '+v.slot:'A 區・位置當天公布'):'攤位 '+v.id}</span><span class="tag">${esc(v.cat)}</span><span class="tag">${z.truck?'A 區貨卡車':z.food?'好食光餐車區':z.id+' 區'}</span></div></div>
+  <span class="tag n">${v.truck?(v.slot?'車位 '+v.slot:'A 區・位置當天公布'):'攤位 '+sid(v)}</span><span class="tag">${esc(v.cat)}</span><span class="tag">${z.truck?'A 區貨卡車':z.food?'好食光餐車區':z.id+' 區'}</span></div></div>
   ${v.photos&&v.photos.length?`<div class="gal ph">${v.photos.map(src=>`<div><img src="${esc(src)}" alt="${esc(v.name)} 的商品照片" loading="lazy"></div>`).join('')}</div>`
    :`<div class="gal">${GAL[v.cat].map(g=>`<div style="--t:${CTINT[v.cat]}"><img src="${IMG+g}" alt="" loading="lazy"></div>`).join('')}</div><p class="note">＊攤商照片示意</p>`}
   <p>${esc(v.desc)}</p>
@@ -523,7 +548,7 @@ function scheduleView(){
   document.getElementById('v-schedule').innerHTML=`<div class="sch-h"><img src="${IMG}char-sky-notes.png" alt=""><h2>主舞台節目時刻表</h2></div>${bar}
   <div class="sch"><div></div>${DAYS.map(d=>`<div class="dh">${d.d}<small>${d.w}</small></div>`).join('')}
   <div class="tcol" style="height:${H}px">${hours}${live?`<span class="nowt" style="top:${(live.m-S0)*PX}px">${hm(live.m)}</span>`:''}</div>${DAYS.map((d,i)=>col(d,i)).join('')}</div>
-  <div class="sch-foot"><a class="btn k" href="#map" data-ping="3">主舞台在哪裡？看地圖 →</a></div>`;
+`;
 }
 
 /* ---------- 分享攤商 ---------- */
@@ -561,12 +586,12 @@ function updateCount(){const c=document.getElementById('count'),st=status();c.hi
 let sel=null;const BS=document.getElementById('bsheet');
 function fillSheet(){const v=byId(sel);if(!v)return;const z=ZONES.find(x=>x.id===v.zone),f=isFav(v.id);
   BS.innerHTML=`<div class="grab"></div><button class="x" type="button" data-close aria-label="關閉">×</button>
-  <div class="bs-top">${thumb(v.cat)}<div><b id="bs-name">${esc(v.name)}</b><small>${v.truck?'A 區貨卡車・車位 '+sid(v):'攤位 '+v.id}・${esc(v.cat)}・${z.truck?'貨卡車':z.food?'好食光餐車區':z.id+' 區'}</small></div></div>
+  <div class="bs-top">${thumb(v.cat)}<div><b id="bs-name">${esc(vname(v))}</b><small>${v.truck?'A 區貨卡車・車位 '+sid(v):'攤位 '+sid(v)}${v.tbd?'':'・'+esc(v.cat)}・${z.truck?'貨卡車':z.food?'好食光餐車區':z.ring?'牛車廣場 '+z.id+' 區':z.id+' 區'}</small></div></div>
   <p>${esc(v.desc)}</p>
-  <div class="bs-act"><a class="btn k" href="#v-${v.id.toLowerCase()}">看攤商介紹 →</a><button class="heart" type="button" data-f="${v.id}" aria-pressed="${f}" aria-label="${f?'取消收藏':'加入我的最愛'}">${heart(f)}</button></div>`;
+  ${v.tbd?'':`<div class="bs-act"><a class="btn k" href="#v-${v.id.toLowerCase()}">看攤商介紹 →</a><button class="heart" type="button" data-f="${v.id}" aria-pressed="${f}" aria-label="${f?'取消收藏':'加入我的最愛'}">${heart(f)}</button></div>`}`;
   document.documentElement.style.setProperty('--sh',BS.offsetHeight+'px')}
 function openSheet(id,kb){sel=byId(id).id;drawMap(big,sel);fillSheet();BS.classList.add('on');BS.setAttribute('aria-hidden','false');document.body.classList.add('sheet-open');
-  if(kb)BS.querySelector('.btn.k').focus({preventScroll:true})}
+  if(kb)BS.querySelector('.btn.k,.x')?.focus({preventScroll:true})}
 function closeSheet(redraw=true){if(!sel&&!BS.classList.contains('on'))return;const was=sel;sel=null;BS.classList.remove('on');BS.setAttribute('aria-hidden','true');document.body.classList.remove('sheet-open');
   if(redraw&&route==='map')drawMap(big,null);if(was)document.querySelector(`#bigmap [data-b="${was}"]`)?.focus({preventScroll:true})}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&sel)closeSheet()});
