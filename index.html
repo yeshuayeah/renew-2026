@@ -304,6 +304,7 @@ body.sheet-open .toast{bottom:calc(var(--sh,220px) + 12px)}
 .chips.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
 /* 手機：地圖高一點 */
 @media(max-width:600px){#bigmap{height:min(92vw,60vh);max-height:none}}
+@media(hover:hover) and (pointer:fine){.chips,.gal{cursor:grab}.chips.dragging,.gal.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}.chips.dragging *,.gal.dragging *{pointer-events:none}}
 </style>
 </head>
 <body>
@@ -730,6 +731,14 @@ document.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList
 addEventListener('resize',fadeAll);
 {let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;fadeAll()})}).observe(document.querySelector('main'),{childList:true,subtree:true})}
 fadeAll();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fadeAll);
+
+
+/* ---------- 電腦用滑鼠也能拖動橫向分類列、相簿 ---------- */
+{let d=null;
+ document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;const c=e.target.closest('.chips,.gal');if(!c||c.scrollWidth<=c.clientWidth)return;d={c,x:e.clientX,l:c.scrollLeft,m:false}});
+ addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>5){d.m=true;d.c.classList.add('dragging')}if(d.m)d.c.scrollLeft=d.l-dx});
+ addEventListener('pointerup',()=>{if(!d)return;const c=d.c,m=d.m;d=null;c.classList.remove('dragging');if(m){const k=ev=>{ev.stopPropagation();ev.preventDefault()};addEventListener('click',k,true);setTimeout(()=>removeEventListener('click',k,true),0)}});
+}
 
 /* ---------- 回到最上面 ---------- */
 const TT=document.getElementById('totop');
