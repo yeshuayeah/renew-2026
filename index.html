@@ -582,11 +582,10 @@ const BP=panner(big,isPhone()?MSTART:VB);const zoomTo=t=>BP.zoomTo(t);
 let cat='全部';
 const card=v=>`<div class="vc${isFav(v.id)?' fav':''}"><a href="#v-${v.id.toLowerCase()}">${vthumb(v)}<span><b class="nm">${esc(v.name)}</b><small>${sid(v)}・${esc(v.desc)}</small></span></a><button class="heart" type="button" data-f="${v.id}" aria-pressed="${isFav(v.id)}" aria-label="${isFav(v.id)?'取消收藏':'加入我的最愛'}">${heart(isFav(v.id))}</button></div>`;
 function listView(){
-  const opts=['全部',...CATS,'貨卡車','我的最愛'];
+  const opts=['全部',...CATS,'我的最愛'];
   document.getElementById('cats').innerHTML=opts.map(c=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${c==='我的最愛'?'♡ ':''}${esc(c)}${c==='我的最愛'&&favs.length?' '+favs.length:''}</button>`).join('');
   let html;
   if(cat==='我的最愛'){const f=V.filter(v=>isFav(v.id)&&!v.tbd);html=f.length?`<div class="cat"><h2><img src="${asset('char-coral-arms.png')}" alt="">我的最愛 <small>${f.length} 攤</small></h2><div class="grid">${f.map(card).join('')}</div></div>`:`<div class="empty"><img src="${asset('char-coral-arms.png')}" alt="">還沒有收藏的攤商，按攤商旁的愛心就能加入。</div>`}
-  else if(cat==='貨卡車'){const l=V.filter(v=>v.truck);html=`<div class="cat"><h2><img src="${asset('char-coral-and-blue.png')}" alt="">A 區貨卡車 <small>${l.length} 攤</small></h2><p class="note" style="margin:-4px 0 12px">依進場順序停放，確切車位活動當天公布。</p><div class="grid">${l.map(card).join('')}</div></div>`}
   else html=CATS.filter(c=>cat==='全部'||c===cat).map(c=>{const l=V.filter(v=>v.cat===c&&!v.tbd);return `<div class="cat"><h2><img src="${asset(CHAR[c])}" alt="">${esc(c)} <small>${l.length} 攤</small></h2><div class="grid">${l.map(card).join('')}</div></div>`}).join('');
   document.getElementById('list').innerHTML=html;
 }
