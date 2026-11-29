@@ -349,8 +349,8 @@ body.sheet-open .toast{bottom:calc(var(--sh,220px) + 12px)}
 /* 不管從哪個網址進來（/、/index.html、帶 ?fbclid= 等分享參數），都記在同一條路徑 */
 window.goatcounter={path:function(){return location.pathname.replace(/index\.html?$/,'')||'/'}};
 </script>
-<script src="data/event.js"></script>
-<script src="data/vendors.js"></script>
+<script src="data/event.js?v=20261129"></script>
+<script src="data/vendors.js?v=20261129"></script>
 <script data-goatcounter="https://yeshuayeah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
 <script>
@@ -587,22 +587,24 @@ function vendorView(v){
 
 /* ---------- schedule ---------- */
 const mins=t=>{const [a,b]=t.split(':');return +a*60+ +b};
-const SHOW_SCHED=SCHEDULE_READY||new URLSearchParams(location.search).has('preview');
+/* 就算瀏覽器還留著舊版 event.js 也不會壞掉 */
+const STG_=typeof STAGES!=='undefined'?STAGES:[{name:'主舞台',santa:true,days:DAYS}];
+const SHOW_SCHED=(typeof SCHEDULE_READY!=='undefined'&&SCHEDULE_READY)||new URLSearchParams(location.search).has('preview');
 let stg=0;
 /* 倒數格式統一：13 天 3 小時；不到一天時 3 小時 20 分 */
 function cdParts(left){const mm=Math.floor(left/60000),d=Math.floor(mm/1440),h=Math.floor(mm%1440/60),mi=mm%60;return d?[[d,'天'],[h,'小時']]:[[h,'小時'],[mi,'分']]}
 const cdHTML=left=>cdParts(left).map(([n,u])=>` <b>${n}</b> ${u}`).join('')+' ';
 function scheduleView(){
-  const st=status(),S=STAGES[stg];
+  const st=status(),S=STG_[stg];
   const live=SHOW_SCHED&&st.k==='live'?st:null;
   let bar='';
   if(live){const {cur,next}=nowItem(live.di,live.m,stg);bar=`<div class="nowbar"><span class="dot"></span><b>${cur?'現在：'+esc(cur.t):'中場休息中'}</b>${cur?`<small>${esc(cur.s)}・到 ${hm(cur.b)}</small>`:''}${next?`<small>接下來 ${hm(next.a)}　${esc(next.t)}</small>`:''}</div>`}
   else if(st.k==='before')bar=`<div class="nowbar cd" style="background:var(--butter)"><span class="cdt">距離開幕還有${cdHTML(st.left)}</span>${SHOW_SCHED?'<small>活動當天這裡會即時標出正在進行的節目</small>':''}</div>`;
-  const where=STAGES.map(x=>`<a class="btn k" href="#map" data-ping="${esc(x.name)}">${esc(x.name)}在哪裡？看地圖 →</a>`).join('');
+  const where=STG_.map(x=>`<a class="btn k" href="#map" data-ping="${esc(x.name)}">${esc(x.name)}在哪裡？看地圖 →</a>`).join('');
   const V=document.getElementById('v-schedule');
   if(!SHOW_SCHED){
     V.innerHTML=`<div class="sch-h"><img src="${asset('char-sky-notes.png')}" alt=""><h2>舞台節目表</h2></div>${bar}
-    <div class="soon"><img src="${asset('char-peach.png')}" alt=""><b>節目表即將公布</b><p>${STAGES.map(x=>esc(x.name)).join('、')}的節目正在安排中，敬請期待！</p></div>
+    <div class="soon"><img src="${asset('char-peach.png')}" alt=""><b>節目表即將公布</b><p>${STG_.map(x=>esc(x.name)).join('、')}的節目正在安排中，敬請期待！</p></div>
     <div class="sch-foot">${where}</div>`;return}
   const H=(S1-S0)*PX;let hours='';for(let m=Math.ceil(S0/60)*60;m<=S1;m+=60)hours+=`<span style="top:${(m-S0)*PX}px">${String(m/60).padStart(2,'0')}:00</span>`;
   const col=(d,di)=>{let lines='';for(let m=Math.ceil(S0/60)*60;m<=S1;m+=60)lines+=`<div class="hl" style="top:${(m-S0)*PX}px"></div>`;
@@ -610,7 +612,7 @@ function scheduleView(){
     const rec=(S.santa?RECUR:[]).map(r=>{const a=mins(r[0]),b=mins(r[1]);const now=live&&live.di===di&&live.m>=a&&live.m<b;return `<div class="blk r${now?' now':''}" style="top:${(a-S0)*PX}px;height:${(b-a)*PX-4}px"><div class="pill"><em>${r[0]}–${r[1]}</em><b>聖誕老人巡場</b><i>發糖果・合照</i></div></div>`}).join('');
     const nl=live&&live.di===di?`<div class="nowline" style="top:${(live.m-S0)*PX}px"></div>`:'';
     return `<div class="col" style="height:${H}px">${lines}${blk}${rec}${nl}</div>`};
-  V.innerHTML=`<div class="chips stg" role="group" aria-label="切換舞台">${STAGES.map((x,i)=>`<button class="chip" type="button" data-stg="${i}" aria-pressed="${i===stg}">${esc(x.name)}</button>`).join('')}</div>
+  V.innerHTML=`<div class="chips stg" role="group" aria-label="切換舞台">${STG_.map((x,i)=>`<button class="chip" type="button" data-stg="${i}" aria-pressed="${i===stg}">${esc(x.name)}</button>`).join('')}</div>
   <div class="sch-h"><img src="${asset('char-sky-notes.png')}" alt=""><h2>${esc(S.name)}節目時刻表</h2></div>${bar}
   <div class="sch"><div></div>${S.days.map(d=>`<div class="dh">${d.d}<small>${d.w}</small></div>`).join('')}
   <div class="tcol" style="height:${H}px">${hours}${live?`<span class="nowt" style="top:${(live.m-S0)*PX}px">${hm(live.m)}</span>`:''}</div>${S.days.map((d,i)=>col(d,i)).join('')}</div>
@@ -636,7 +638,7 @@ function status(){const n=tpNow(),d=new Date(n),day=d.toISOString().slice(0,10),
   if(di>=0&&m>=mins(OPEN)&&m<mins(CLOSE))return {k:'live',di,m};
   if(n<tpAt(EVDAYS[EVDAYS.length-1],CLOSE))return {k:'between',morning:di>=0&&m<mins(OPEN)};
   return {k:'after'}}
-function nowItem(di,m,k=0){const S=STAGES[k];const its=S.days[di].items.map(i=>({a:mins(i[0]),b:mins(i[1]),t:i[2],s:i[3],r:i})).concat((S.santa?RECUR:[]).map(r=>({a:mins(r[0]),b:mins(r[1]),t:'聖誕老人巡場',s:'發糖果・合照',r})));
+function nowItem(di,m,k=0){const S=STG_[k];const its=S.days[di].items.map(i=>({a:mins(i[0]),b:mins(i[1]),t:i[2],s:i[3],r:i})).concat((S.santa?RECUR:[]).map(r=>({a:mins(r[0]),b:mins(r[1]),t:'聖誕老人巡場',s:'發糖果・合照',r})));
   its.sort((x,y)=>x.a-y.a);return {cur:its.find(x=>m>=x.a&&m<x.b),next:its.find(x=>x.a>m)}}
 const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 function updateCount(){const c=document.getElementById('count'),st=status();c.hidden=false;c.classList.toggle('live',st.k==='live');
