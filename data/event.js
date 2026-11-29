@@ -28,3 +28,9 @@ const STAGES=[
 
 /* 聖誕老人巡場 [開始, 結束]（每天一樣） */
 const RECUR=[['16:00','16:30'],['18:00','18:30']];
+
+/* 網頁右下角的兩個外部連結（留空 '' 會顯示「即將開放」） */
+const LINKS={
+  prayer:'https://yeshuayeah1225-tech.github.io/prayer-box/',  /* 代禱留言牆 */
+  photos:''                                                   /* 遊客照片上傳（Google 雲端資料夾或表單網址） */
+};

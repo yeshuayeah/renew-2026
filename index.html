@@ -305,6 +305,26 @@ body.sheet-open .toast{bottom:calc(var(--sh,220px) + 12px)}
 /* 手機：地圖高一點 */
 @media(max-width:600px){#bigmap{height:min(92vw,60vh);max-height:none}}
 @media(hover:hover) and (pointer:fine){.chips,.gal{cursor:grab}.chips.dragging,.gal.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}.chips.dragging *,.gal.dragging *{pointer-events:none}}
+
+/* ---------- 右下角外部連結（代禱牆、上傳照片） ---------- */
+.flinks{position:fixed;right:max(12px,calc(50% - 480px + 12px));bottom:calc(14px + env(safe-area-inset-bottom));z-index:19;display:flex;flex-direction:column;gap:10px;
+  transition:transform .4s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+.flink{position:relative;display:flex;flex-direction:column;align-items:center;width:76px;text-decoration:none;color:var(--ink);-webkit-tap-highlight-color:transparent;cursor:pointer;background:none;border:0;padding:0;font:inherit}
+.flink .bub{position:relative;width:66px;height:66px;border-radius:50%;background:var(--paper);border:2px solid var(--line-2);box-shadow:0 4px 0 rgba(62,58,57,.08);display:grid;place-items:center;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.flink .bub img{width:56px;margin-top:4px}
+.flink .ico{position:absolute;right:-4px;top:-4px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--paper)}
+.flink .ico svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.flink.pray .bub{background:#ffe3ec}.flink.pray .ico{background:#f0789a}
+.flink.photo .bub{background:#fff1c7}.flink.photo .ico{background:#f2a93b}
+.flink .lb{margin-top:5px;font:700 12.5px/1 var(--font);background:var(--paper);border:1.5px solid var(--line-2);border-radius:999px;padding:5px 9px;white-space:nowrap}
+.flink:hover .bub,.flink:focus-visible .bub{transform:translateY(-4px) rotate(-5deg)}
+.flink:active .bub{transform:scale(.92)}
+.flinks.peek .flink .bub img{animation:peek 2.8s ease-in-out infinite}.flinks.peek .flink.photo .bub img{animation-delay:-1.4s}
+.totop{bottom:var(--tt-b,0)}
+@media(min-width:601px){.totop{right:max(100px,calc(50% - 480px + 100px))}}
+@media(max-width:600px){.flink{width:62px}.flink .bub{width:54px;height:54px}.flink .bub img{width:46px}.flink .ico{width:22px;height:22px}.flink .ico svg{width:12px;height:12px}.flink .lb{font-size:11px;padding:4px 7px}}
+body.sheet-open .flinks{transform:translateX(130%);opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.flinks .flink .bub img{animation:none!important}}
 </style>
 </head>
 <body>
@@ -345,12 +365,16 @@ body.sheet-open .toast{bottom:calc(var(--sh,220px) + 12px)}
 </div>
 <div class="bsheet" id="bsheet" role="dialog" aria-modal="false" aria-labelledby="bs-name" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><img alt="" src="assets/characters/char-pink-sparkle.png"><span></span></div>
+<div class="flinks peek" role="navigation" aria-label="更多連結">
+  <a class="flink pray" id="lk-prayer" target="_blank" rel="noopener"><span class="bub"><img src="assets/characters/char-pink-sparkle.png" alt=""><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span></span><span class="lb">代禱留言牆</span></a>
+  <a class="flink photo" id="lk-photos" target="_blank" rel="noopener"><span class="bub"><img src="assets/characters/char-mango.png" alt=""><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></span><span class="lb">上傳市集照片</span></a>
+</div>
 <button class="totop" id="totop" type="button" aria-label="回到最上面" tabindex="-1"><span class="say">回到最上面！</span><img src="assets/characters/char-sky-notes.png" alt=""></button>
 <script>
 /* 不管從哪個網址進來（/、/index.html、帶 ?fbclid= 等分享參數），都記在同一條路徑 */
 window.goatcounter={path:function(){return location.pathname.replace(/index\.html?$/,'')||'/'}};
 </script>
-<script src="data/event.js?v=20261129"></script>
+<script src="data/event.js?v=20261129b"></script>
 <script src="data/vendors.js?v=20261129"></script>
 <script data-goatcounter="https://yeshuayeah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
@@ -739,6 +763,12 @@ fadeAll();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fade
  addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>5){d.m=true;d.c.classList.add('dragging')}if(d.m)d.c.scrollLeft=d.l-dx});
  addEventListener('pointerup',()=>{if(!d)return;const c=d.c,m=d.m;d=null;c.classList.remove('dragging');if(m){const k=ev=>{ev.stopPropagation();ev.preventDefault()};addEventListener('click',k,true);setTimeout(()=>removeEventListener('click',k,true),0)}});
 }
+
+
+/* ---------- 右下角外部連結 ---------- */
+[['lk-prayer','prayer','代禱留言牆即將開放'],['lk-photos','photos','照片上傳即將開放，活動當天見！']].forEach(([id,k,soon])=>{
+  const a=document.getElementById(id),u=typeof LINKS!=='undefined'&&LINKS[k];
+  if(u)a.href=u;else{a.href='#';a.addEventListener('click',e=>{e.preventDefault();toast('char-mango.png',soon)})}});
 
 /* ---------- 回到最上面 ---------- */
 const TT=document.getElementById('totop');
