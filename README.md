@@ -55,12 +55,21 @@ const SLOTS={
 
 ### 4. 營業時間、節目表（data/event.js）
 - `OPEN`、`CLOSE`：營業時間，倒數和「市集進行中」都看這裡
-- `DAYS`：每天的節目 `[開始, 結束, 節目名稱, 說明]`
-- 目前節目表是**範例**，正式節目確定後要替換，並把 `S0`、`S1` 改成實際的起訖時間
+- `SCHEDULE_READY`：節目表公布了沒。`false` 時活動時間頁只顯示「節目表即將公布」，改成 `true` 才會顯示節目表
+- `STAGES`：每個舞台（主舞台、小舞台）的節目，`days` 裡每天的節目 `[開始, 結束, 節目名稱, 說明]`
+- `RECUR`：聖誕老人巡場時段（只顯示在 `santa:true` 的舞台）
+- 目前節目是**範例**，正式節目確定後替換；`S0`、`S1` 是時間表的起訖時間
 
 ### 5. 預覽活動當天的畫面
 網址後面加 `?now=時間`，例如：
 `https://yeshuayeah.github.io/renew-2026/?now=2026-12-12T16:30#schedule`
+
+節目表還沒公布（`SCHEDULE_READY=false`）時，想先看節目表效果，網址加 `?preview`：
+`https://yeshuayeah.github.io/renew-2026/?preview#schedule`（可以和 `now` 一起用：`?preview&now=2026-12-12T16:30`）
+
+### 6. 分享預覽圖
+貼到 LINE / FB 時顯示的圖是 `assets/brand/og-image.jpg`（1200×630），文字在 index.html 開頭的 `og:` 標籤。
+更新圖片後 LINE 可能會快取舊圖一段時間。
 
 ## 上傳到 GitHub 的注意事項
 - GitHub 網頁一次最多上傳 100 個檔案，多的要分批
@@ -70,5 +79,5 @@ const SLOTS={
 
 ## 還沒完成的事
 - D 區（28 攤）與 B33、B34 還沒有地圖位置，目前只在攤商頁顯示編號
-- 節目表是範例
+- 節目表是範例，尚未公布（`SCHEDULE_READY=false`）
 - A 區 11 台貨卡車、咪哩Christmas 沒有照片；一片花磚 V036_02.jpg 原檔損壞

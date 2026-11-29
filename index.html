@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>耶YEAH!市集 攤位地圖</title>
+<meta name="description" content="2026 耶YEAH!市集 RENEW｜12/12（六）–12/13（日）15:00–20:30 台塑王氏昆仲公園。攤商介紹、場地地圖、舞台節目一次看。">
+<meta name="theme-color" content="#fee994">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="耶YEAH!市集">
+<meta property="og:title" content="2026 耶YEAH!市集 RENEW｜12/12–12/13">
+<meta property="og:description" content="台塑王氏昆仲公園・15:00–20:30。攤商介紹、場地地圖、舞台節目一次看，一起來逛！">
+<meta property="og:url" content="https://yeshuayeah.github.io/renew-2026/">
+<meta property="og:image" content="https://yeshuayeah.github.io/renew-2026/assets/brand/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -282,6 +294,16 @@ body.sheet-open .toast{bottom:calc(var(--sh,220px) + 12px)}
 .vc.flash{animation:fl 1.6s ease-out}
 .vc a:active{opacity:.7}
 @media(prefers-reduced-motion:reduce){.ping,.in-r,.in-l,.in-f,.vc.flash,.kv .c{animation:none}}
+
+/* 倒數（活動時間頁）、節目表即將公布、舞台切換 */
+.nowbar .cdt{font-size:17px;font-weight:700}.nowbar .cdt b{font-size:22px;font-weight:900;margin:0 3px;font-variant-numeric:tabular-nums}
+.soon{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:28px 18px 24px;border-radius:22px;background:var(--paper);border:1.5px dashed var(--line-2)}
+.soon img{width:92px}.soon b{font-size:22px;font-weight:900}.soon p{margin:0;color:var(--mute);font-size:15px}
+.chips.stg{margin-bottom:6px}
+/* 分類列：右邊還有東西時淡出提示 */
+.chips.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+/* 手機：地圖高一點 */
+@media(max-width:600px){#bigmap{height:min(92vw,60vh);max-height:none}}
 </style>
 </head>
 <body>
@@ -526,7 +548,10 @@ function panner(svg,start){
   svg.addEventListener('wheel',e=>{e.preventDefault();const [sx,sy]=toSvg(e.clientX,e.clientY);P.zoomBy(e.deltaY>0?1.12:.89,sx,sy)},{passive:false});
   P.set(start);PANS[svg.id]=P;return P;
 }
-const big=document.getElementById('bigmap');const BP=panner(big,VB);const zoomTo=t=>BP.zoomTo(t);
+const big=document.getElementById('bigmap');
+/* 手機一進地圖先看牛車廣場（含 B、C 區）；按「全區」可看整張 */
+const MSTART=[620,199,1000,526],isPhone=()=>matchMedia('(max-width:600px)').matches;
+const BP=panner(big,isPhone()?MSTART:VB);const zoomTo=t=>BP.zoomTo(t);
 
 /* ---------- views ---------- */
 let cat='全部';
@@ -560,24 +585,36 @@ function vendorView(v){
   if(z){const mz=vbox(v);const mi=document.getElementById('mini');drawMap(mi,v.id);panner(mi,fit(mz,20))}
 }
 
-/* ---------- schedule (sample) ---------- */
+/* ---------- schedule ---------- */
 const mins=t=>{const [a,b]=t.split(':');return +a*60+ +b};
+const SHOW_SCHED=SCHEDULE_READY||new URLSearchParams(location.search).has('preview');
+let stg=0;
+/* 倒數格式統一：13 天 3 小時；不到一天時 3 小時 20 分 */
+function cdParts(left){const mm=Math.floor(left/60000),d=Math.floor(mm/1440),h=Math.floor(mm%1440/60),mi=mm%60;return d?[[d,'天'],[h,'小時']]:[[h,'小時'],[mi,'分']]}
+const cdHTML=left=>cdParts(left).map(([n,u])=>` <b>${n}</b> ${u}`).join('')+' ';
 function scheduleView(){
-  const H=(S1-S0)*PX;let hours='';for(let m=S0;m<=S1;m+=60)hours+=`<span style="top:${(m-S0)*PX}px">${String(m/60).padStart(2,'0')}:00</span>`;
-  const st=status(),live=st.k==='live'?st:null;
-  const col=(d,di)=>{let lines='';for(let m=S0;m<=S1;m+=60)lines+=`<div class="hl" style="top:${(m-S0)*PX}px"></div>`;
+  const st=status(),S=STAGES[stg];
+  const live=SHOW_SCHED&&st.k==='live'?st:null;
+  let bar='';
+  if(live){const {cur,next}=nowItem(live.di,live.m,stg);bar=`<div class="nowbar"><span class="dot"></span><b>${cur?'現在：'+esc(cur.t):'中場休息中'}</b>${cur?`<small>${esc(cur.s)}・到 ${hm(cur.b)}</small>`:''}${next?`<small>接下來 ${hm(next.a)}　${esc(next.t)}</small>`:''}</div>`}
+  else if(st.k==='before')bar=`<div class="nowbar cd" style="background:var(--butter)"><span class="cdt">距離開幕還有${cdHTML(st.left)}</span>${SHOW_SCHED?'<small>活動當天這裡會即時標出正在進行的節目</small>':''}</div>`;
+  const where=STAGES.map(x=>`<a class="btn k" href="#map" data-ping="${esc(x.name)}">${esc(x.name)}在哪裡？看地圖 →</a>`).join('');
+  const V=document.getElementById('v-schedule');
+  if(!SHOW_SCHED){
+    V.innerHTML=`<div class="sch-h"><img src="${asset('char-sky-notes.png')}" alt=""><h2>舞台節目表</h2></div>${bar}
+    <div class="soon"><img src="${asset('char-peach.png')}" alt=""><b>節目表即將公布</b><p>${STAGES.map(x=>esc(x.name)).join('、')}的節目正在安排中，敬請期待！</p></div>
+    <div class="sch-foot">${where}</div>`;return}
+  const H=(S1-S0)*PX;let hours='';for(let m=Math.ceil(S0/60)*60;m<=S1;m+=60)hours+=`<span style="top:${(m-S0)*PX}px">${String(m/60).padStart(2,'0')}:00</span>`;
+  const col=(d,di)=>{let lines='';for(let m=Math.ceil(S0/60)*60;m<=S1;m+=60)lines+=`<div class="hl" style="top:${(m-S0)*PX}px"></div>`;
     const blk=d.items.map((it,i)=>{const a=mins(it[0]),b=mins(it[1]);const now=live&&live.di===di&&live.m>=a&&live.m<b;return `<div class="blk ${i%2?'p':'g'}${now?' now':''}" style="top:${(a-S0)*PX}px;height:${(b-a)*PX-4}px"><span class="tm">${it[0]}–${it[1]}</span><b>${esc(it[2])}</b><i>${esc(it[3])}</i></div>`}).join('');
-    const rec=RECUR.map(r=>{const a=mins(r[0]),b=mins(r[1]);const now=live&&live.di===di&&live.m>=a&&live.m<b;return `<div class="blk r${now?' now':''}" style="top:${(a-S0)*PX}px;height:${(b-a)*PX-4}px"><div class="pill"><em>${r[0]}–${r[1]}</em><b>聖誕老人巡場</b><i>發糖果・合照</i></div></div>`}).join('');
+    const rec=(S.santa?RECUR:[]).map(r=>{const a=mins(r[0]),b=mins(r[1]);const now=live&&live.di===di&&live.m>=a&&live.m<b;return `<div class="blk r${now?' now':''}" style="top:${(a-S0)*PX}px;height:${(b-a)*PX-4}px"><div class="pill"><em>${r[0]}–${r[1]}</em><b>聖誕老人巡場</b><i>發糖果・合照</i></div></div>`}).join('');
     const nl=live&&live.di===di?`<div class="nowline" style="top:${(live.m-S0)*PX}px"></div>`:'';
     return `<div class="col" style="height:${H}px">${lines}${blk}${rec}${nl}</div>`};
-  let bar='';
-  if(live){const {cur,next}=nowItem(live.di,live.m);bar=`<div class="nowbar"><span class="dot"></span><b>${cur?'現在：'+esc(cur.t):'中場休息中'}</b>${cur?`<small>${esc(cur.s)}・到 ${hm(cur.b)}</small>`:''}${next?`<small>接下來 ${hm(next.a)}　${esc(next.t)}</small>`:''}</div>`}
-  else if(st.k==='before'){const dd=Math.ceil(st.left/864e5);bar=`<div class="nowbar" style="background:var(--butter)"><b>還有 ${dd} 天開幕</b><small>活動當天這裡會即時標出正在進行的節目</small></div>`}
-  document.getElementById('v-schedule').innerHTML=`<div class="sch-h"><img src="${asset('char-sky-notes.png')}" alt=""><h2>主舞台節目時刻表</h2></div>${bar}
-  <div class="sch"><div></div>${DAYS.map(d=>`<div class="dh">${d.d}<small>${d.w}</small></div>`).join('')}
-  <div class="tcol" style="height:${H}px">${hours}${live?`<span class="nowt" style="top:${(live.m-S0)*PX}px">${hm(live.m)}</span>`:''}</div>${DAYS.map((d,i)=>col(d,i)).join('')}</div>
-
-  <div class="sch-foot"><a class="btn k" href="#map" data-ping="主舞台">主舞台在哪裡？看地圖 →</a></div>`;
+  V.innerHTML=`<div class="chips stg" role="group" aria-label="切換舞台">${STAGES.map((x,i)=>`<button class="chip" type="button" data-stg="${i}" aria-pressed="${i===stg}">${esc(x.name)}</button>`).join('')}</div>
+  <div class="sch-h"><img src="${asset('char-sky-notes.png')}" alt=""><h2>${esc(S.name)}節目時刻表</h2></div>${bar}
+  <div class="sch"><div></div>${S.days.map(d=>`<div class="dh">${d.d}<small>${d.w}</small></div>`).join('')}
+  <div class="tcol" style="height:${H}px">${hours}${live?`<span class="nowt" style="top:${(live.m-S0)*PX}px">${hm(live.m)}</span>`:''}</div>${S.days.map((d,i)=>col(d,i)).join('')}</div>
+  <div class="sch-foot"><a class="btn k" href="#map" data-ping="${esc(S.name)}">${esc(S.name)}在哪裡？看地圖 →</a></div>`;
 }
 
 /* ---------- 分享攤商 ---------- */
@@ -599,13 +636,12 @@ function status(){const n=tpNow(),d=new Date(n),day=d.toISOString().slice(0,10),
   if(di>=0&&m>=mins(OPEN)&&m<mins(CLOSE))return {k:'live',di,m};
   if(n<tpAt(EVDAYS[EVDAYS.length-1],CLOSE))return {k:'between',morning:di>=0&&m<mins(OPEN)};
   return {k:'after'}}
-function nowItem(di,m){const its=DAYS[di].items.map(i=>({a:mins(i[0]),b:mins(i[1]),t:i[2],s:i[3],r:i})).concat(RECUR.map(r=>({a:mins(r[0]),b:mins(r[1]),t:'聖誕老人巡場',s:'發糖果・合照',r})));
+function nowItem(di,m,k=0){const S=STAGES[k];const its=S.days[di].items.map(i=>({a:mins(i[0]),b:mins(i[1]),t:i[2],s:i[3],r:i})).concat((S.santa?RECUR:[]).map(r=>({a:mins(r[0]),b:mins(r[1]),t:'聖誕老人巡場',s:'發糖果・合照',r})));
   its.sort((x,y)=>x.a-y.a);return {cur:its.find(x=>m>=x.a&&m<x.b),next:its.find(x=>x.a>m)}}
 const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 function updateCount(){const c=document.getElementById('count'),st=status();c.hidden=false;c.classList.toggle('live',st.k==='live');
-  if(st.k==='before'){const mm=Math.floor(st.left/60000),d=Math.floor(mm/1440),h=Math.floor(mm%1440/60),mi=mm%60;
-    c.innerHTML=`<img src="${asset('char-mango.png')}" alt="">距離開幕還有 ${d?`<b>${d}</b>天<b>${h}</b>小時`:`<b>${h}</b>小時<b>${mi}</b>分`}`}
-  else if(st.k==='live'){const {cur}=nowItem(st.di,st.m);c.innerHTML=`<span class="dot"></span>市集進行中！${cur?`主舞台：<strong>${esc(cur.t)}</strong>`:'快來逛逛'}`}
+  if(st.k==='before')c.innerHTML=`<img src="${asset('char-mango.png')}" alt="">距離開幕還有 ${cdHTML(st.left)}`;
+  else if(st.k==='live'){const cur=SHOW_SCHED?nowItem(st.di,st.m).cur:null;c.innerHTML=`<span class="dot"></span>市集進行中！${cur?`主舞台：<strong>${esc(cur.t)}</strong>`:'快來逛逛'}`}
   else if(st.k==='between')c.innerHTML=`<img src="${asset('char-sky-cloud.png')}" alt="">${st.morning?`今天 ${OPEN} 開門，等你喔！`:`今天辛苦了，明天 ${OPEN} 見！`}`;
   else c.innerHTML=`<img src="${asset('char-coral-arms.png')}" alt="">2026 市集圓滿落幕，謝謝大家！`;
   if(route==='schedule')scheduleView()}
@@ -663,6 +699,7 @@ document.addEventListener('click',e=>{
   const f=e.target.closest('[data-f]');if(f){e.preventDefault();toggleFav(f.dataset.f);return}
   const sh=e.target.closest('[data-share]');if(sh){shareVendor(byId(sh.dataset.share));return}
   const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;listView();const L=document.getElementById('list'),y=L.getBoundingClientRect().top+scrollY-140;if(scrollY>y)scrollTo({top:y,behavior:'instant'});return}
+  const sg=e.target.closest('[data-stg]');if(sg){stg=+sg.dataset.stg;scheduleView();return}
   const zm=e.target.closest('[data-zoom]');if(zm)pendingZoom=zm.dataset.zoom;
   const pg=e.target.closest('[data-ping]');if(pg)pendingPing=pg.dataset.ping;
   const zi=e.target.closest('[data-zin]');if(zi){PANS[zi.dataset.zin]?.zoomBy(.7);return}
@@ -682,6 +719,15 @@ document.addEventListener('click',e=>{
 big.addEventListener('keydown',e=>{const s=e.target.closest('.stall');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openSheet(s.dataset.b,true)}});
 route=render();updateCount();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(route==='map'||route==='vendor')render()});setInterval(updateCount,30000);
+
+
+/* ---------- 分類列右側淡出 ---------- */
+const chipFade=c=>c.classList.toggle('more',c.scrollLeft+c.clientWidth<c.scrollWidth-6);
+const fadeAll=()=>document.querySelectorAll('.chips').forEach(chipFade);
+document.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList.contains('chips'))chipFade(e.target)},true);
+addEventListener('resize',fadeAll);
+{let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;fadeAll()})}).observe(document.querySelector('main'),{childList:true,subtree:true})}
+fadeAll();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fadeAll);
 
 /* ---------- 回到最上面 ---------- */
 const TT=document.getElementById('totop');
