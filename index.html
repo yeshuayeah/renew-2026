@@ -322,7 +322,7 @@ body.sheet-open .toast{bottom:calc(var(--sh,220px) + 12px)}
 .flinks.peek .flink .bub img{animation:peek 2.8s ease-in-out infinite}.flinks.peek .flink.photo .bub img{animation-delay:-1.4s}
 .totop{bottom:var(--tt-b,0)}
 @media(min-width:601px){.totop{right:max(100px,calc(50% - 480px + 100px))}}
-@media(max-width:600px){.flink{width:62px}.flink .bub{width:54px;height:54px}.flink .bub img{width:46px}.flink .ico{width:22px;height:22px}.flink .ico svg{width:12px;height:12px}.flink .lb{font-size:11px;padding:4px 7px}}
+@media(max-width:600px){.flinks{gap:8px;right:10px}.flink{width:auto}.flink .bub{width:44px;height:44px;border-width:1.5px}.flink .bub img{width:36px;margin-top:3px}.flink .ico{width:18px;height:18px;right:-5px;top:-5px;border-width:1.5px}.flink .ico svg{width:10px;height:10px}.flink .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0;border:0}}
 body.sheet-open .flinks{transform:translateX(130%);opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.flinks .flink .bub img{animation:none!important}}
 </style>
@@ -366,8 +366,8 @@ body.sheet-open .flinks{transform:translateX(130%);opacity:0;pointer-events:none
 <div class="bsheet" id="bsheet" role="dialog" aria-modal="false" aria-labelledby="bs-name" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><img alt="" src="assets/characters/char-pink-sparkle.png"><span></span></div>
 <div class="flinks peek" role="navigation" aria-label="更多連結">
-  <a class="flink pray" id="lk-prayer" target="_blank" rel="noopener"><span class="bub"><img src="assets/characters/char-pink-sparkle.png" alt=""><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span></span><span class="lb">代禱留言牆</span></a>
-  <a class="flink photo" id="lk-photos" target="_blank" rel="noopener"><span class="bub"><img src="assets/characters/char-mango.png" alt=""><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></span><span class="lb">上傳市集照片</span></a>
+  <a class="flink pray" id="lk-prayer" aria-label="代禱留言牆（另開新分頁）" target="_blank" rel="noopener"><span class="bub"><img src="assets/characters/char-pink-sparkle.png" alt=""><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span></span><span class="lb">代禱留言牆</span></a>
+  <a class="flink photo" id="lk-photos" aria-label="上傳市集照片（另開新分頁）" target="_blank" rel="noopener"><span class="bub"><img src="assets/characters/char-mango.png" alt=""><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></span><span class="lb">上傳市集照片</span></a>
 </div>
 <button class="totop" id="totop" type="button" aria-label="回到最上面" tabindex="-1"><span class="say">回到最上面！</span><img src="assets/characters/char-sky-notes.png" alt=""></button>
 <script>
