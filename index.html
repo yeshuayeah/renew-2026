@@ -474,7 +474,7 @@ const FAC=[
  {t:'牛車廣場',area:{x:650,y:240+DY,w:960,h:620}},{t:'老樹廣場',area:{x:20,y:280+DY,w:620,h:560}},
  {t:'主入口',pts:[[1530,256+DY]]},{t:'次入口',pts:[[640,85]]},{t:'服務台',pts:[[465,284]]},{t:'D 區',area:{x:400,y:100,w:440,h:740}},
  {t:'主舞台',pts:[[398,640+DY]]},{t:'小舞台',pts:[[1362,212+DY]]},{t:'用餐區',pts:[[965,752+DY],[1327,575+DY]]},
- {t:'聖誕樹',pts:[[1188,690+DY]]},{t:'裝置藝術',pts:[[335,470+DY]]},{t:'洗手間',pts:[[1255,848+DY]]},{t:'昆仲食舍',pts:[[1468,848+DY]]}];
+ {t:'聖誕樹',pts:[[1188,690+DY]]},{t:'裝置藝術',pts:[[500,392+DY],[215,548+DY]]},{t:'洗手間',pts:[[1255,848+DY]]},{t:'昆仲食舍',pts:[[1468,848+DY]]}];
 const facBox=f=>{if(f.area)return f.area;const xs=f.pts.map(p=>p[0]),ys=f.pts.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys);return {x:x-170,y:y-120,w:Math.max(...xs)-x+340,h:Math.max(...ys)-y+240}};
 let favs=[];try{favs=JSON.parse(localStorage.getItem('yeah-favs')||'[]')}catch(e){}
 const isFav=id=>favs.includes(id);
@@ -543,7 +543,8 @@ function drawMap(svg,here){
   rect(S0,30,256,1478,38,19,'m-walk');rect(S0,1476,276,38,488,19,'m-walk');
   /* 老樹廣場 */
   rect(S0,32,303,556,507,26,'m-lawn');
-  el(S0,'circle',{cx:335,cy:470,r:152,class:'m-art'});
+  /* 裝置藝術兩處（照空拍圖）：老樹廣場東北角靠走道、老樹廣場中間偏西 */
+  el(S0,'circle',{cx:500,cy:392,r:72,class:'m-art'});el(S0,'circle',{cx:215,cy:548,r:92,class:'m-art'});
   rect(S0,300,566,196,155,40,'m-stage');
   /* 牛車廣場 */
   rect(S0,672,303,718,507,24,'m-lawn');
@@ -552,9 +553,9 @@ function drawMap(svg,here){
   /* 插畫 */
   [[90,300,110,'tree-gold-star.png'],[186,320,84,'tree-red-star.png'],[85,520,124,'tree-gold-star.png'],[222,640,90,'tree-red-star.png'],[1188,592,124,'tree-gold-star.png']]
     .forEach(([x,y,h,f])=>pic(S1,f,x-h*.36,y,h*.72,h*1.25));
-  pic(S1,'char-mango.png',132,530,96,90);pic(S1,'note-star.png',236,504,66,66);pic(S1,'char-plum-and-lavender.png',300,712,176,102);
+  pic(S1,'char-mango.png',120,560,84,79);pic(S1,'note-star.png',262,470,56,56);pic(S1,'char-plum-and-lavender.png',300,712,176,102);
   /* 文字 */
-  TS(342,482,'裝置藝術區',44);burstS(452,384,30,'#f190b6');
+  TS(500,403,'裝置藝術',30);TS(215,560,'裝置藝術',34);burstS(300,470,30,'#f190b6');
   TS(398,660,'主舞台',44);burstS(472,612,20);
   TS(124,782,'老樹廣場',40);
   TS(882,472,'牛車廣場',46);burstS(990,438,30);
