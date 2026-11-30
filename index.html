@@ -420,7 +420,7 @@ const VB=[0,12,1712,900+DY+70];   /* 底部多留 70，讓右下角的縮放按�
 const ZNAME={A:'牛車廣場 A 區',B:'牛車廣場 B 區',C:'牛車廣場 C 區',D:'服務台走道 D 區'};
 const ZONES=[
  {id:'A',x:740,y:380+DY,w:650,h:400,truck:1},
- {id:'B',x:640,y:280+DY,w:760,h:600,ring:1},{id:'C',x:1400,y:300+DY,w:200,h:500,ring:1},
+ {id:'B',x:640,y:280+DY,w:840,h:620,ring:1},{id:'C',x:1400,y:300+DY,w:200,h:500,ring:1},
  {id:'D',x:420,y:110,w:380,h:720,ring:1}];
 const CATS=['熟食','甜點','飲品','文創'];
 /* 每個分類一隻代表角色＋一個淺色底（取自設計系統色票） */
@@ -447,8 +447,8 @@ const TSLOT=(()=>{const ang=-29,odd=[[790,682],[857,641],[928,601],[998,561],[10
 /* ---------- 牛車廣場四周：B 區、C 區 ----------
    格子位置照 2026 市集地圖設計稿；店名、分類由 data/vendors.js 依攤位編號填入，沒有攤商的格子顯示「攤商資料整理中」。 */
 {const add=(id,zone,x,y,w,h)=>V.push({id,zone,ring:1,tbd:true,name:'',cat:'文創',desc:'攤商資料整理中',ig:'',x,y,w,h});
- for(let k=1;k<=19;k++)add('B'+k,'B',1345-(k-1)*34.6,328+DY,32,44);   /* 北側一排，B1 在東側 */
- for(let k=20;k<=33;k++)add('B'+k,'B',668,380+DY+(k-20)*30.5,60,27);  /* 西側一列 */
+ for(let k=1;k<=19;k++)add('B'+k,'B',1424-(k-1)*41.2,326+DY,38,46);   /* 北側一排，B1 在東側（拉寬到草地兩端） */
+ for(let k=20;k<=33;k++)add('B'+k,'B',668,384+DY+(k-20)*35.5,60,31);  /* 西側一列（延伸到草地底） */
  add('B34','B',601,DY+838,60,30);                                       /* 刺客工作室（主辦攤位）：在走道上 */
  for(let k=1;k<=5;k++)add('C'+k,'C',1410,DY+423+(k-1)*56,56,48);       /* 內側一列 */
  for(let k=6;k<=13;k++)add('C'+k,'C',1530,DY+324+(k-6)*54,58,46);      /* 外側一列 */
@@ -471,7 +471,7 @@ LIST.forEach(([vid,name,cat,area,stall,social,post,desc,about,pics,sells])=>{
 const byId=id=>V.find(v=>v.id.toLowerCase()===String(id).toLowerCase());
 /* 快速找：area 是放大到的範圍，pts 是要標出來的點 */
 const FAC=[
- {t:'牛車廣場',area:{x:650,y:240+DY,w:960,h:620}},{t:'老樹廣場',area:{x:20,y:280+DY,w:620,h:560}},
+ {t:'牛車廣場',area:{x:650,y:240+DY,w:960,h:680}},{t:'老樹廣場',area:{x:20,y:280+DY,w:620,h:560}},
  {t:'主入口',pts:[[1530,256+DY]]},{t:'次入口',pts:[[640,85]]},{t:'服務台',pts:[[560,260]]},{t:'D 區',area:{x:400,y:100,w:440,h:740}},
  {t:'主舞台',pts:[[474,640+DY]]},{t:'小舞台',pts:[[1362,212+DY]]},{t:'用餐區',pts:[[965,752+DY],[1327,575+DY]]},
  {t:'聖誕樹',pts:[[1188,690+DY]]},{t:'裝置藝術',pts:[[516,764],[300,448+DY]]},{t:'洗手間',pts:[[1255,848+DY]]},{t:'昆仲食舍',pts:[[1468,848+DY]]}];
@@ -551,8 +551,8 @@ function drawMap(svg,here){
   el(L0,'circle',{cx:516,cy:764,r:62,class:'m-art'});el(S0,'circle',{cx:300,cy:448,r:88,class:'m-art'});
   rect(S0,376,566,196,155,40,'m-stage');   /* 主舞台靠服務台走道 */
   /* 牛車廣場 */
-  rect(S0,672,303,718,507,24,'m-lawn');
-  el(S0,'polygon',{points:'745,810 1390,440 1390,810',class:'m-lawn2'});
+  rect(S0,672,303,798,577,24,'m-lawn');   /* 草地往右延伸到 C 區走道、往下到園區底 */
+  el(S0,'polygon',{points:'760,880 1470,450 1470,880',class:'m-lawn2'});
   for(const [x,y,r] of [[965,752,60],[1327,575,62]])el(S0,'circle',{cx:x,cy:y,r,class:'m-eat'});
   /* 插畫 */
   [[90,300,110,'tree-gold-star.png'],[186,320,84,'tree-red-star.png'],[85,520,124,'tree-gold-star.png'],[222,640,90,'tree-red-star.png'],[1188,592,124,'tree-gold-star.png']]
