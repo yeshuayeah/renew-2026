@@ -316,15 +316,35 @@ body.sheet-open .toast{bottom:calc(var(--sh,220px) + 12px)}
 .flink .ico svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .flink.pray .bub{background:#ffe3ec}.flink.pray .ico{background:#f0789a}
 .flink.photo .bub{background:#fff1c7}.flink.photo .ico{background:#f2a93b}
-.flink .lb{margin-top:5px;font:700 12.5px/1 var(--font);background:var(--paper);border:1.5px solid var(--line-2);border-radius:999px;padding:5px 9px;white-space:nowrap}
+.flink .lb{position:absolute;right:calc(100% + 10px);top:50%;transform:translate(8px,-50%) scale(.9);transform-origin:right center;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.3,1.5,.5,1);
+  font:700 14px/1 var(--font);background:var(--ink);color:#fff;border-radius:999px;padding:9px 13px;white-space:nowrap;box-shadow:0 4px 12px rgba(62,58,57,.18)}
+.flink .lb::after{content:"";position:absolute;right:-5px;top:50%;width:10px;height:10px;background:var(--ink);transform:translateY(-50%) rotate(45deg);border-radius:2px}
+.flink.show .lb{opacity:1;transform:translate(0,-50%) scale(1)}
+.flink.show .bub{transform:translateY(-3px) rotate(-6deg);border-color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.flink:hover .lb,.flink:focus-visible .lb{opacity:1;transform:translate(0,-50%) scale(1)}}
 .flink:hover .bub,.flink:focus-visible .bub{transform:translateY(-4px) rotate(-5deg)}
 .flink:active .bub{transform:scale(.92)}
 .flinks.peek .flink .bub img{animation:peek 2.8s ease-in-out infinite}.flinks.peek .flink.photo .bub img{animation-delay:-1.4s}
 .totop{bottom:var(--tt-b,0)}
 @media(min-width:601px){.totop{right:max(100px,calc(50% - 480px + 100px))}}
-@media(max-width:600px){.flinks{gap:8px;right:10px}.flink{width:auto}.flink .bub{width:44px;height:44px;border-width:1.5px}.flink .bub img{width:36px;margin-top:3px}.flink .ico{width:18px;height:18px;right:-5px;top:-5px;border-width:1.5px}.flink .ico svg{width:10px;height:10px}.flink .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0;border:0}}
+@media(max-width:600px){.flinks{gap:8px;right:10px}.flink{width:auto}.flink .bub{width:44px;height:44px;border-width:1.5px}.flink .bub img{width:36px;margin-top:3px}.flink .ico{width:18px;height:18px;right:-5px;top:-5px;border-width:1.5px}.flink .ico svg{width:10px;height:10px}.flink .lb{font-size:13px;padding:8px 11px}}
 body.sheet-open .flinks{transform:translateX(130%);opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.flinks .flink .bub img{animation:none!important}}
+
+/* ---------- 心情寄放所（在本頁開啟） ---------- */
+.psheet{position:fixed;inset:0;z-index:40;visibility:hidden}
+.psheet .ps-back{position:absolute;inset:0;background:rgba(62,58,57,.35);opacity:0;transition:opacity .3s}
+.psheet .ps-panel{position:absolute;left:50%;bottom:0;width:min(760px,100%);height:min(88vh,900px);height:min(88dvh,900px);transform:translate(-50%,100%);transition:transform .38s cubic-bezier(.2,.9,.25,1);
+  background:var(--paper);border-radius:26px 26px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -10px 30px rgba(62,58,57,.15)}
+.psheet.on{visibility:visible}.psheet.on .ps-back{opacity:1}.psheet.on .ps-panel{transform:translate(-50%,0)}
+.ps-head{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 16px;border-bottom:1.5px dashed var(--line-2);background:#ffe3ec}
+.ps-head img{width:38px}.ps-head b{font-size:18px;font-weight:900;flex:1}
+.ps-new{font-size:13px;color:var(--mute);text-decoration:none;border:1.5px solid var(--line-2);background:var(--paper);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.ps-x{width:40px;height:40px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.ps-body{position:relative;flex:1}.ps-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--paper)}
+.ps-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.psheet .ps-panel,.psheet .ps-back{transition:none}}
 </style>
 </head>
 <body>
@@ -366,15 +386,22 @@ body.sheet-open .flinks{transform:translateX(130%);opacity:0;pointer-events:none
 <div class="bsheet" id="bsheet" role="dialog" aria-modal="false" aria-labelledby="bs-name" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><img alt="" src="assets/characters/char-pink-sparkle.png"><span></span></div>
 <div class="flinks peek" role="navigation" aria-label="更多連結">
-  <a class="flink pray" id="lk-prayer" aria-label="代禱留言牆（另開新分頁）" target="_blank" rel="noopener"><span class="bub"><img src="assets/characters/char-pink-sparkle.png" alt=""><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span></span><span class="lb">代禱留言牆</span></a>
-  <a class="flink photo" id="lk-photos" aria-label="上傳市集照片（另開新分頁）" target="_blank" rel="noopener"><span class="bub"><img src="assets/characters/char-mango.png" alt=""><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></span><span class="lb">上傳市集照片</span></a>
+  <a class="flink pray" id="lk-prayer" aria-label="心情寄放所" href="#"><span class="bub"><img src="assets/characters/char-pink-sparkle.png" alt=""><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span></span><span class="lb">心情寄放所</span></a>
+  <a class="flink photo" id="lk-photos" aria-label="上傳照片" target="_blank" rel="noopener"><span class="bub"><img src="assets/characters/char-mango.png" alt=""><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></span><span class="lb">上傳照片</span></a>
+</div>
+<div class="psheet" id="psheet" aria-hidden="true">
+  <div class="ps-back" data-psclose></div>
+  <div class="ps-panel" role="dialog" aria-modal="true" aria-label="心情寄放所">
+    <div class="ps-head"><img src="assets/characters/char-pink-sparkle.png" alt=""><b>心情寄放所</b><a class="ps-new" id="ps-new" target="_blank" rel="noopener">新分頁開啟 ↗</a><button class="ps-x" type="button" data-psclose aria-label="關閉">×</button></div>
+    <div class="ps-body"><div class="ps-load">載入中…</div><iframe id="ps-frame" title="心情寄放所"></iframe></div>
+  </div>
 </div>
 <button class="totop" id="totop" type="button" aria-label="回到最上面" tabindex="-1"><span class="say">回到最上面！</span><img src="assets/characters/char-sky-notes.png" alt=""></button>
 <script>
 /* 不管從哪個網址進來（/、/index.html、帶 ?fbclid= 等分享參數），都記在同一條路徑 */
 window.goatcounter={path:function(){return location.pathname.replace(/index\.html?$/,'')||'/'}};
 </script>
-<script src="data/event.js?v=20261129b"></script>
+<script src="data/event.js?v=20261130"></script>
 <script src="data/vendors.js?v=20261129"></script>
 <script data-goatcounter="https://yeshuayeah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
@@ -764,10 +791,35 @@ fadeAll();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fade
 }
 
 
-/* ---------- 右下角外部連結 ---------- */
-[['lk-prayer','prayer','代禱留言牆即將開放'],['lk-photos','photos','照片上傳即將開放，活動當天見！']].forEach(([id,k,soon])=>{
-  const a=document.getElementById(id),u=typeof LINKS!=='undefined'&&LINKS[k];
-  if(u)a.href=u;else{a.href='#';a.addEventListener('click',e=>{e.preventDefault();toast('char-mango.png',soon)})}});
+/* ---------- 右下角外部連結 ----------
+   手機：第一次點 → 角色旁出現名稱；再點一次才打開
+   電腦：滑鼠移過去就顯示名稱，點一下直接打開
+   心情寄放所在本頁的面板裡開啟；上傳照片另開新分頁 */
+{const L=typeof LINKS!=='undefined'?LINKS:{};let pt='',hideT;
+ const PS=document.getElementById('psheet'),PF=document.getElementById('ps-frame');
+ const hideLb=()=>document.querySelectorAll('.flink.show').forEach(x=>x.classList.remove('show'));
+ function openPrayer(){if(!L.prayer){toast('char-pink-sparkle.png','心情寄放所即將開放');return}
+   if(!PF.src){PF.src=L.prayer;document.getElementById('ps-new').href=L.prayer}
+   PS.classList.add('on');PS.setAttribute('aria-hidden','false');document.body.classList.add('ps-open');
+   history.pushState({ps:1},'');setTimeout(()=>PS.querySelector('.ps-x').focus({preventScroll:true}),350)}
+ function closePrayer(fromPop){if(!PS.classList.contains('on'))return;PS.classList.remove('on');PS.setAttribute('aria-hidden','true');document.body.classList.remove('ps-open');
+   document.getElementById('lk-prayer').focus({preventScroll:true});if(!fromPop&&history.state&&history.state.ps)history.back()}
+ PF.addEventListener('load',()=>{const l=PS.querySelector('.ps-load');if(l)l.remove()});
+ PS.addEventListener('click',e=>{if(e.target.closest('[data-psclose]'))closePrayer()});
+ addEventListener('keydown',e=>{if(e.key==='Escape')closePrayer()});
+ addEventListener('popstate',()=>closePrayer(true));
+ document.getElementById('lk-photos').href=L.photos||'#';
+ document.querySelectorAll('.flink').forEach(a=>{
+   a.addEventListener('pointerdown',e=>{pt=e.pointerType});
+   a.addEventListener('click',e=>{
+     const touch=pt==='touch'||pt==='pen';pt='';
+     if(touch&&!a.classList.contains('show')){e.preventDefault();hideLb();a.classList.add('show');clearTimeout(hideT);hideT=setTimeout(hideLb,4000);return}
+     hideLb();
+     if(a.id==='lk-prayer'){e.preventDefault();openPrayer()}
+     else if(!L.photos){e.preventDefault();toast('char-mango.png','照片上傳即將開放，活動當天見！')}
+   })});
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.flink'))hideLb()});
+}
 
 /* ---------- 回到最上面 ---------- */
 const TT=document.getElementById('totop');
