@@ -345,6 +345,7 @@ body.sheet-open .flinks{transform:translateX(130%);opacity:0;pointer-events:none
 .ps-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
 body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.psheet .ps-panel,.psheet .ps-back{transition:none}}
+.pan.moving [filter]{filter:url(#hand-m)}
 </style>
 </head>
 <body>
@@ -512,7 +513,10 @@ document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="p
  <filter id="hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="t"/>
   <feDisplacementMap in="SourceGraphic" in2="t" scale="5" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="2" result="n"/>
   <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.8 0.42" result="g"/><feComposite in="g" in2="d" operator="in" result="gm"/>
-  <feComposite in="gm" in2="d" operator="over"/></filter></defs></svg>`);
+  <feComposite in="gm" in2="d" operator="over"/></filter>
+ <!-- 地圖移動中用的輕量版：只保留邊緣抖動（形狀位置完全一樣），停下來再補回顆粒 -->
+ <filter id="hand-m" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="t"/>
+  <feDisplacementMap in="SourceGraphic" in2="t" scale="5"/></filter></defs></svg>`);
 function drawMap(svg,here){
   svg.innerHTML='';
   const L0=el(svg,'g',{filter:'url(#hand)'}),L1=el(svg,'g',{}),L2=el(svg,'g',{class:'lbl'});
@@ -581,9 +585,11 @@ function panner(svg,start){
   const lim=v=>{let [x,y,w,h]=v;const ar=VB[3]/VB[2],minW=300,maxW=VB[2]*1.1;if(w<minW){w=minW;}if(w>maxW){w=maxW}h=w*ar;
     const cx=x+v[2]/2,cy=y+v[3]/2;x=cx-w/2;y=cy-h/2;
     x=Math.min(Math.max(x,VB[0]-w*.35),VB[0]+VB[2]-w*.65);y=Math.min(Math.max(y,VB[1]-h*.35),VB[1]+VB[3]-h*.65);return [x,y,w,h]};
-  P.set=v=>{P.vb=lim(v);svg.setAttribute('viewBox',P.vb.join(' '))};
-  P.zoomTo=t=>{cancelAnimationFrame(P.anim);t=lim(t);const s=P.vb.slice(),t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?0:380;
-    const step=n=>{const q=D?Math.min(1,(n-t0)/D):1,e=1-(1-q)**3;P.vb=s.map((v,i)=>v+(t[i]-v)*e);svg.setAttribute('viewBox',P.vb.join(' '));if(q<1)P.anim=requestAnimationFrame(step)};P.anim=requestAnimationFrame(step)};
+  let mvT=0;const moving=()=>{if(!svg.classList.contains('moving'))svg.classList.add('moving');clearTimeout(mvT);mvT=setTimeout(()=>svg.classList.remove('moving'),180)};
+  /* 拖曳、滾輪一幀內可能觸發很多次，合併成每幀畫一次 */
+  let rf=0;P.set=v=>{P.vb=lim(v);moving();if(!rf)rf=requestAnimationFrame(()=>{rf=0;svg.setAttribute('viewBox',P.vb.join(' '))})};
+  P.zoomTo=t=>{cancelAnimationFrame(P.anim);cancelAnimationFrame(rf);rf=0;t=lim(t);const s=P.vb.slice(),t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?0:380;
+    const step=n=>{const q=D?Math.min(1,(n-t0)/D):1,e=1-(1-q)**3;P.vb=s.map((v,i)=>v+(t[i]-v)*e);moving();svg.setAttribute('viewBox',P.vb.join(' '));if(q<1)P.anim=requestAnimationFrame(step)};P.anim=requestAnimationFrame(step)};
   const toSvg=(cx,cy)=>{const r=svg.getBoundingClientRect(),[x,y,w,h]=P.vb,k=Math.max(w/r.width,h/r.height),ox=(r.width*k-w)/2,oy=(r.height*k-h)/2;return [x-ox+(cx-r.left)*k,y-oy+(cy-r.top)*k,k]};
   P.zoomBy=(f,px,py)=>{const [x,y,w,h]=P.vb;if(px==null){px=x+w/2;py=y+h/2}P.set([px-(px-x)*f,py-(py-y)*f,w*f,h*f])};
   const pts=new Map();let base=null;
@@ -598,7 +604,7 @@ function panner(svg,start){
   function up(e){pts.delete(e.pointerId);if(pts.size)snap();else{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)}}
   svg.addEventListener('click',e=>{if(P.moved){e.stopPropagation();e.preventDefault();P.moved=false}},true);
   svg.addEventListener('wheel',e=>{e.preventDefault();const [sx,sy]=toSvg(e.clientX,e.clientY);P.zoomBy(e.deltaY>0?1.12:.89,sx,sy)},{passive:false});
-  P.set(start);PANS[svg.id]=P;return P;
+  P.vb=lim(start);svg.setAttribute('viewBox',P.vb.join(' '));PANS[svg.id]=P;return P;
 }
 const big=document.getElementById('bigmap');
 /* 手機一進地圖先看牛車廣場（含 B、C 區）；按「全區」可看整張 */
