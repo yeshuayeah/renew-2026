@@ -272,7 +272,7 @@ body.sheet-open .toast{bottom:calc(var(--sh,220px) + 12px)}
 .stall.zB rect{fill:#e3e7fa;stroke:#8692e8;stroke-width:2}
 .stall.zC rect{fill:#fdd0eb;stroke:#f29ac7;stroke-width:2}
 .stall.zD rect{fill:#ffe8c8;stroke:#f2a93b;stroke-width:2}
-.m-bld{fill:#ece7dc}
+.m-roof{fill:#f9d6c2;stroke:#f0b497;stroke-width:2.5}.m-ridge{stroke:#eb9f80;stroke-width:4;stroke-linecap:round}.m-div{stroke:#f2bea4;stroke-width:2.5}
 .fac.dz rect{fill:#ffc97a}.fac.kz rect{fill:#e9dccb}
 .truck rect{fill:#fff1c9;stroke:#f6b34a;stroke-width:3.5}
 .stall text{fill:#3b2a22}
@@ -535,7 +535,11 @@ function drawMap(svg,here){
   /* 園區 */
   rect(L0,14,112,1606,780+DY,30,'m-park');
   /* 服務台走道（D 區）：兩側老屋、中間一條橫向走道 */
-  for(const [x,y,w,h] of [[40,178,350,226],[40,488,470,178],[760,166,830,226],[760,488,830,266]])rect(L0,x,y,w,h,14,'m-bld');
+  /* 老屋（照園區文創商鋪導覽圖的排數與間數）：一排一條長屋頂，中間屋脊、每間之間一條分隔線 */
+  const row=(x,y,w,h,n)=>{rect(L0,x,y,w,h,10,'m-roof');el(L0,'line',{x1:x+12,y1:y+h/2,x2:x+w-12,y2:y+h/2,class:'m-ridge'});
+    for(let i=1;i<n;i++)el(L0,'line',{x1:x+w*i/n,y1:y+8,x2:x+w*i/n,y2:y+h-8,class:'m-div'})};
+  row(60,150,430,70,7);row(60,290,440,110,7);row(230,505,280,110,2);row(70,560,140,80,1);   /* 西側：台塑六巷、二巷一帶 */
+  row(790,250,760,140,6);row(790,520,720,140,6);                                          /* 東側：台塑四巷兩側 */
   rect(L0,30,448,1580,24,12,'m-walk');
   rect(L0,600,104,62,800+DY,20,'m-walk');
   const S0=el(L0,'g',{transform:`translate(0 ${DY})`});
