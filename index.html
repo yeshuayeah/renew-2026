@@ -106,30 +106,24 @@ b.nm{display:block;font-size:18px;font-weight:700;line-height:1.35}
 .m-park{fill:#fffdf6;stroke:var(--line-2);stroke-width:2}
 .m-road{fill:#f3eee3}
 .m-lawn{fill:var(--teal);opacity:.12}
-.m-area{fill:var(--paper);stroke:var(--line-2);stroke-width:1.5}
 .m-stage{fill:var(--lavender);fill-opacity:.75}
-.m-food{fill:var(--mango)}
-.m-cut{fill:#fff}.m-cutline{fill:none;stroke:#b9ae94;stroke-width:2.5;stroke-linecap:round}
-.m-bld{fill:#ebe6da}.m-walk{fill:#fff3d1}.m-art{fill:var(--pink);fill-opacity:.22;stroke:var(--pink);stroke-width:2.5;stroke-dasharray:8 7}
-.m-eat{fill:var(--mango);fill-opacity:.75}.m-gate{fill:var(--coral);fill-opacity:.1;stroke:var(--coral);stroke-width:2.5;stroke-dasharray:8 7}
-.fac.north rect{fill:var(--paper);stroke:var(--line-2)}.fac.north text{fill:var(--mute)}
+.m-walk{fill:#fff3d1}.m-art{fill:var(--pink);fill-opacity:.22;stroke:var(--pink);stroke-width:2.5;stroke-dasharray:8 7}
+.m-eat{fill:var(--mango);fill-opacity:.75}
 .fac.svc rect{fill:var(--sky);stroke:var(--sky)}.fac.svc text{fill:var(--ink-deep);font-weight:700}
-.m-path{stroke:var(--marigold);stroke-width:6;stroke-linecap:round;stroke-dasharray:2 12;fill:none}
-.m-wire{fill:none;stroke:var(--line-2);stroke-width:1.5}
 .zone rect{fill:var(--paper);fill-opacity:.85;stroke:var(--ink);stroke-opacity:.35;stroke-width:1.5;stroke-dasharray:6 6}
 .zone:hover rect{stroke-opacity:.7}
 .stall rect{fill:var(--paper);stroke:#cbbf9f;stroke-width:1.5;transition:fill .2s}
 .stall:hover rect{fill:var(--butter)}
 .stall.zB rect{fill:#e3e9ff;stroke:#a2b7ff}.stall.zC rect{fill:#fee0ec;stroke:#fb9ec3}
-.truck rect{fill:#ffe9c2;stroke:#f5b94a}.truck .cab{fill:#ffd285}
+.truck rect{fill:#ffe9c2;stroke:#f5b94a}
 .stall.zB:hover rect,.stall.zC:hover rect,.truck:hover rect{fill:var(--butter)}
 .stall.fav rect{fill:var(--coral);stroke:var(--coral)}
 .stall.here rect{fill:var(--sky-deep);stroke:var(--ink-deep);stroke-width:2.4}
 .stall text{pointer-events:none}
 .tz rect{fill:var(--marigold);fill-opacity:.1;stroke:none}
 .tz.hl rect{fill:var(--sky-deep);fill-opacity:.22;stroke:var(--sky-deep);stroke-dasharray:none;stroke-width:2.5}
-.truck rect{stroke-width:1.3}.truck .cab{fill:var(--line-2);stroke:none}
-.truck.empty{cursor:default}.truck.empty rect{fill:#fffdf6;stroke:#e9d8a8;stroke-dasharray:3 3}.truck.empty .cab{fill:#efe8d6}.truck.empty text{fill:var(--mute)}
+.truck rect{stroke-width:1.3}
+.truck.empty{cursor:default}.truck.empty rect{fill:#fffdf6;stroke:#e9d8a8;stroke-dasharray:3 3}.truck.empty text{fill:var(--mute)}
 
 .stall.sm rect{stroke-width:1.1}
 .stall.tbd rect{stroke-dasharray:none}
@@ -306,7 +300,7 @@ body.sheet-open .toast{bottom:calc(var(--sh,220px) + 12px)}
 @media(max-width:600px){#bigmap{height:min(92vw,60vh);max-height:none}}
 @media(hover:hover) and (pointer:fine){.chips,.gal{cursor:grab}.chips.dragging,.gal.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}.chips.dragging *,.gal.dragging *{pointer-events:none}}
 
-/* ---------- 右下角外部連結（代禱牆、上傳照片） ---------- */
+/* ---------- 右下角外部連結（心情寄放所、上傳照片） ---------- */
 .flinks{position:fixed;right:max(12px,calc(50% - 480px + 12px));bottom:calc(14px + env(safe-area-inset-bottom));z-index:19;display:flex;flex-direction:column;gap:10px;
   transition:transform .4s cubic-bezier(.3,1.4,.5,1),opacity .3s}
 .flink{position:relative;display:flex;flex-direction:column;align-items:center;width:76px;text-decoration:none;color:var(--ink);-webkit-tap-highlight-color:transparent;cursor:pointer;background:none;border:0;padding:0;font:inherit}
@@ -415,7 +409,6 @@ const IMG='assets/';
 const asset=f=>IMG+(/^char-/.test(f)?'characters/':/^(logo|kv)-/.test(f)?'brand/':'illustrations/')+f;
 
 /* ---------- data ---------- */
-/* 地圖座標照 2026 場地配置圖（正勤路在上、中山路在右） */
 /* 地圖座標照 2026 市集地圖設計稿（正勤路在上、中山路在右） */
 const VB=[0,12,1712,900];
 const ZONES=[
@@ -430,11 +423,6 @@ const GAL={'文創':['char-lavender-notes.png','char-lavender-spiky.png','note-s
  '甜點':['char-peach.png','char-sky-notes.png','tree-gold-star.png'],'飲品':['char-plum-and-lavender.png','char-sky-cloud.png','note-star.png'],
  '熟食':['char-coral-and-blue.png','char-coral-arms.png','house.png']};
 const V=[];
-/* ---------- 真實攤商資料 ----------
-   用攤位號碼對應（例如 'B4'、'C10'）。還不知道攤位的攤商，用任何英文代號當 key（例如 'dede'），會顯示「位置待公布」。欄位：
-   name 店名・cat 分類・desc 一句介紹・ig 連結・items 招牌品項（選填）・from 來自哪裡（選填）
-   photos 攤商照片（選填，放在 assets/vendors/ 裡） */
-const REAL={};
 
 /* ---------- A 區・貨卡車（依進場順序安排） ----------
    TRUCKS：16 家貨卡車攤商（分類、介紹會由下面的攤商資料覆蓋）。
@@ -449,12 +437,8 @@ const TSLOT=(()=>{const ang=-29,odd=[[790,682],[857,641],[928,601],[998,561],[10
   return {list:out,ang}})();
 
 /* ---------- 牛車廣場四周：B 區、C 區 ----------
-   位置照 2026 牛車廣場配置圖。RING 填「攤位: [店名, 分類]」，分類用網頁的六種。
-   還沒填的攤位會顯示「攤商資料整理中」，不會出現在攤商列表。
-   ★ 下面的店名是從配置圖照片辨識的，比較模糊的先空著，請再核對一次。 */
-const RING={
-};
-{const add=(id,zone,x,y,w,h)=>{const r=RING[id];V.push({id,zone,ring:1,tbd:!r,name:r?r[0]:'',cat:r?r[1]:'文創',desc:r?(r[1]+'・牛車廣場 '+zone+' 區'):'攤商資料整理中',ig:'',x,y,w,h})};
+   格子位置照 2026 市集地圖設計稿；店名、分類由 data/vendors.js 依攤位編號填入，沒有攤商的格子顯示「攤商資料整理中」。 */
+{const add=(id,zone,x,y,w,h)=>V.push({id,zone,ring:1,tbd:true,name:'',cat:'文創',desc:'攤商資料整理中',ig:'',x,y,w,h});
  for(let k=1;k<=19;k++)add('B'+k,'B',1345-(k-1)*34.6,328,32,44);     /* 北側一排，B1 在東側 */
  for(let k=20;k<=29;k++)add('B'+k,'B',668,380+(k-20)*39.8,60,34);     /* 西側一列 */
  for(let k=30;k<=32;k++)add('B'+k,'B',508,658+(k-30)*40,60,34);       /* 主舞台旁 */
@@ -462,7 +446,7 @@ const RING={
  for(let k=2;k<=6;k++)add('C'+k,'C',1410,375+(k-2)*53,56,44);          /* 內側一列 */
  for(let k=7;k<=15;k++)add('C'+k,'C',1530,324+(k-7)*47.4,58,40);       /* 外側一列 */
 }
-const sid=v=>v.unplaced?(v.stallNo||'位置待公布'):v.truck?(v.slot||'A 區'):v.id==='BM'?'B 區':v.id;
+const sid=v=>v.unplaced?(v.stallNo||'位置待公布'):v.truck?(v.slot||'A 區'):v.id;
 /* 攤商頁小地圖要看的範圍 */
 const vbox=v=>{if(v.x!=null)return {x:v.x-130,y:v.y-100,w:v.w+260,h:v.h+200};const sl=v.truck&&v.slot&&TSLOT.list.find(q=>q.id===v.slot);return sl?{x:sl.cx-150,y:sl.cy-110,w:300,h:220}:ZONES.find(x=>x.id===v.zone)};
 const vname=v=>v.name||sid(v)+' 攤位'; /* 給人看的攤位號碼 */
@@ -473,7 +457,6 @@ LIST.forEach(([vid,name,cat,area,stall,social,post,desc,about,pics,sells])=>{
   if(v){Object.assign(v,{name},extra);return}
   V.push({id:vid,unplaced:1,zone:area||null,stallNo:stall,name,...extra});   /* 有編號但地圖上還沒有這一格（例如 D 區） */
 });
-for(const id in REAL){const v=V.find(x=>x.id===id);if(v){Object.assign(v,REAL[id]);v.tbd=false}else V.push({id,unplaced:1,ig:'',...REAL[id]})}
 const byId=id=>V.find(v=>v.id.toLowerCase()===String(id).toLowerCase());
 /* 快速找：area 是放大到的範圍，pts 是要標出來的點 */
 const FAC=[
