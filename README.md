@@ -66,7 +66,7 @@ const SLOTS={
 `https://yeshuayeah.github.io/renew-2026/?now=2026-12-12T16:30#schedule`
 
 節目表還沒公布（`SCHEDULE_READY=false`）時，想先看節目表效果，網址加 `?preview`：
-`https://yeshuayeah.github.io/renew-2026/?preview#schedule`（可以和 `now` 一起用：`?preview&now=2026-12-12T16:30`）
+`https://yeshuayeah.github.io/renew-2026/?preview#schedule`（可以和 `now` 一起用：`?preview&now=2026-12-12T16:30`；加 `&speed=30` 讓時間快轉，1 秒＝30 秒）
 
 ### 7. 裝置藝術介紹（data/event.js 的 ARTS）
 地圖上點「心的角落」「羽翼之座」（作品或藍色泡泡）會跳出介紹。介紹文字填在 `ARTS` 的 `desc`，留空時顯示「作品介紹即將公布」。
