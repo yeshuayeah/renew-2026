@@ -504,7 +504,7 @@ const FAC=[
  {t:'牛車廣場',area:{x:3100,y:2300,w:2700,h:1450}},{t:'老樹廣場',area:{x:150,y:2700,w:2850,h:1700}},
  {t:'主入口',pts:[[5900,2420]]},{t:'次入口',pts:[[2985,560]]},{t:'服務台',pts:[[2600,1100]]},{t:'D 區',area:{x:2750,y:600,w:470,h:1760}},
  {t:'主舞台',pts:[[2470,3480]]},{t:'小舞台',pts:[[5720,2050]]},{t:'暖光禮席',pts:[[5040,3230]]},
- {t:'心的角落',pts:[[2660,2340]]},{t:'羽翼之座',pts:[[1830,3100]]},{t:'洗手間',pts:[[5125,4094]]},{t:'昆仲食舍',pts:[[5520,4100]]}];
+ {t:'心的角落',pts:[[2660,2340]]},{t:'羽翼之座',pts:[[1830,3100]]},{t:'洗手間',pts:[[5125,4094]]}];
 const facBox=f=>{if(f.area)return f.area;const xs=f.pts.map(p=>p[0]),ys=f.pts.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys);return {x:x-170*K,y:y-120*K,w:Math.max(...xs)-x+340*K,h:Math.max(...ys)-y+240*K}};
 let favs=[];try{favs=JSON.parse(localStorage.getItem('yeah-favs')||'[]')}catch(e){}
 /* 收藏用攤商固定 ID（V001…）記，攤位編號改了也不會弄丟；舊版用攤位編號記的會自動換成固定 ID，找不到的就移除 */
@@ -556,11 +556,6 @@ function drawMap(svg,here){
   /* 裝置藝術的點擊範圍（標記畫在底圖上，這裡疊一層透明區塊） */
   for(const [id,name,x,y,w,h] of [['heart','心的角落',2248,1984,760,716],['wing','羽翼之座',1428,2768,800,676]])
     rect(el(L1,'g',{class:'art','data-art':id,tabindex:0,role:'button','aria-label':name+'（裝置藝術）'}),x,y,w,h,60,'art-hit');
-  /* 區域標籤、入口 */
-  const zp=(x,y,t)=>{const g=el(L1,'g',{class:'fac deco zp'});rect(g,x-120,y-56,240,112,56);T(x,y+27,t,76,'middle',900,'on-zp')};
-  zp(3330,560,'D 區');zp(3290,2250,'B 區');zp(5560,3800,'C 區');
-  const ent=(x,y,t)=>{const g=el(L1,'g',{class:'fac deco ent'});rect(g,x-150,y-48,300,96,48);T(x,y+24,t,66,'middle',900,'on-ent')};
-  ent(2985,552,'次入口');ent(6200,2640,'主入口');
   /* A 區貨卡車 */
   {const hv=byId(here),hl=hv&&hv.truck&&!hv.slot;
    const g=el(L1,'g',{class:'zone tz'+(hl?' hl':''),'data-z':'A'});   /* 兩條斜向黃線（貨卡車停放處） */
