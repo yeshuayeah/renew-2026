@@ -345,6 +345,26 @@ body.sheet-open .flinks{transform:translateX(130%);opacity:0;pointer-events:none
 body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.psheet .ps-panel,.psheet .ps-back{transition:none}}
 .pan.moving [filter]{filter:url(#hand-m)}
+
+/* ---------- 地圖 v3：照 2026 現場配置圖的配色 ---------- */
+.m-road{fill:#a3a3a3}.m-road-s{stroke:#a3a3a3;stroke-width:110;stroke-linecap:round}
+.m-blk{fill:#ededed}.m-bld{fill:#dcdcdc}.m-alley{fill:#bdbdbd}
+.m-walk{fill:#fff}
+.m-lawn{fill:#76c384;opacity:1}
+.m-stage{fill:#b98a6d}.m-stage2{fill:#d6b29d}
+.m-glow{fill:#ffe7a8;opacity:.75}
+.m-wcbox{fill:#fff}
+.lbl text.m-roadtxt{fill:#fff}.lbl text.m-atxt{fill:#5aa86a}.lbl text.m-atxt2{fill:#fff}
+.m-apill{fill:#fff;opacity:.92}
+.fac.zp rect{fill:#fff;stroke:#233f94;stroke-width:2}.lbl text.on-zp{fill:#233f94}
+.fac.ent rect{fill:#233f94}.lbl text.on-ent{fill:#fff}
+.bub-c{fill:#fff;stroke:#233f94;stroke-width:9}.bub-t{fill:#233f94}
+.bub-x{fill:#233f94;font-weight:900}
+.art{cursor:pointer}.bub.art:hover .bub-c,.bub.art:focus-visible .bub-c{fill:#eef3ff}
+.art:focus{outline:none}.art:focus-visible .bub-c{stroke:var(--sky-deep)}
+.tz rect{fill:#fbe7a0;fill-opacity:1;stroke:none}
+.tz.hl rect{fill:var(--sky-deep);fill-opacity:.3}
+.art image,g.art .deco{pointer-events:auto}
 </style>
 </head>
 <body>
@@ -401,7 +421,7 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
 /* 不管從哪個網址進來（/、/index.html、帶 ?fbclid= 等分享參數），都記在同一條路徑 */
 window.goatcounter={path:function(){return location.pathname.replace(/index\.html?$/,'')||'/'}};
 </script>
-<script src="data/event.js?v=20261130"></script>
+<script src="data/event.js?v=20261201"></script>
 <script src="data/vendors.js?v=20261129"></script>
 <script data-goatcounter="https://yeshuayeah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
@@ -411,19 +431,18 @@ const NS='http://www.w3.org/2000/svg';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const IMG='assets/';
 /* 素材都在 assets/ 底下：brand（logo、主視覺字）、characters（角色）、illustrations（插畫）、vendors（攤商照片） */
-const asset=f=>IMG+(/^char-/.test(f)?'characters/':/^(logo|kv)-/.test(f)?'brand/':'illustrations/')+f;
+const asset=f=>IMG+(/^char-/.test(f)?'characters/':/^(logo|kv|wordmark)-/.test(f)?'brand/':'illustrations/')+f;
 
 /* ---------- data ---------- */
 /* 地圖座標照 2026 市集地圖設計稿（正勤路在上、中山路在右） */
-/* DY：正勤路到牛車廣場之間的服務台走道（D 區）長度；走道以南的東西都往下移 DY */
-const DY=576;
-const VB=[0,12,1712,900+DY+70];   /* 底部多留 70，讓右下角的縮放按鈕不會蓋到昆仲食舍 */
+/* 地圖座標照 2026 現場配置圖（正勤路在上、中山三路在右） */
+const VB=[215,20,2085,1480];   /* 底部多留一點，讓右下角的縮放按鈕不會蓋到昆仲食舍 */
 /* 區域在介紹頁、小卡上顯示的名稱 */
 const ZNAME={A:'牛車廣場 A 區',B:'牛車廣場 B 區',C:'牛車廣場 C 區',D:'服務台走道 D 區'};
 const ZONES=[
- {id:'A',x:740,y:380+DY,w:650,h:400,truck:1},
- {id:'B',x:640,y:280+DY,w:840,h:620,ring:1},{id:'C',x:1400,y:300+DY,w:200,h:500,ring:1},
- {id:'D',x:420,y:110,w:380,h:720,ring:1}];
+ {id:'A',x:1220,y:850,w:520,h:330,truck:1},
+ {id:'B',x:1110,y:760,w:860,h:440,ring:1},{id:'C',x:1930,y:780,w:150,h:430,ring:1},
+ {id:'D',x:1080,y:190,w:180,h:580,ring:1}];
 const CATS=['熟食','甜點','飲品','文創'];
 /* 每個分類一隻代表角色＋一個淺色底（取自設計系統色票） */
 const CHAR={'熟食':'char-coral-and-blue.png','甜點':'char-peach.png','飲品':'char-plum-and-lavender.png','文創':'char-lavender-notes.png'};
@@ -442,22 +461,23 @@ const TDESC={'熟食':'貨卡車熱食，在 A 區貨卡車街。','甜點':'貨
 TRUCKS.forEach(([name,cat],i)=>V.push({id:'TK'+String(i+1).padStart(2,'0'),zone:'A',truck:1,slot:null,cat,name,desc:TDESC[cat],ig:''}));
 for(const sl in SLOTS){const v=V.find(x=>x.truck&&x.name===SLOTS[sl]);if(v)v.slot=sl}
 /* 車位幾何：沿牛車廣場斜向走道，兩側交錯共 16 格 */
-const TSLOT=(()=>{const ang=-29,odd=[[790,682],[857,641],[928,601],[998,561],[1070,520],[1142,480],[1214,439],[1284,399]].map(([x,y])=>[x,y+DY+34]),even=[[818,733],[890,692],[962,651],[1034,611],[1106,571],[1178,531],[1250,491],[1320,450]].map(([x,y])=>[x,y+DY+34]),out=[];
-  for(let i=0;i<8;i++){out.push({id:'A-'+String(i*2+1).padStart(2,'0'),cx:odd[i][0],cy:odd[i][1],ang});out.push({id:'A-'+String(i*2+2).padStart(2,'0'),cx:even[i][0],cy:even[i][1],ang})}
+const TSLOT=(()=>{const ang=-26.2,out=[];
+  /* 上排 A-01、03…15，下排 A-02、04…16，沿斜向黃線由西南往東北 */
+  for(let i=0;i<8;i++){out.push({id:'A-'+String(i*2+1).padStart(2,'0'),cx:1258+i*55.7,cy:1093-i*27.4,ang});out.push({id:'A-'+String(i*2+2).padStart(2,'0'),cx:1298+i*55.7,cy:1150-i*27.4,ang})}
   return {list:out,ang}})();
 
 /* ---------- 牛車廣場四周：B 區、C 區 ----------
    格子位置照 2026 市集地圖設計稿；店名、分類由 data/vendors.js 依攤位編號填入，沒有攤商的格子顯示「攤商資料整理中」。 */
 {const add=(id,zone,x,y,w,h)=>V.push({id,zone,ring:1,tbd:true,name:'',cat:'文創',desc:'攤商資料整理中',ig:'',x,y,w,h});
- for(let k=1;k<=19;k++)add('B'+k,'B',1426-(k-1)*41.2,322+DY,34,44);   /* 北側一排，B1 在東側（拉寬到草地兩端） */
- for(let k=20;k<=33;k++)add('B'+k,'B',668,384+DY+(k-20)*35.5,60,31);  /* 西側一列（延伸到草地底） */
- add('B34','B',601,DY+838,60,30);                                       /* 刺客工作室（主辦攤位）：在走道上 */
- for(let k=1;k<=5;k++)add('C'+k,'C',1410,DY+423+(k-1)*56,56,48);       /* 內側一列 */
- for(let k=6;k<=13;k++)add('C'+k,'C',1530,DY+324+(k-6)*54,58,46);      /* 外側一列 */
- /* D 區：服務台走道，東側 D1–D17、西側 D18–D28（位置照 2026 攤位圖） */
- const dy=y=>Math.round(124+(y-85)*.3);
- [87,220,357,487,620,752,885,1018,1232,1358,1487,1612,1740,1867,1995,2123,2252].forEach((y,i)=>add('D'+(i+1),'D',672,dy(y),60,34));
- [75,205,335,622,757,890,1025,1277,1433,1590,1747].forEach((y,i)=>add('D'+(i+18),'D',530,dy(y),60,34));
+ /* 位置照現場配置圖上的黃線 */
+ for(let k=1;k<=19;k++)add('B'+k,'B',1893-(k-1)*35.6,798,31,34);        /* 牛車廣場北側一排，B1 在東側 */
+ for(let k=20;k<=33;k++)add('B'+k,'B',1172,806+(k-20)*26.4,44,23);      /* 牛車廣場西側（服務台走道東側）一列 */
+ add('B34','B',1122,1290,88,30);                                          /* 刺客工作室（主辦攤位）：在走道上 */
+ for(let k=1;k<=5;k++)add('C'+k,'C',1954,882+(k-1)*56,36,46);           /* C 區走道內側 */
+ for(let k=6;k<=13;k++)add('C'+k,'C',2002,812+(k-6)*47.2,40,40);        /* C 區走道外側（靠中山三路） */
+ /* D 區：服務台走道，東側 D1–D17、西側 D18–D28 */
+ for(let k=1;k<=17;k++)add('D'+k,'D',1172,230+(k-1)*30.4,44,26);
+ for(let k=18;k<=28;k++)add('D'+k,'D',1118,230+(k-18)*34.6,44,28);
 }
 const sid=v=>v.unplaced?(v.stallNo||'位置待公布'):v.truck?(v.slot||'A 區'):v.id;
 /* 攤商頁小地圖要看的範圍 */
@@ -473,10 +493,10 @@ LIST.forEach(([vid,name,cat,area,stall,social,post,desc,about,pics,sells])=>{
 const byId=id=>V.find(v=>v.id.toLowerCase()===String(id).toLowerCase());
 /* 快速找：area 是放大到的範圍，pts 是要標出來的點 */
 const FAC=[
- {t:'牛車廣場',area:{x:650,y:240+DY,w:960,h:680}},{t:'老樹廣場',area:{x:20,y:280+DY,w:620,h:560}},
- {t:'主入口',pts:[[1530,256+DY]]},{t:'次入口',pts:[[640,85]]},{t:'服務台',pts:[[560,260]]},{t:'D 區',area:{x:400,y:100,w:440,h:740}},
- {t:'主舞台',pts:[[474,640+DY]]},{t:'小舞台',pts:[[1362,212+DY]]},{t:'用餐區',pts:[[1000,806+DY],[1352,622+DY]]},
- {t:'聖誕樹',pts:[[1188,690+DY]]},{t:'裝置藝術',pts:[[516,764],[300,448+DY]]},{t:'洗手間',pts:[[1255,848+DY]]},{t:'昆仲食舍',pts:[[1468,848+DY]]}];
+ {t:'牛車廣場',area:{x:1200,y:760,w:900,h:480}},{t:'老樹廣場',area:{x:260,y:850,w:870,h:540}},
+ {t:'主入口',pts:[[2075,760]]},{t:'次入口',pts:[[1165,192]]},{t:'服務台',pts:[[1055,320]]},{t:'D 區',area:{x:1060,y:190,w:220,h:590}},
+ {t:'主舞台',pts:[[965,1180]]},{t:'小舞台',pts:[[1990,665]]},{t:'暖光禮席',pts:[[1890,1030]]},
+ {t:'心的角落',pts:[[1040,730]]},{t:'羽翼之座',pts:[[775,1010]]},{t:'聖誕樹',pts:[[1750,930]]},{t:'洗手間',pts:[[1840,1305]]},{t:'昆仲食舍',pts:[[2010,1305]]}];
 const facBox=f=>{if(f.area)return f.area;const xs=f.pts.map(p=>p[0]),ys=f.pts.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys);return {x:x-170,y:y-120,w:Math.max(...xs)-x+340,h:Math.max(...ys)-y+240}};
 let favs=[];try{favs=JSON.parse(localStorage.getItem('yeah-favs')||'[]')}catch(e){}
 const isFav=id=>favs.includes(id);
@@ -521,76 +541,87 @@ function drawMap(svg,here){
     [[-26,-6,-14,-2],[-4,-30,-3,-16],[18,-24,10,-12]].forEach(([a,b,c2,d])=>el(g,'line',{x1:a,y1:b,x2:c2,y2:d,stroke:c||'#f7a823','stroke-width':6,'stroke-linecap':'round'}))};
   const pill=(x,y,w,h,t,cls,sz,tab)=>{const g=el(L1,'g',{class:'fac deco '+cls});rect(g,x-w/2,y-h/2,w,h,h/2);if(tab)rect(g,x-24,y+h/2-6,48,20,8).setAttribute('class','tab');
     T(x,y+sz*.36,t,sz,'middle',900,'on-'+cls)};
-  /* 走道以南整塊往下移 DY */
-  const S1=el(L1,'g',{transform:`translate(0 ${DY})`}),S2=el(L2,'g',{transform:`translate(0 ${DY})`});
-  const TS=(x,y,t,sz,a,w,cls)=>{const e=txt(S2,x,y,t,sz,a||'middle');e.setAttribute('font-weight',w||900);if(cls)e.setAttribute('class',cls);return e};
-  const burstS=(x,y,rot,c)=>{const g=el(S2,'g',{transform:`translate(${x} ${y}) rotate(${rot})`,class:'deco'});
-    [[-26,-6,-14,-2],[-4,-30,-3,-16],[18,-24,10,-12]].forEach(([a,b,c2,d])=>el(g,'line',{x1:a,y1:b,x2:c2,y2:d,stroke:c||'#f7a823','stroke-width':6,'stroke-linecap':'round'}))};
-  const pillS=(x,y,w,h,t,cls,sz,tab)=>{const g=el(S1,'g',{class:'fac deco '+cls});rect(g,x-w/2,y-h/2,w,h,h/2);if(tab)rect(g,x-24,y+h/2-6,48,20,8).setAttribute('class','tab');
-    const e=txt(S2,x,y+sz*.36,t,sz,'middle');e.setAttribute('font-weight',900);e.setAttribute('class','on-'+cls)};
+  /* ---------- 底圖（照 2026 現場配置圖） ---------- */
+  const poly=(p,pts,cls)=>el(p,'polygon',{points:pts,class:cls});
   /* 道路 */
-  rect(L0,10,26,1610,78,39,'m-road');rect(L0,1634,26,66,872+DY,33,'m-road');
-  for(let x=40;x<1580;x+=62)if(x<150||x>320)rect(L1,x,63,30,7,3,'m-dash');
-  const ZM=465+DY/2;for(let y=60;y<880+DY;y+=64)if(y<ZM-85||y>ZM+95)rect(L1,1663,y,7,30,3,'m-dash');
-  T(232,80,'正勤路',40,'middle',900);
-  {const t=T(1668,ZM,'中山路',40,'middle',900);t.setAttribute('writing-mode','tb');t.setAttribute('letter-spacing','6')}
-  /* 園區 */
-  rect(L0,14,112,1606,780+DY,30,'m-park');
-  /* 服務台走道（D 區）：兩側老屋、中間一條橫向走道 */
-  /* 老屋（照園區文創商鋪導覽圖的排數與間數）：一排一條長屋頂，中間屋脊、每間之間一條分隔線 */
-  const row=(x,y,w,h,n)=>{rect(L0,x,y,w,h,10,'m-roof');el(L0,'line',{x1:x+12,y1:y+h/2,x2:x+w-12,y2:y+h/2,class:'m-ridge'});
-    for(let i=1;i<n;i++)el(L0,'line',{x1:x+w*i/n,y1:y+8,x2:x+w*i/n,y2:y+h-8,class:'m-div'})};
-  row(60,150,430,70,7);row(60,290,440,110,7);row(230,505,280,110,2);row(70,560,140,80,1);   /* 西側：台塑六巷、二巷一帶 */
-  row(790,250,760,140,6);row(790,520,720,140,6);                                          /* 東側：台塑四巷兩側 */
-  rect(L0,30,448,1580,24,12,'m-walk');
-  rect(L0,600,104,62,800+DY,20,'m-walk');
-  const S0=el(L0,'g',{transform:`translate(0 ${DY})`});
-  /* 步道 */
-  rect(S0,30,256,1478,38,19,'m-walk');rect(S0,1476,276,38,488,19,'m-walk');
-  /* 老樹廣場 */
-  rect(S0,32,303,556,507,26,'m-lawn');
-  /* 裝置藝術兩處：服務台走道與橫向步道交叉口的西北角、老樹廣場主舞台旁 */
-  el(L0,'circle',{cx:516,cy:764,r:62,class:'m-art'});el(S0,'circle',{cx:300,cy:448,r:88,class:'m-art'});
-  rect(S0,376,566,196,155,40,'m-stage');   /* 主舞台靠服務台走道 */
-  /* 牛車廣場 */
-  rect(S0,672,303,798,577,24,'m-lawn');   /* 草地往右延伸到 C 區走道、往下到園區底 */
-  el(S0,'polygon',{points:'760,880 1470,450 1470,880',class:'m-lawn2'});
-  for(const [x,y,r] of [[1000,806,60],[1352,622,62]])el(S0,'circle',{cx:x,cy:y,r,class:'m-eat'});
+  rect(L0,240,92,1770,100,50,'m-road');rect(L0,345,40,66,390,33,'m-road');rect(L0,262,405,52,452,26,'m-road');
+  el(L0,'line',{x1:2018,y1:72,x2:2206,y2:1186,class:'m-road-s'});rect(L0,785,1374,1405,24,12,'m-road');
+  /* 老屋區：淺灰底、房子、巷道 */
+  rect(L0,310,190,808,668,16,'m-blk');poly(L0,'1214,190 1985,190 2072,722 1214,722','m-blk');
+  for(const [x,y,w,h] of [[420,250,580,145],[420,480,655,148],[314,682,346,148],[720,690,355,140],[1236,250,730,145],[1270,482,735,180]])rect(L0,x,y,w,h,40,'m-bld');
+  rect(L0,262,405,856,66,20,'m-alley');rect(L0,1214,405,792,66,20,'m-alley');rect(L0,312,632,806,40,18,'m-alley');rect(L0,262,834,856,26,12,'m-alley');
+  /* 走道（白色） */
+  rect(L0,1116,188,100,1196,8,'m-walk');poly(L0,'1214,722 2072,722 2084,792 1214,792','m-walk');
+  rect(L0,1948,790,100,450,8,'m-walk');rect(L0,1214,1168,836,82,8,'m-walk');
+  /* 草地 */
+  poly(L0,'268,858 1116,858 1116,1376 786,1376 770,1306 300,1306 268,1270','m-lawn');
+  rect(L0,1216,792,734,378,6,'m-lawn');
+  /* 主舞台 */
+  rect(L0,805,1060,318,126,6,'m-stage');rect(L0,805,1184,272,122,6,'m-stage2');
+  /* 南側建築（洗手間、昆仲食舍） */
+  rect(L0,1262,1262,366,96,30,'m-road');rect(L0,1770,1262,366,96,30,'m-road');
+  /* 暖光禮席：牛車廣場東側的暖色區 */
+  el(L0,'ellipse',{cx:1893,cy:1040,rx:62,ry:118,class:'m-glow'});
+  /* 樹：藍綠、深藍、墨綠、奶油黃四色 */
+  const TC={t:'#0fa3b1',n:'#2d5e9e',g:'#11594a',y:'#f7dc86'};
+  const cone=(x,by,h,c)=>{const w=h*.46;el(L0,'rect',{x:x-5,y:by-h*.12,width:10,height:h*.14,fill:'#e2585b'});
+    el(L0,'path',{d:`M${x},${by-h} C${x+w*.18},${by-h*.6} ${x+w*.5},${by-h*.2} ${x+w*.52},${by-h*.12} Q${x},${by-h*.04} ${x-w*.52},${by-h*.12} C${x-w*.5},${by-h*.2} ${x-w*.18},${by-h*.6} ${x},${by-h}Z`,fill:TC[c]})};
+  [[803,242,105,'n'],[1262,264,90,'t'],[1312,260,112,'y'],[372,545,112,'g'],[346,590,110,'t'],[390,612,70,'y'],[1246,556,104,'g'],[1349,710,88,'n'],
+   [386,978,62,'y'],[426,970,108,'g'],[474,978,88,'n'],[568,948,88,'t'],[655,962,112,'y'],
+   [482,1268,112,'y'],[519,1288,88,'n'],[585,1272,88,'t'],[676,1276,108,'g'],[726,1292,88,'t'],[776,1270,66,'y'],[1242,1288,88,'t']]
+    .forEach(([x,y,h,c])=>cone(x,y,h,c));
   /* 插畫 */
-  [[90,300,110,'tree-gold-star.png'],[186,320,84,'tree-red-star.png'],[85,520,124,'tree-gold-star.png'],[222,640,90,'tree-red-star.png'],[1188,592,124,'tree-gold-star.png']]
-    .forEach(([x,y,h,f])=>pic(S1,f,x-h*.36,y,h*.72,h*1.25));
-  pic(S1,'char-mango.png',178,486,84,79);pic(S1,'note-star.png',345,368,56,56);pic(S1,'char-plum-and-lavender.png',380,712,176,102);
+  el(L1,'ellipse',{cx:1058,cy:388,rx:66,ry:12,class:'deco',fill:'#8fd6df'});pic(L1,'house-gable.png',1000,236,112,156);        /* 服務台 */
+  el(L1,'ellipse',{cx:1066,cy:766,rx:62,ry:11,class:'deco',fill:'#c79b6b'});                                                    /* 心的角落 */
+  {const g=el(L1,'g',{class:'art','data-art':'heart',tabindex:0,role:'button','aria-label':'心的角落（裝置藝術）'});
+   pic(g,'house-lights.png',998,640,128,130);pic(g,'tree-white-star.png',940,684,90,166);pic(g,'star-yellow.png',1040,790,60,48)}
+  {const g=el(L1,'g',{class:'art','data-art':'wing',tabindex:0,role:'button','aria-label':'羽翼之座（裝置藝術）'});
+   pic(g,'star-white-glow.png',680,926,196,178)}
+  pic(L1,'char-sky-notes.png',890,1030,180,168);                                                                                /* 主舞台上的角色 */
+  pic(L1,'tree-red-star.png',1672,760,156,336);                                                                                 /* 聖誕樹 */
+  pic(L1,'char-peach.png',1852,968,80,62);pic(L1,'char-pink-drop.png',1858,1080,74,70);                                         /* 暖光禮席的角色 */
+  pic(L1,'note-star.png',1928,600,118,124);                                                                                    /* 小舞台 */
+  pic(L1,'wordmark-renew.png',1958,736,244,80);                                                                                /* 主入口的 RENEW! */
+  /* 洗手間圖示 */
+  {const g=el(L1,'g',{class:'deco'});rect(g,1802,1272,76,68,14,'m-wcbox');
+   el(g,'circle',{cx:1826,cy:1290,r:7,fill:'#2f66c8'});el(g,'rect',{x:1819,y:1300,width:14,height:32,rx:5,fill:'#2f66c8'});
+   el(g,'circle',{cx:1854,cy:1290,r:7,fill:'#f0607a'});el(g,'path',{d:'M1846,1330 L1854,1298 L1862,1330Z',fill:'#f0607a'})}
   /* 文字 */
-  T(516,773,'裝置藝術',26);TS(300,460,'裝置藝術',34);burstS(392,378,30,'#f190b6');
-  TS(474,660,'主舞台',44);burstS(548,612,20);
-  TS(124,782,'老樹廣場',40);
-  TS(882,472,'牛車廣場',46);burstS(990,438,30);
-  {const t=TS(1000,534,'A 區',30);t.setAttribute('transform','rotate(-29 1000 534)')}
-  TS(1000,818,'用餐區',30);TS(1352,634,'用餐區',30);
-  TS(1188,782,'聖誕樹',36);burstS(1255,640,25);
-  /* 入口、設施 */
-  pill(640,85,152,58,'次入口','red',32,1);burst(566,52,-10);
-  /* 服務台：放進 D 區西側那一列（D20 與 D21 之間），寬度跟攤位格一樣 */
-  {const g=el(L1,'g',{class:'fac deco svc'});rect(g,530,238,60,44,12);const t=T(560,266,'服務台',17,'middle',900,'on-svc');t.setAttribute('textLength',50);t.setAttribute('lengthAdjust','spacingAndGlyphs')}
-  pill(800,130,108,50,'D 區','dz',30);
-  pillS(1362,212,152,54,'小舞台','stg',32);
-  pillS(1530,256,150,66,'主入口','red',32,1);burstS(1590,200,10);
-  pillS(775,292,108,50,'B 區','bz',30);pillS(1502,772,130,52,'C 區','cz',34);
-  pillS(1255,848,160,56,'洗手間','wc',32);pillS(1468,848,176,56,'昆仲食舍','kz',32);
+  {const t=T(1168,156,'正勤路',42,'middle',900,'m-roadtxt')}
+  {const t=T(2168,975,'中山三路',44,'middle',900,'m-roadtxt');t.setAttribute('transform','rotate(80 2168 975)')}
+  T(2008,1322,'昆仲食舍',30,'middle',900,'m-roadtxt');
+  const areaPill=(x,y,t)=>{const g=el(L1,'g',{class:'deco'});rect(g,x-130,y-36,260,72,36,'m-apill');T(x,y+15,t,40,'middle',900,'m-atxt')};
+  areaPill(1398,882,'牛車廣場');areaPill(490,1080,'老樹廣場');
+  const zp=(x,y,t)=>{const g=el(L1,'g',{class:'fac deco zp'});rect(g,x-38,y-18,76,36,18);T(x,y+9,t,24,'middle',900,'on-zp')};
+  zp(1305,232,'D 區');zp(1268,760,'B 區');zp(2000,1212,'C 區');
+  {const t=T(1290,1040,'A 區',26,'middle',900,'m-atxt2');t.setAttribute('transform','rotate(-26.2 1290 1040)')}
+  /* 入口 */
+  const ent=(x,y,t)=>{const g=el(L1,'g',{class:'fac deco ent'});rect(g,x-56,y-20,112,40,20);T(x,y+10,t,26,'middle',900,'on-ent')};
+  ent(1166,206,'次入口');ent(2140,832,'主入口');
   /* A 區貨卡車 */
   {const hv=byId(here),hl=hv&&hv.truck&&!hv.slot;
-   const g=el(L1,'g',{class:'zone tz'+(hl?' hl':''),'data-z':'A',transform:`translate(0 ${DY+34}) rotate(-29 1055 565)`});rect(g,705,520,700,92,46);
+   const g=el(L1,'g',{class:'zone tz'+(hl?' hl':''),'data-z':'A'});   /* 兩條斜向黃線（貨卡車停放處） */
+   for(const [x,y] of [[1258,1093],[1298,1150]])rect(g,x-40,y-21,500,42,21).setAttribute('transform',`rotate(${TSLOT.ang} ${x} ${y})`);
    for(const sl of TSLOT.list){const v=V.find(x=>x.truck&&x.slot===sl.id),f=v&&isFav(v.id),h=v&&here===v.id;
      const a=v?{class:'stall truck'+(h?' here':f?' fav':''),'data-b':v.id,tabindex:0,role:'link','aria-label':sl.id+' '+v.name}:{class:'stall truck empty'};
      const t=el(L1,'g',a),tf=`rotate(${sl.ang} ${sl.cx} ${sl.cy})`;
-     rect(t,sl.cx-34,sl.cy-19,68,38,19).setAttribute('transform',tf);
-     const n=txt(t,sl.cx,sl.cy+9,sl.id.slice(2),26,'middle');n.setAttribute('font-weight',900);n.setAttribute('transform',tf)}}
+     rect(t,sl.cx-25,sl.cy-15,50,30,15).setAttribute('transform',tf);
+     const n=txt(t,sl.cx,sl.cy+6.5,sl.id.slice(2),18,'middle');n.setAttribute('font-weight',900);n.setAttribute('transform',tf)}}
   /* B / C 攤位 */
   V.forEach(v=>{if(v.truck||v.unplaced)return;const f=isFav(v.id),h=here===v.id;
     const g=el(L1,'g',{class:'stall sm z'+v.zone+(v.tbd?' tbd':'')+(h?' here':f?' fav':''),'data-b':v.id,tabindex:0,role:'link','aria-label':sid(v)+' '+vname(v)});
-    rect(g,v.x,v.y,v.w,v.h,v.w<40?8:12);const n=txt(g,v.x+v.w/2,v.y+v.h/2+(v.w<40?4.5:6),v.id,v.w<40?13:(v.zone==='C'?20:16),'middle');n.setAttribute('font-weight',v.w<40?800:900);
+    const fs=Math.min(16,v.h*.62);rect(g,v.x,v.y,v.w,v.h,Math.min(8,v.h/3));const n=txt(g,v.x+v.w/2,v.y+v.h/2+fs*.36,v.id,fs,'middle');n.setAttribute('font-weight',800);
     /* 字比格子寬時，壓縮到格子內（左右各留 4） */
     const mw=v.w-8;try{if(n.getComputedTextLength()>mw){n.setAttribute('textLength',mw);n.setAttribute('lengthAdjust','spacingAndGlyphs')}}catch(e){}});
+  /* 藍色對話泡泡標籤（照現場配置圖），裝置藝術的泡泡點了會開介紹 */
+  const L3=el(svg,'g',{});
+  const bub=(x,y,lines,tail,art)=>{const g=el(L3,'g',art?{class:'bub art','data-art':art,tabindex:0,role:'button','aria-label':lines.join('')+'（裝置藝術）'}:{class:'bub deco'});
+    const [tx,ty]=tail,r=58,a=Math.atan2(ty-y,tx-x),b1=a+.42,b2=a-.42;
+    el(g,'path',{d:`M${x+Math.cos(b1)*r},${y+Math.sin(b1)*r} L${tx},${ty} L${x+Math.cos(b2)*r},${y+Math.sin(b2)*r}Z`,class:'bub-t'});
+    el(g,'circle',{cx:x,cy:y,r,class:'bub-c'});
+    const sz=lines.length>1||lines[0].length>3?26:30;lines.forEach((l,i)=>{const t=txt(g,x,y+sz*.36+(i-(lines.length-1)/2)*sz*1.12,l,sz,'middle');t.setAttribute('class','bub-x')})};
+  bub(925,182,['服務台'],[1010,250]);bub(890,560,['心的','角落'],[990,660],'heart');bub(912,930,['羽翼','之座'],[820,990],'wing');
+  bub(1052,1000,['主舞台'],[985,1068]);bub(2172,578,['小舞台'],[2060,650]);bub(1890,890,['暖光','禮席'],[1890,972]);
   if(ping)for(const [x,y] of (ping.pts||[]))el(svg,'circle',{class:'ping',cx:x,cy:y,r:60});
 }
 function fit(z,p){const ar=VB[3]/VB[2];let w=z.w+p*2,h=z.h+p*2;if(h/w>ar)w=h/ar;else h=w*ar;return [z.x+z.w/2-w/2,z.y+z.h/2-h/2,w,h]}
@@ -623,7 +654,7 @@ function panner(svg,start){
 }
 const big=document.getElementById('bigmap');
 /* 手機一進地圖先看牛車廣場（含 B、C 區）；按「全區」可看整張 */
-const MSTART=[575,199+DY,1040,526],isPhone=()=>matchMedia('(max-width:600px)').matches;
+const MSTART=[1150,600,1062,723],isPhone=()=>matchMedia('(max-width:600px)').matches;
 const BP=panner(big,isPhone()?MSTART:VB);const zoomTo=t=>BP.zoomTo(t);
 
 /* ---------- views ---------- */
@@ -728,12 +759,21 @@ function fillSheet(){const v=byId(sel);if(!v)return;const z=ZONES.find(x=>x.id==
   <p>${esc(v.desc)}</p>
   ${v.tbd?'':`<div class="bs-act"><a class="btn k" href="#v-${v.id.toLowerCase()}">看攤商介紹 →</a><button class="heart" type="button" data-f="${v.id}" aria-pressed="${f}" aria-label="${f?'取消收藏':'加入我的最愛'}">${heart(f)}</button></div>`}`;
   document.documentElement.style.setProperty('--sh',BS.offsetHeight+'px')}
-let kbOpen=false;
-function openSheet(id,kb){kbOpen=!!kb;sel=byId(id).id;drawMap(big,sel);fillSheet();BS.classList.add('on');BS.setAttribute('aria-hidden','false');document.body.classList.add('sheet-open');
+let kbOpen=false,artSel=null;
+/* 裝置藝術介紹（資料在 data/event.js 的 ARTS） */
+const ARTS_=typeof ARTS!=='undefined'?ARTS:{};
+function openArt(id,kb){const a=ARTS_[id];if(!a)return;kbOpen=!!kb;sel=null;artSel=id;drawMap(big,null);
+  BS.innerHTML=`<div class="grab"></div><button class="x" type="button" data-close aria-label="關閉">×</button>
+  <div class="bs-top"><span class="thumb" style="--t:${a.bg||'#eef3ff'}"><img src="${asset(a.img)}" alt=""></span><div><b id="bs-name">${esc(a.name)}</b><small>裝置藝術・${esc(a.where||'')}</small></div></div>
+  <p>${a.desc?esc(a.desc):'作品介紹即將公布，敬請期待！'}</p>`;
+  document.documentElement.style.setProperty('--sh',BS.offsetHeight+'px');
+  BS.classList.add('on');BS.setAttribute('aria-hidden','false');document.body.classList.add('sheet-open');
+  if(kb)BS.querySelector('.x')?.focus({preventScroll:true})}
+function openSheet(id,kb){kbOpen=!!kb;artSel=null;sel=byId(id).id;drawMap(big,sel);fillSheet();BS.classList.add('on');BS.setAttribute('aria-hidden','false');document.body.classList.add('sheet-open');
   if(kb)BS.querySelector('.btn.k,.x')?.focus({preventScroll:true})}
-function closeSheet(redraw=true){if(!sel&&!BS.classList.contains('on'))return;const was=sel;sel=null;BS.classList.remove('on');BS.setAttribute('aria-hidden','true');document.body.classList.remove('sheet-open');
-  if(redraw&&route==='map')drawMap(big,null);if(was&&kbOpen)document.querySelector(`#bigmap [data-b="${was}"]`)?.focus({preventScroll:true})}   /* 只有用鍵盤打開時才把焦點還給攤位 */
-addEventListener('keydown',e=>{if(e.key==='Escape'&&sel)closeSheet()});
+function closeSheet(redraw=true){if(!sel&&!BS.classList.contains('on'))return;const was=sel||artSel;sel=null;artSel=null;BS.classList.remove('on');BS.setAttribute('aria-hidden','true');document.body.classList.remove('sheet-open');
+  if(redraw&&route==='map')drawMap(big,null);if(was&&kbOpen)document.querySelector(`#bigmap [data-b="${was}"],#bigmap [data-art="${was}"]`)?.focus({preventScroll:true})}   /* 只有用鍵盤打開時才把焦點還給攤位 */
+addEventListener('keydown',e=>{if(e.key==='Escape'&&(sel||artSel))closeSheet()});
 /* 往下滑關閉 */
 {let y0=null,dy=0;
  BS.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;y0=e.clientY;dy=0;BS.classList.add('drag');BS.setPointerCapture(e.pointerId)});
@@ -783,15 +823,17 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#all')){ping=null;render();zoomTo(VB.slice());return}
   const fc=e.target.closest('[data-fac]');if(fc){const t=FAC[+fc.dataset.fac],on=ping!==t;ping=on&&t.pts?t:null;render();if(on&&t.area){document.querySelector(`[data-fac="${fc.dataset.fac}"]`)?.setAttribute('aria-pressed','true')}zoomTo(on?fit(facBox(t),20):VB.slice());return}
   if(e.target.closest('[data-close]')){closeSheet();return}
+  const ar=e.target.closest('#bigmap [data-art]');if(ar){openArt(ar.dataset.art,e.detail===0);return}
   const s=e.target.closest('#bigmap .stall');if(s){
     /* 攤位在螢幕上太小（手機看全區時）：第一下先放大到附近，第二下才開小卡 */
     const r=s.getBoundingClientRect(),v=byId(s.dataset.b);
     if(e.detail!==0&&Math.min(r.width,r.height)<22&&v){const b=vbox(v),cx=b.x+b.w/2,cy=b.y+b.h/2;zoomTo(fit({x:cx-120,y:cy-60,w:240,h:120},10));toast('char-sky-notes.png','放大了！再點一下看介紹');return}
     openSheet(s.dataset.b,e.detail===0);return}
-  if(sel&&e.target.closest('#bigmap')&&!e.target.closest('.zone')){closeSheet();return}
+  if((sel||artSel)&&e.target.closest('#bigmap')&&!e.target.closest('.zone')){closeSheet();return}
   const z=e.target.closest('#bigmap .zone');if(z)zoomTo(fit(ZONES.find(x=>x.id===z.dataset.z),60));
 });
-big.addEventListener('keydown',e=>{const s=e.target.closest('.stall');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openSheet(s.dataset.b,true)}});
+big.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const s=e.target.closest('.stall'),a=e.target.closest('[data-art]');
+  if(s){e.preventDefault();openSheet(s.dataset.b,true)}else if(a){e.preventDefault();openArt(a.dataset.art,true)}});
 route=render();updateCount();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(route==='map'||route==='vendor')render()});setInterval(updateCount,30000);
 

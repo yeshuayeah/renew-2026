@@ -34,3 +34,10 @@ const LINKS={
   prayer:'https://yeshuayeah1225-tech.github.io/prayer-box/',  /* 代禱留言牆 */
   photos:''                                                   /* 遊客照片上傳（Google 雲端資料夾或表單網址） */
 };
+
+/* 裝置藝術：地圖上點作品或它的藍色泡泡，會跳出這裡的介紹
+   desc 留空 '' 時顯示「作品介紹即將公布」 */
+const ARTS={
+  heart:{name:'心的角落',where:'服務台走道旁，靠近牛車廣場入口',img:'house-lights.png',bg:'#ffe3ec',desc:''},
+  wing:{name:'羽翼之座',where:'老樹廣場，主舞台旁',img:'star-white-glow.png',bg:'#233f94',desc:''}
+};

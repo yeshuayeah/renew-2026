@@ -67,6 +67,9 @@ const SLOTS={
 節目表還沒公布（`SCHEDULE_READY=false`）時，想先看節目表效果，網址加 `?preview`：
 `https://yeshuayeah.github.io/renew-2026/?preview#schedule`（可以和 `now` 一起用：`?preview&now=2026-12-12T16:30`）
 
+### 7. 裝置藝術介紹（data/event.js 的 ARTS）
+地圖上點「心的角落」「羽翼之座」（作品或藍色泡泡）會跳出介紹。介紹文字填在 `ARTS` 的 `desc`，留空時顯示「作品介紹即將公布」。
+
 ### 6. 分享預覽圖
 貼到 LINE / FB 時顯示的圖是 `assets/brand/og-image.jpg`（1200×630），文字在 index.html 開頭的 `og:` 標籤。
 更新圖片後 LINE 可能會快取舊圖一段時間。
