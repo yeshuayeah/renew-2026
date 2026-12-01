@@ -15,9 +15,9 @@ renew-2026/
 │   ├── vendors.js          ★ 攤商資料、貨卡車車位（最常改）
 │   └── event.js            ★ 營業時間、活動日期、節目表
 └── assets/
-    ├── brand/              logo、RENEW! 主視覺字
+    ├── brand/              logo、RENEW! 主視覺字（kv-renew-2026-text 是高解析版、wordmark-renew 只有 RENEW! 字樣）
     ├── characters/         角色圖（char-*.png）
-    ├── illustrations/      聖誕樹、房子、音符星星
+    ├── illustrations/      聖誕樹（tree-*）、房子（house-*）、音符（note-* 單音、notes-* 雙音）、燈串（string-lights）
     └── vendors/            攤商照片（依固定 ID 命名）
 ```
 
