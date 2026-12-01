@@ -87,5 +87,5 @@ const SLOTS={
 - 節目表是範例，尚未公布（`SCHEDULE_READY=false`）
 - A 區 11 台貨卡車、咪哩Christmas 沒有照片；一片花磚 V036_02.jpg 原檔損壞
 
-### 8. 字型（阿里巴巴普惠體 3.0 85 Bold，全站統一）
-為了讓手機載入快，`assets/fonts/` 只放網站用到的約 1500 個字。新增攤商或文字後若有字顯示成別的字型，用 `tools/subset-font.py` 重新產生（步驟寫在檔案開頭，需要原始字型檔 AlibabaPuHuiTi-3-85-Bold）。
+### 8. 字型（阿里巴巴普惠體 Bold 2019 版，全站統一）
+為了讓手機載入快，`assets/fonts/` 只放網站用到的約 1500 個字。新增攤商或文字後若有字顯示成別的字型，用 `tools/subset-font.py` 重新產生（步驟寫在檔案開頭，需要原始字型檔 Alibaba PuHuiTi Bold（2019 版））。

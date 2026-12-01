@@ -1,6 +1,6 @@
-"""把阿里巴巴普惠體 3.0（85 Bold）精簡成「網站用得到的字」，輸出到 assets/fonts/puhuiti-bold.woff2。
+"""把阿里巴巴普惠體 Bold（2019 版 v1.10）精簡成「網站用得到的字」，輸出到 assets/fonts/puhuiti-bold.woff2。
 攤商資料或網頁文字加了新字之後重新跑一次：
-  1. 準備字型檔 AlibabaPuHuiTi-3-85-Bold（.otf 或 .ttf）
+  1. 準備字型檔 Alibaba PuHuiTi Bold（2019 版 v1.10，.ttf）
   2. pip install fonttools brotli
   3. python3 tools/subset-font.py 字型檔路徑
 """
