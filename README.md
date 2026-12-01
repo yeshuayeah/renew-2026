@@ -17,7 +17,7 @@ renew-2026/
 └── assets/
     ├── brand/              logo、RENEW! 主視覺字（kv-renew-2026-text 是高解析版、wordmark-renew 只有 RENEW! 字樣）
     ├── characters/         角色圖（char-*.png）
-    ├── illustrations/      聖誕樹（tree-*）、房子（house-*）、音符（note-* 單音、notes-* 雙音）、燈串（string-lights）
+    ├── illustrations/      聖誕樹（tree-*、trees-pair）、房子（house-*）、音符（note-* 單音、notes-* 雙音）、燈串（string-lights*）、星星（star-yellow）、表情（face-pink）
     └── vendors/            攤商照片（依固定 ID 命名）
 ```
 
