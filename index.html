@@ -502,7 +502,7 @@ const byId=id=>V.find(v=>v.id.toLowerCase()===String(id).toLowerCase());
 /* 快速找：area 是放大到的範圍，pts 是要標出來的點 */
 const FAC=[
  {t:'牛車廣場',area:{x:3100,y:2300,w:2700,h:1450}},{t:'老樹廣場',area:{x:150,y:2700,w:2850,h:1700}},
- {t:'主入口',pts:[[5900,2420]]},{t:'次入口',pts:[[2985,560]]},{t:'服務台',pts:[[2600,1100]]},{t:'D 區',area:{x:2750,y:600,w:470,h:1760}},
+ {t:'服務台',pts:[[2600,1100]]},
  {t:'主舞台',pts:[[2470,3480]]},{t:'小舞台',pts:[[5720,2050]]},{t:'暖光禮席',pts:[[5040,3230]]},
  {t:'心的角落',pts:[[2660,2340]]},{t:'羽翼之座',pts:[[1830,3100]]},{t:'洗手間',pts:[[5125,4094]]}];
 const facBox=f=>{if(f.area)return f.area;const xs=f.pts.map(p=>p[0]),ys=f.pts.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys);return {x:x-170*K,y:y-120*K,w:Math.max(...xs)-x+340*K,h:Math.max(...ys)-y+240*K}};
