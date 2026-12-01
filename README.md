@@ -15,6 +15,7 @@ renew-2026/
 │   ├── vendors.js          ★ 攤商資料、貨卡車車位（最常改）
 │   └── event.js            ★ 營業時間、活動日期、節目表
 └── assets/
+    ├── fonts/              阿里巴巴普惠體（只含網站用到的字）
     ├── brand/              logo、RENEW! 主視覺字（kv-renew-2026-text 是高解析版；wordmark-renew 只有 RENEW! 字樣、wordmark-yeah-2026 是「耶YEAH!市集 2026」字樣）
     ├── characters/         角色圖（char-*.png）
     ├── illustrations/      聖誕樹（tree-*、trees-pair）、房子（house-*）、音符（note-* 單音、notes-* 雙音）、燈串（string-lights*）、星星（star-*）、琴鍵（piano-keys-wave）、表情（face-pink）
@@ -85,3 +86,6 @@ const SLOTS={
 - D 區（28 攤）與 B33、B34 還沒有地圖位置，目前只在攤商頁顯示編號
 - 節目表是範例，尚未公布（`SCHEDULE_READY=false`）
 - A 區 11 台貨卡車、咪哩Christmas 沒有照片；一片花磚 V036_02.jpg 原檔損壞
+
+### 8. 字型（阿里巴巴普惠體）
+為了讓手機載入快，`assets/fonts/` 只放網站用到的約 1500 個字。新增攤商或文字後若有字顯示成別的字型，用 `tools/subset-font.py` 重新產生（步驟寫在檔案開頭）。

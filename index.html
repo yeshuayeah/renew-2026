@@ -16,12 +16,15 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/puhuiti-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* 阿里巴巴普惠體 3.0（只留網站用到的字，新增文字後用 tools/subset-font.py 重新產生） */
+@font-face{font-family:"Alibaba PuHuiTi";src:url(assets/fonts/puhuiti-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alibaba PuHuiTi";src:url(assets/fonts/puhuiti-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Alibaba PuHuiTi";src:url(assets/fonts/puhuiti-700.woff2) format("woff2");font-weight:600 700;font-display:swap}
+@font-face{font-family:"Alibaba PuHuiTi";src:url(assets/fonts/puhuiti-900.woff2) format("woff2");font-weight:800 900;font-display:swap}
 /* 耶YEAH!市集 2026 RENEW! — 與「心事寄放所」同一套外觀：
-   奶油黃底、白色圓角卡片、RENEW! 手寫字兩側配角色、Chiron GoRound TC 圓體、角色當圖示 */
+   奶油黃底、白色圓角卡片、RENEW! 手寫字兩側配角色、阿里巴巴普惠體、角色當圖示 */
 :root{color-scheme:light;
 /* 設計系統色票（耶YEAH!市集 design system） */
 --page:#ffefac;--card:#fffefa;--paper:#ffffff;
@@ -29,7 +32,7 @@
 --sky:#66c6f2;--sky-deep:#05a8f2;--coral:#f06060;--peach:#ffaca9;--pink:#fb9ec3;
 --mango:#ffd285;--marigold:#ffc01b;--lavender:#a2b7ff;--plum:#9b8394;--teal:#00a9b2;
 --butter:#fee994;--cream:#ffe7e2;--blush:#ffd4f5;
---font:"Chiron GoRound TC","PingFang TC","Noto Sans TC",system-ui,sans-serif}
+--font:"Alibaba PuHuiTi","PingFang TC","Noto Sans TC",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--page)}
 body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.75 var(--font);overflow-x:clip}
@@ -470,7 +473,7 @@ const TSLOT=(()=>{const ang=-26.2,out=[];
    格子位置照 2026 市集地圖設計稿；店名、分類由 data/vendors.js 依攤位編號填入，沒有攤商的格子顯示「攤商資料整理中」。 */
 {const add=(id,zone,x,y,w,h)=>V.push({id,zone,ring:1,tbd:true,name:'',cat:'文創',desc:'攤商資料整理中',ig:'',x,y,w,h});
  /* 位置照現場配置圖上的黃線 */
- for(let k=1;k<=19;k++)add('B'+k,'B',1893-(k-1)*35.6,798,31,34);        /* 牛車廣場北側一排，B1 在東側 */
+ for(let k=1;k<=19;k++)add('B'+k,'B',1893-(k-1)*35.6,758,31,34);        /* 牛車廣場北側走道上的黃線，B1 在東側 */
  for(let k=20;k<=33;k++)add('B'+k,'B',1172,806+(k-20)*26.4,44,23);      /* 牛車廣場西側（服務台走道東側）一列 */
  add('B34','B',1122,1290,88,30);                                          /* 刺客工作室（主辦攤位）：在走道上 */
  for(let k=1;k<=5;k++)add('C'+k,'C',1954,882+(k-1)*56,36,46);           /* C 區走道內側 */
@@ -527,9 +530,7 @@ let ping=null;
 /* 手繪感：邊緣微微抖動＋顆粒（只用在色塊，文字保持清楚） */
 document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <filter id="hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="t"/>
-  <feDisplacementMap in="SourceGraphic" in2="t" scale="5" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="2" result="n"/>
-  <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.8 0.42" result="g"/><feComposite in="g" in2="d" operator="in" result="gm"/>
-  <feComposite in="gm" in2="d" operator="over"/></filter>
+  <feDisplacementMap in="SourceGraphic" in2="t" scale="5"/></filter>
  <!-- 地圖移動中用的輕量版：只保留邊緣抖動（形狀位置完全一樣），停下來再補回顆粒 -->
  <filter id="hand-m" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="t"/>
   <feDisplacementMap in="SourceGraphic" in2="t" scale="5"/></filter></defs></svg>`);
@@ -593,7 +594,7 @@ function drawMap(svg,here){
   const areaPill=(x,y,t)=>{const g=el(L1,'g',{class:'deco'});rect(g,x-130,y-36,260,72,36,'m-apill');T(x,y+15,t,40,'middle',900,'m-atxt')};
   areaPill(1398,882,'牛車廣場');areaPill(490,1080,'老樹廣場');
   const zp=(x,y,t)=>{const g=el(L1,'g',{class:'fac deco zp'});rect(g,x-38,y-18,76,36,18);T(x,y+9,t,24,'middle',900,'on-zp')};
-  zp(1305,232,'D 區');zp(1268,760,'B 區');zp(2000,1212,'C 區');
+  zp(1305,232,'D 區');zp(1268,708,'B 區');zp(2000,1212,'C 區');
   {const t=T(1290,1040,'A 區',26,'middle',900,'m-atxt2');t.setAttribute('transform','rotate(-26.2 1290 1040)')}
   /* 入口 */
   const ent=(x,y,t)=>{const g=el(L1,'g',{class:'fac deco ent'});rect(g,x-56,y-20,112,40,20);T(x,y+10,t,26,'middle',900,'on-ent')};
