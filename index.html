@@ -507,9 +507,13 @@ const FAC=[
  {t:'心的角落',pts:[[2660,2340]]},{t:'羽翼之座',pts:[[1830,3100]]},{t:'洗手間',pts:[[5125,4094]]},{t:'昆仲食舍',pts:[[5520,4100]]}];
 const facBox=f=>{if(f.area)return f.area;const xs=f.pts.map(p=>p[0]),ys=f.pts.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys);return {x:x-170*K,y:y-120*K,w:Math.max(...xs)-x+340*K,h:Math.max(...ys)-y+240*K}};
 let favs=[];try{favs=JSON.parse(localStorage.getItem('yeah-favs')||'[]')}catch(e){}
-const isFav=id=>favs.includes(id);
+/* 收藏用攤商固定 ID（V001…）記，攤位編號改了也不會弄丟；舊版用攤位編號記的會自動換成固定 ID，找不到的就移除 */
+const favKey=id=>{const v=byId(id);return v&&v.vid||null};
+{const fixed=[...new Set(favs.map(k=>V.some(v=>v.vid===k)?k:favKey(k)).filter(Boolean))];
+ if(fixed.length!==favs.length||fixed.some((k,i)=>k!==favs[i])){favs=fixed;try{localStorage.setItem('yeah-favs',JSON.stringify(favs))}catch(e){}}}
+const isFav=id=>{const k=favKey(id);return !!k&&favs.includes(k)};
 let popId=null;
-function toggleFav(id){const add=!isFav(id);favs=add?[...favs,id]:favs.filter(x=>x!==id);try{localStorage.setItem('yeah-favs',JSON.stringify(favs))}catch(e){}
+function toggleFav(id){const k=favKey(id);if(!k)return;const add=!isFav(id);favs=add?[...favs,k]:favs.filter(x=>x!==k);try{localStorage.setItem('yeah-favs',JSON.stringify(favs))}catch(e){}
   const v=byId(id);popId=add?id:null;render();
   if(add){document.querySelectorAll(`[data-f="${id}"]`).forEach(b=>b.classList.add('pop'));document.querySelector('[data-c="我的最愛"]')?.classList.add('bump');
     toast('char-pink-sparkle.png',`已把「${v.name}」加入最愛！`)}
