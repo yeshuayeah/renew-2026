@@ -340,8 +340,8 @@ body.sheet-open .flinks{transform:translateX(130%);opacity:0;pointer-events:none
 .ps-head img{width:38px}.ps-head b{font-size:18px;font-weight:900;flex:1}
 .ps-new{font-size:13px;color:var(--mute);text-decoration:none;border:1.5px solid var(--line-2);background:var(--paper);border-radius:999px;padding:6px 10px;white-space:nowrap}
 .ps-x{width:40px;height:40px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
-.ps-body{position:relative;flex:1}.ps-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--paper)}
-.ps-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+.ps-body{position:relative;flex:1}.ps-body iframe[hidden]{display:none}.ps-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--paper)}
+.ps-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}.ps-load[hidden]{display:none}
 body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.psheet .ps-panel,.psheet .ps-back{transition:none}}
 .pan.moving [filter]{filter:url(#hand-m)}
@@ -417,9 +417,11 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
 </div>
 <div class="psheet" id="psheet" aria-hidden="true">
   <div class="ps-back" data-psclose></div>
-  <div class="ps-panel" role="dialog" aria-modal="true" aria-label="心情寄放所">
-    <div class="ps-head"><img src="assets/characters/char-pink-sparkle.png" alt=""><b>心情寄放所</b><a class="ps-new" id="ps-new" target="_blank" rel="noopener">新分頁開啟 ↗</a><button class="ps-x" type="button" data-psclose aria-label="關閉">×</button></div>
-    <div class="ps-body"><div class="ps-load">載入中…</div><iframe id="ps-frame" title="心情寄放所"></iframe></div>
+  <div class="ps-panel" role="dialog" aria-modal="true" aria-labelledby="ps-title">
+    <div class="ps-head"><img id="ps-img" src="assets/characters/char-pink-sparkle.png" alt=""><b id="ps-title">心情寄放所</b><a class="ps-new" id="ps-new" target="_blank" rel="noopener">新分頁開啟 ↗</a><button class="ps-x" type="button" data-psclose aria-label="關閉">×</button></div>
+    <div class="ps-body"><div class="ps-load">載入中…</div>
+      <iframe data-pk="prayer" title="心情寄放所" allow="clipboard-write"></iframe>
+      <iframe data-pk="photos" title="上傳市集照片" allow="camera; microphone; clipboard-write" hidden></iframe></div>
   </div>
 </div>
 <button class="totop" id="totop" type="button" aria-label="回到最上面" tabindex="-1"><span class="say">回到最上面！</span><img src="assets/characters/char-sky-notes.png" alt=""></button>
@@ -828,20 +830,26 @@ fadeAll();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fade
 /* ---------- 右下角外部連結 ----------
    手機：第一次點 → 角色旁出現名稱；再點一次才打開
    電腦：滑鼠移過去就顯示名稱，點一下直接打開
-   心情寄放所在本頁的面板裡開啟；上傳照片另開新分頁 */
+   心情寄放所、上傳照片都在本頁的面板裡開啟（面板右上角可以改開新分頁） */
 {const L=typeof LINKS!=='undefined'?LINKS:{};let pt='',hideT;
- const PS=document.getElementById('psheet'),PF=document.getElementById('ps-frame');
+ const PS=document.getElementById('psheet'),PL=PS.querySelector('.ps-load');
+ /* 兩個外部網站都在本頁的面板裡開啟（各自一個框，關掉再開會停在原本的位置） */
+ const PANEL={prayer:{t:'心情寄放所',img:'char-pink-sparkle.png',bg:'#ffe3ec',soon:'心情寄放所即將開放'},
+              photos:{t:'上傳市集照片',img:'char-mango.png',bg:'#fff1c7',soon:'照片上傳即將開放，活動當天見！'}};
+ let cur=null;
  const hideLb=()=>document.querySelectorAll('.flink.show').forEach(x=>x.classList.remove('show'));
- function openPrayer(){if(!L.prayer){toast('char-pink-sparkle.png','心情寄放所即將開放');return}
-   if(!PF.src){PF.src=L.prayer;document.getElementById('ps-new').href=L.prayer}
+ function openPanel(k){const P=PANEL[k],url=L[k];if(!url){toast(P.img,P.soon);return}cur=k;
+   document.getElementById('ps-title').textContent=P.t;document.getElementById('ps-img').src=asset(P.img);PS.querySelector('.ps-head').style.background=P.bg;
+   document.getElementById('ps-new').href=url;
+   PS.querySelectorAll('iframe').forEach(f=>{const on=f.dataset.pk===k;f.hidden=!on;if(on&&!f.src){PL.hidden=false;f.src=url}else if(on&&f.dataset.ok)PL.hidden=true});
    PS.classList.add('on');PS.setAttribute('aria-hidden','false');document.body.classList.add('ps-open');
    history.pushState({ps:1},'');setTimeout(()=>PS.querySelector('.ps-x').focus({preventScroll:true}),350)}
- function closePrayer(fromPop){if(!PS.classList.contains('on'))return;PS.classList.remove('on');PS.setAttribute('aria-hidden','true');document.body.classList.remove('ps-open');
-   document.getElementById('lk-prayer').focus({preventScroll:true});if(!fromPop&&history.state&&history.state.ps)history.back()}
- PF.addEventListener('load',()=>{const l=PS.querySelector('.ps-load');if(l)l.remove()});
- PS.addEventListener('click',e=>{if(e.target.closest('[data-psclose]'))closePrayer()});
- addEventListener('keydown',e=>{if(e.key==='Escape')closePrayer()});
- addEventListener('popstate',()=>closePrayer(true));
+ function closePanel(fromPop){if(!PS.classList.contains('on'))return;PS.classList.remove('on');PS.setAttribute('aria-hidden','true');document.body.classList.remove('ps-open');
+   document.getElementById(cur==='photos'?'lk-photos':'lk-prayer').focus({preventScroll:true});if(!fromPop&&history.state&&history.state.ps)history.back()}
+ PS.querySelectorAll('iframe').forEach(f=>f.addEventListener('load',()=>{f.dataset.ok=1;if(!f.hidden)PL.hidden=true}));
+ PS.addEventListener('click',e=>{if(e.target.closest('[data-psclose]'))closePanel()});
+ addEventListener('keydown',e=>{if(e.key==='Escape')closePanel()});
+ addEventListener('popstate',()=>closePanel(true));
  document.getElementById('lk-photos').href=L.photos||'#';
  document.querySelectorAll('.flink').forEach(a=>{
    a.addEventListener('pointerdown',e=>{pt=e.pointerType});
@@ -849,8 +857,7 @@ fadeAll();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fade
      const touch=pt==='touch'||pt==='pen';pt='';
      if(touch&&!a.classList.contains('show')){e.preventDefault();hideLb();a.classList.add('show');clearTimeout(hideT);hideT=setTimeout(hideLb,4000);return}
      hideLb();
-     if(a.id==='lk-prayer'){e.preventDefault();openPrayer()}
-     else if(!L.photos){e.preventDefault();toast('char-mango.png','照片上傳即將開放，活動當天見！')}
+     e.preventDefault();openPanel(a.id==='lk-prayer'?'prayer':'photos')
    })});
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.flink'))hideLb()});
 }
