@@ -32,7 +32,7 @@ const RECUR=[['16:00','16:30'],['18:00','18:30']];
 /* 網頁右下角的兩個外部連結（留空 '' 會顯示「即將開放」） */
 const LINKS={
   prayer:'https://yeshuayeah1225-tech.github.io/prayer-box/',  /* 代禱留言牆 */
-  photos:''                                                   /* 遊客照片上傳（Google 雲端資料夾或表單網址） */
+  photos:'https://yeshuayeah1225-tech.github.io/memory-box/'  /* 遊客照片上傳（市集記憶所） */
 };
 
 /* 裝置藝術：地圖上點作品或它的藍色泡泡，會跳出這裡的介紹
