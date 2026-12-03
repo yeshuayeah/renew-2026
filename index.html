@@ -371,6 +371,8 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
 .m-base{pointer-events:none}
 .art-hit{fill:transparent;stroke:none}.art:focus-visible .art-hit{stroke:var(--sky-deep);stroke-width:4;fill:rgba(0,150,255,.08)}
 .tz rect{fill:transparent!important}.tz.hl rect{fill:var(--sky-deep)!important;fill-opacity:.18!important}
+.blk.short{flex-direction:row;gap:6px;padding:2px 8px}.blk.short b{font-size:13px}.blk.short .tm{font-size:11px}
+.extra{margin:0 0 14px;padding:12px 16px;border-radius:18px;background:#fff6db;border:1.5px dashed var(--line-2);font-size:14px}.extra b{display:block;margin-bottom:4px}.extra p{margin:2px 0}.extra em{font-style:normal;font-weight:900;margin-right:6px}
 </style>
 </head>
 <body>
@@ -429,7 +431,7 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
 /* 不管從哪個網址進來（/、/index.html、帶 ?fbclid= 等分享參數），都記在同一條路徑 */
 window.goatcounter={path:function(){return location.pathname.replace(/index\.html?$/,'')||'/'}};
 </script>
-<script src="data/event.js?v=20261202"></script>
+<script src="data/event.js?v=20261203"></script>
 <script src="data/vendors.js?v=20261202"></script>
 <script data-goatcounter="https://yeshuayeah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
@@ -655,7 +657,7 @@ function scheduleView(){
   const st=status(),S=STG_[stg];
   const live=SHOW_SCHED&&st.k==='live'?st:null;
   let bar='';
-  if(live){const {cur,next}=nowItem(live.di,live.m,stg);bar=`<div class="nowbar"><span class="dot"></span><b>${cur?'現在：'+esc(cur.t):'中場休息中'}</b>${cur?`<small>${esc(cur.s)}・到 ${hm(cur.b)}</small>`:''}${next?`<small>接下來 ${hm(next.a)}　${esc(next.t)}</small>`:''}</div>`}
+  if(live){const {cur,next}=nowItem(live.di,live.m,stg);bar=`<div class="nowbar"><span class="dot"></span><b>${cur?'現在：'+esc(cur.t):'中場休息中'}</b>${cur?`<small>${cur.s?esc(cur.s)+'・':''}到 ${hm(cur.b)}</small>`:''}${next?`<small>接下來 ${hm(next.a)}　${esc(next.t)}</small>`:''}</div>`}
   else if(st.k==='before')bar=`<div class="nowbar cd" style="background:var(--butter)"><span class="cdt">距離開幕還有${cdHTML(st.left)}</span>${SHOW_SCHED?'<small>活動當天這裡會即時標出正在進行的節目</small>':''}</div>`;
   const where=STG_.map(x=>`<a class="btn k" href="#map" data-ping="${esc(x.name)}">${esc(x.name)}在哪裡？看地圖 →</a>`).join('');
   const V=document.getElementById('v-schedule');
@@ -665,12 +667,17 @@ function scheduleView(){
     <div class="sch-foot">${where}</div>`;return}
   const H=(S1-S0)*PX;let hours='';for(let m=Math.ceil(S0/60)*60;m<=S1;m+=60)hours+=`<span style="top:${(m-S0)*PX}px">${String(m/60).padStart(2,'0')}:00</span>`;
   const col=(d,di)=>{let lines='';for(let m=Math.ceil(S0/60)*60;m<=S1;m+=60)lines+=`<div class="hl" style="top:${(m-S0)*PX}px"></div>`;
-    const blk=d.items.map((it,i)=>{const a=mins(it[0]),b=mins(it[1]);const now=live&&live.di===di&&live.m>=a&&live.m<b;return `<div class="blk ${i%2?'p':'g'}${now?' now':''}" style="top:${(a-S0)*PX}px;height:${(b-a)*PX-4}px"><span class="tm">${it[0]}–${it[1]}</span><b>${esc(it[2])}</b><i>${esc(it[3])}</i></div>`}).join('');
+    /* 太短的節目（例如 5 分鐘）至少給 30px 高，往上貼齊結束時間，避免蓋到下一個節目 */
+    let prevBot=-1e9;const blk=d.items.map((it,i)=>{const a=mins(it[0]),b=mins(it[1]);const now=live&&live.di===di&&live.m>=a&&live.m<b;
+      let top=(a-S0)*PX,h=(b-a)*PX-4,sh='';if(h<30){sh=' short';top=Math.max(prevBot+2,(b-S0)*PX-4-30);h=30}prevBot=top+h;
+      return sh?`<div class="blk ${i%2?'p':'g'}${now?' now':''}${sh}" style="top:${top}px;height:${h}px"><b>${esc(it[2])}</b><span class="tm">${it[0]}–${it[1]}</span></div>`
+        :`<div class="blk ${i%2?'p':'g'}${now?' now':''}" style="top:${top}px;height:${h}px"><span class="tm">${it[0]}–${it[1]}</span><b>${esc(it[2])}</b>${it[3]?`<i>${esc(it[3])}</i>`:''}</div>`}).join('');
     const rec=(S.santa?RECUR:[]).map(r=>{const a=mins(r[0]),b=mins(r[1]);const now=live&&live.di===di&&live.m>=a&&live.m<b;return `<div class="blk r${now?' now':''}" style="top:${(a-S0)*PX}px;height:${(b-a)*PX-4}px"><div class="pill"><em>${r[0]}–${r[1]}</em><b>聖誕老人巡場</b><i>發糖果・合照</i></div></div>`}).join('');
     const nl=live&&live.di===di?`<div class="nowline" style="top:${(live.m-S0)*PX}px"></div>`:'';
     return `<div class="col" style="height:${H}px">${lines}${blk}${rec}${nl}</div>`};
   V.innerHTML=`<div class="chips stg" role="group" aria-label="切換舞台">${STG_.map((x,i)=>`<button class="chip" type="button" data-stg="${i}" aria-pressed="${i===stg}">${esc(x.name)}</button>`).join('')}</div>
   <div class="sch-h"><img src="${asset('char-sky-notes.png')}" alt=""><h2>${esc(S.name)}節目時刻表</h2></div>${bar}
+  ${typeof EXTRA!=='undefined'&&EXTRA.length?`<div class="extra"><b>其他活動</b>${EXTRA.map(x=>`<p><em>${x.d}（${x.w}）</em>${x.items.map(esc).join('・')}</p>`).join('')}</div>`:''}
   <div class="sch"><div></div>${S.days.map(d=>`<div class="dh">${d.d}<small>${d.w}</small></div>`).join('')}
   <div class="tcol" style="height:${H}px">${hours}${live?`<span class="nowt" style="top:${(live.m-S0)*PX}px">${hm(live.m)}</span>`:''}</div>${S.days.map((d,i)=>col(d,i)).join('')}</div>
   <div class="sch-foot"><a class="btn k" href="#map" data-ping="${esc(S.name)}">${esc(S.name)}在哪裡？看地圖 →</a></div>`;
