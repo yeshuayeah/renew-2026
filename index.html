@@ -16,10 +16,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="assets/fonts/puhuiti-bold.woff2?v=2019c" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/puhuiti-bold.woff2?v=2019d" as="font" type="font/woff2" crossorigin>
 <style>
 /* 阿里巴巴普惠體 Bold（2019 版）：全站統一用這一個字重（只留網站用到的字，新增文字後用 tools/subset-font.py 重新產生） */
-@font-face{font-family:"Alibaba PuHuiTi";src:url(assets/fonts/puhuiti-bold.woff2?v=2019c) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Alibaba PuHuiTi";src:url(assets/fonts/puhuiti-bold.woff2?v=2019d) format("woff2");font-weight:100 900;font-display:swap}
 /* 耶YEAH!市集 2026 RENEW! — 與「心事寄放所」同一套外觀：
    奶油黃底、白色圓角卡片、RENEW! 手寫字兩側配角色、阿里巴巴普惠體、角色當圖示 */
 :root{color-scheme:light;
@@ -183,6 +183,24 @@ b.nm{display:block;font-size:18px;font-weight:700;line-height:1.35}
 
 footer{color:var(--mute);font-size:14px;text-align:center;padding:4px 16px 30px}
 footer img{width:84px;margin:0 auto 6px}
+/* 頁尾：小人物遊行 */
+.parade{overflow:hidden;margin:8px 0 6px;padding:10px 0 2px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.parade .pt{display:flex;gap:14px;width:max-content;animation:march 48s linear infinite}
+.parade img{width:52px;height:52px;object-fit:contain;margin:0;animation:hop 1.4s ease-in-out infinite}
+.parade img:nth-child(3n+1){animation-delay:-.45s}.parade img:nth-child(3n+2){animation-delay:-.9s}
+.parade-cap{font-size:13px;color:var(--mute);margin:0 0 14px}
+@keyframes march{to{transform:translateX(-50%)}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px) rotate(-4deg)}}
+/* 收藏空白 */
+.empty.fav0 img{width:130px;animation:hop 1.8s ease-in-out infinite}
+.empty.fav0 b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+.empty.fav0 .btn{margin-top:14px}
+/* 正在進行的節目：探頭小人物 */
+.nowbar.live{position:relative;padding-right:84px}
+.nowbar .peek{position:absolute;right:10px;bottom:-4px;width:70px;animation:hop 2s ease-in-out infinite;pointer-events:none}
+/* 地圖小卡：上緣探頭小人物 */
+.bsheet .bs-peek{position:absolute;right:62px;top:-50px;width:64px;pointer-events:none;animation:hop 2.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.parade .pt,.parade img,.empty.fav0 img,.nowbar .peek,.bsheet .bs-peek{animation:none}.parade{overflow-x:auto}}
 @media(max-width:600px){.mapbox{overflow:visible}.mapbox svg{border-radius:22px}.tools{position:static;justify-content:center;gap:6px;padding:6px 6px 6px;border-top:1.5px solid var(--line)}.tools .btn{min-height:34px;padding:0 12px;font-size:14px}.tools .z{width:34px;font-size:18px}.sheet{margin:10px;border-radius:24px}footer{padding-bottom:96px}}
 
 
@@ -431,7 +449,7 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
   <section id="v-vendor" class="vp" hidden></section>
   <section id="v-schedule" hidden></section>
 </div></main>
-<footer><img src="assets/brand/logo-yeah-market.png" alt="耶YEAH!市集">2026 耶YEAH!市集 ReNEW!<span id="views"></span></footer>
+<footer><div class="parade" aria-hidden="true"><div class="pt" id="parade"></div></div><p class="parade-cap">各從其類，一起來歡慶！</p><img src="assets/brand/logo-yeah-market.png" alt="耶YEAH!市集">2026 耶YEAH!市集 ReNEW!<span id="views"></span></footer>
 </div>
 <div class="bsheet" id="bsheet" role="dialog" aria-modal="false" aria-labelledby="bs-name" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><img alt="" src="assets/characters/char-pink-sparkle.png"><span></span></div>
@@ -484,6 +502,9 @@ const GAL={'文創':['char-lavender-notes.png','char-lavender-spiky.png','note-s
  '甜點':['char-peach.png','char-sky-notes.png','tree-gold-star.png'],'飲品':['char-plum-and-lavender.png','char-sky-cloud.png','note-star.png'],
  '熟食':['char-coral-and-blue.png','char-coral-arms.png','house.png']};
 const V=[];
+/* 頁尾小人物遊行（排兩輪，無縫循環） */
+{const P=['sky-notes','coral-arms','teal-crown','peach','lavender-notes','mango','blue-antenna','pink-sparkle','lilac-lips','sky-cloud','coral-and-blue','pink-drop','plum-and-lavender','coral-lips','lavender-spiky'].map(n=>`<img src="${asset('char-'+n+'.png')}" alt="" loading="lazy">`).join('');
+ const el=document.getElementById('parade');if(el)el.innerHTML=P+P}
 
 /* ---------- A 區・貨卡車（依進場順序安排） ----------
    TRUCKS：16 家貨卡車攤商（分類、介紹會由下面的攤商資料覆蓋）。
@@ -644,7 +665,7 @@ function listView(){
   const opts=['全部',...CATS,'我的最愛'];
   document.getElementById('cats').innerHTML=opts.map(c=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${c==='我的最愛'?'♡ ':''}${esc(c)}${c==='我的最愛'&&favs.length?' '+favs.length:''}</button>`).join('');
   let html;
-  if(cat==='我的最愛'){const f=V.filter(v=>isFav(v.id)&&!v.tbd);html=f.length?`<div class="cat"><h2><img src="${asset('char-coral-arms.png')}" alt="">我的最愛 <small>${f.length} 攤</small></h2><div class="grid">${f.map(card).join('')}</div></div>`:`<div class="empty"><img src="${asset('char-coral-arms.png')}" alt="">還沒有收藏的攤商，按攤商旁的愛心就能加入。</div>`}
+  if(cat==='我的最愛'){const f=V.filter(v=>isFav(v.id)&&!v.tbd);html=f.length?`<div class="cat"><h2><img src="${asset('char-coral-arms.png')}" alt="">我的最愛 <small>${f.length} 攤</small></h2><div class="grid">${f.map(card).join('')}</div></div>`:`<div class="empty fav0"><img src="${asset('char-pink-drop.png')}" alt=""><b>還沒有收藏，去逛逛吧！</b>喜歡的攤商按 ♡，就會出現在這裡。<br><button class="btn k" type="button" data-c="全部">去逛攤商 →</button></div>`}
   else html=CATS.filter(c=>cat==='全部'||c===cat).map(c=>{const l=V.filter(v=>v.cat===c&&!v.tbd);return `<div class="cat"><h2><img src="${asset(CHAR[c])}" alt="">${esc(c)} <small>${l.length} 攤</small></h2><div class="grid">${l.map(card).join('')}</div></div>`}).join('');
   document.getElementById('list').innerHTML=html;
 }
@@ -681,7 +702,7 @@ function scheduleView(){
   const st=status(),S=STG_[stg];
   const live=SHOW_SCHED&&st.k==='live'?st:null;
   let bar='';
-  if(live){const {cur,next}=nowItem(live.di,live.m,stg);bar=`<div class="nowbar"><span class="dot"></span><b>${cur?'現在：'+esc(cur.t):'中場休息中'}</b>${cur?`<small>${cur.s?esc(cur.s)+'・':''}到 ${hm(cur.b)}</small>`:''}${next?`<small>接下來 ${hm(next.a)}　${esc(next.t)}</small>`:''}</div>`}
+  if(live){const {cur,next}=nowItem(live.di,live.m,stg);bar=`<div class="nowbar${cur?' live':''}">${cur?`<img class="peek" src="${asset(['char-teal-crown.png','char-lavender-notes.png'][stg]||'char-pink-drop.png')}" alt="">`:''}<span class="dot"></span><b>${cur?'現在：'+esc(cur.t):'中場休息中'}</b>${cur?`<small>${cur.s?esc(cur.s)+'・':''}到 ${hm(cur.b)}</small>`:''}${next?`<small>接下來 ${hm(next.a)}　${esc(next.t)}</small>`:''}</div>`}
   else if(st.k==='before')bar=`<div class="nowbar cd" style="background:var(--butter)"><span class="cdt">距離開幕還有${cdHTML(st.left)}</span>${SHOW_SCHED?'<small>活動當天這裡會即時標出正在進行的節目</small>':''}</div>`;
   const where=STG_.map(x=>`<a class="btn k" href="#map" data-ping="${esc(x.name)}">${esc(x.name)}在哪裡？看地圖 →</a>`).join('');
   const V=document.getElementById('v-schedule');
@@ -746,8 +767,9 @@ function updateCount(){updateGift();const c=document.getElementById('count'),st=
 
 /* ---------- 地圖攤位浮出卡片 ---------- */
 let sel=null;const BS=document.getElementById('bsheet');
+const peek=f=>`<img class="bs-peek" src="${asset(f)}" alt="">`;
 function fillSheet(){const v=byId(sel);if(!v)return;const z=ZONES.find(x=>x.id===v.zone),f=isFav(v.id);
-  BS.innerHTML=`<div class="grab"></div><button class="x" type="button" data-close aria-label="關閉">×</button>
+  BS.innerHTML=`${peek(CHAR[v.cat]||'char-sky-cloud.png')}<div class="grab"></div><button class="x" type="button" data-close aria-label="關閉">×</button>
   <div class="bs-top">${vthumb(v)}<div><b id="bs-name">${esc(vname(v))}</b><small>${v.truck?'A 區貨卡車・車位 '+sid(v):'攤位 '+sid(v)}${v.tbd?'':'・'+esc(v.cat)}・${z.truck?'貨卡車':ZNAME[z.id]}</small></div></div>
   <p>${esc(v.desc)}</p>
   ${v.tbd?'':`<div class="bs-act"><a class="btn k" href="#v-${v.id.toLowerCase()}">看攤商介紹 →</a><button class="heart" type="button" data-f="${v.id}" aria-pressed="${f}" aria-label="${f?'取消收藏':'加入我的最愛'}">${heart(f)}</button></div>`}`;
@@ -756,14 +778,14 @@ let kbOpen=false,artSel=null;
 /* 裝置藝術介紹（資料在 data/event.js 的 ARTS） */
 const ARTS_=typeof ARTS!=='undefined'?ARTS:{};
 /* 舞台小卡：顯示現在／下一個節目（節目表公布後），按鈕帶到該舞台的節目表 */
-const STAGE_SPOT={main:{k:0,where:'老樹廣場，靠服務台走道',img:'assets/map/markers/main-stage.png',bg:'#e7f3ff'},
-                  small:{k:1,where:'主入口旁，靠中山三路',img:'assets/map/markers/small-stage.png',bg:'#fff6cc'}};
+const STAGE_SPOT={main:{k:0,chr:'char-teal-crown.png',where:'老樹廣場，靠服務台走道',img:'assets/map/markers/main-stage.png',bg:'#e7f3ff'},
+                  small:{k:1,chr:'char-lavender-notes.png',where:'主入口旁，靠中山三路',img:'assets/map/markers/small-stage.png',bg:'#fff6cc'}};
 function openStage(id,kb){const sp=STAGE_SPOT[id],S=STG_[sp.k];if(!S)return;kbOpen=!!kb;sel=null;artSel=id;drawMap(big,null);
   let info='節目表即將公布，敬請期待！';
   if(SHOW_SCHED){const st=status();
     if(st.k==='live'){const {cur,next}=nowItem(st.di,st.m,sp.k);info=(cur?`現在：<b>${esc(cur.t)}</b>（到 ${hm(cur.b)}）`:'目前中場休息')+(next?`<br>接下來 ${hm(next.a)}　${esc(next.t)}`:'')}
     else info=`${S.days.map(d=>`${d.d}（${d.w}）${d.items.length} 個節目`).join('、')}`}
-  BS.innerHTML=`<div class="grab"></div><button class="x" type="button" data-close aria-label="關閉">×</button>
+  BS.innerHTML=`${peek(sp.chr)}<div class="grab"></div><button class="x" type="button" data-close aria-label="關閉">×</button>
   <div class="bs-top"><span class="thumb" style="--t:${sp.bg}"><img src="${sp.img}" alt=""></span><div><b id="bs-name">${esc(S.name)}</b><small>舞台・${esc(sp.where)}</small></div></div>
   <p>${info}</p>
   <div class="bs-act"><button class="btn k" type="button" data-gostage="${sp.k}">看${esc(S.name)}節目表 →</button></div>`;
@@ -771,7 +793,7 @@ function openStage(id,kb){const sp=STAGE_SPOT[id],S=STG_[sp.k];if(!S)return;kbOp
   BS.classList.add('on');BS.setAttribute('aria-hidden','false');document.body.classList.add('sheet-open');
   if(kb)BS.querySelector('[data-gostage]')?.focus({preventScroll:true})}
 function openArt(id,kb){const a=ARTS_[id];if(!a)return;kbOpen=!!kb;sel=null;artSel=id;drawMap(big,null);
-  BS.innerHTML=`<div class="grab"></div><button class="x" type="button" data-close aria-label="關閉">×</button>
+  BS.innerHTML=`${peek(id==='wing'?'char-blue-antenna.png':'char-coral-lips.png')}<div class="grab"></div><button class="x" type="button" data-close aria-label="關閉">×</button>
   <div class="bs-top"><span class="thumb" style="--t:${a.bg||'#eef3ff'}"><img src="${asset(a.img)}" alt=""></span><div><b id="bs-name">${esc(a.name)}</b><small>裝置藝術・${esc(a.where||'')}</small></div></div>
   <p>${a.desc?esc(a.desc):'作品介紹即將公布，敬請期待！'}</p>`;
   document.documentElement.style.setProperty('--sh',BS.offsetHeight+'px');
