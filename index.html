@@ -698,7 +698,7 @@ function scheduleView(){
     if(today&&!placed)out+=mark();
     return `<div class="agcol">${out}</div>`};
   V.innerHTML=`<div class="stgbar" role="group" aria-label="切換舞台">${STG_.map((x,i)=>`<button type="button" data-stg="${i}" aria-pressed="${i===stg}">${esc(x.name)}<small>${x.days.reduce((n,d)=>n+d.items.length,0)} 個節目</small></button>`).join('')}</div>
-  <div class="sch-h"><img src="${asset('char-sky-notes.png')}" alt=""><h2>${esc(S.name)}節目時刻表</h2></div>${bar}
+  <div class="sch-h"><img src="${asset(['char-teal-crown.png','char-lavender-notes.png'][stg]||'char-sky-notes.png')}" alt=""><h2>${esc(S.name)}節目時刻表</h2></div>${bar}
   ${GIFT_.length?(()=>{const g=giftNow();return `<div class="extra giftbox${g&&g.cur?' on':''}"><b>服務台兌換禮物${g&&g.cur?`<em class="live">兌換中・到 ${hm(g.cur[1])}</em>`:''}</b>${GIFT_.map(x=>`<p><em>${x.d}（${x.w}）</em>${x.times.map(t=>t.join('–')).join('、')}</p>`).join('')}<a class="btn" href="#map" data-ping="服務台">服務台在哪裡？看地圖 →</a></div>`})():''}
   ${typeof EXTRA!=='undefined'&&EXTRA.length?`<div class="extra"><b>其他活動</b>${EXTRA.map(x=>`<p><em>${x.d}（${x.w}）</em>${x.items.map(esc).join('・')}</p>`).join('')}</div>`:''}
   <div class="sch ag2">${S.days.map(d=>`<div class="dh">${d.d}<small>${d.w}</small></div>`).join('')}${S.days.map((d,i)=>col(d,i)).join('')}</div>
