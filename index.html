@@ -373,6 +373,15 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
 .tz rect{fill:transparent!important}.tz.hl rect{fill:var(--sky-deep)!important;fill-opacity:.18!important}
 .blk.short{flex-direction:row;gap:6px;padding:2px 8px}.blk.short b{font-size:13px}.blk.short .tm{font-size:11px}
 .extra{margin:0 0 14px;padding:12px 16px;border-radius:18px;background:#fff6db;border:1.5px dashed var(--line-2);font-size:14px}.extra b{display:block;margin-bottom:4px}.extra p{margin:2px 0}.extra em{font-style:normal;font-weight:900;margin-right:6px}
+.sch.ag2{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.agcol{display:flex;flex-direction:column;gap:8px}
+.ag{border-radius:16px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;gap:2px;line-height:1.25}
+.ag.g{background:#d8effb}.ag.p{background:#fee0ec}
+.ag .tm{font-size:13px;color:var(--mute)}.ag b{font-size:16px}.ag i{font-style:normal;font-size:12.5px;color:var(--mute)}
+.ag.now{box-shadow:0 0 0 3px var(--coral)}.ag.past{opacity:.45}
+.ag-now{display:flex;align-items:center;gap:6px;color:var(--coral);font-weight:900;font-size:13px}
+.ag-now::after{content:"";flex:1;height:2.5px;background:var(--coral);border-radius:2px}
+.ag-now span{background:var(--coral);color:#fff;border-radius:999px;padding:3px 9px}
 </style>
 </head>
 <body>
@@ -665,21 +674,18 @@ function scheduleView(){
     V.innerHTML=`<div class="sch-h"><img src="${asset('char-sky-notes.png')}" alt=""><h2>舞台節目表</h2></div>${bar}
     <div class="soon"><img src="${asset('char-peach.png')}" alt=""><b>節目表即將公布</b><p>${STG_.map(x=>esc(x.name)).join('、')}的節目正在安排中，敬請期待！</p></div>
     <div class="sch-foot">${where}</div>`;return}
-  const H=(S1-S0)*PX;let hours='';for(let m=Math.ceil(S0/60)*60;m<=S1;m+=60)hours+=`<span style="top:${(m-S0)*PX}px">${String(m/60).padStart(2,'0')}:00</span>`;
-  const col=(d,di)=>{let lines='';for(let m=Math.ceil(S0/60)*60;m<=S1;m+=60)lines+=`<div class="hl" style="top:${(m-S0)*PX}px"></div>`;
-    /* 太短的節目（例如 5 分鐘）至少給 30px 高，往上貼齊結束時間，避免蓋到下一個節目 */
-    let prevBot=-1e9;const blk=d.items.map((it,i)=>{const a=mins(it[0]),b=mins(it[1]);const now=live&&live.di===di&&live.m>=a&&live.m<b;
-      let top=(a-S0)*PX,h=(b-a)*PX-4,sh='';if(h<30){sh=' short';top=Math.max(prevBot+2,(b-S0)*PX-4-30);h=30}prevBot=top+h;
-      return sh?`<div class="blk ${i%2?'p':'g'}${now?' now':''}${sh}" style="top:${top}px;height:${h}px"><b>${esc(it[2])}</b><span class="tm">${it[0]}–${it[1]}</span></div>`
-        :`<div class="blk ${i%2?'p':'g'}${now?' now':''}" style="top:${top}px;height:${h}px"><span class="tm">${it[0]}–${it[1]}</span><b>${esc(it[2])}</b>${it[3]?`<i>${esc(it[3])}</i>`:''}</div>`}).join('');
-    const rec=(S.santa?RECUR:[]).map(r=>{const a=mins(r[0]),b=mins(r[1]);const now=live&&live.di===di&&live.m>=a&&live.m<b;return `<div class="blk r${now?' now':''}" style="top:${(a-S0)*PX}px;height:${(b-a)*PX-4}px"><div class="pill"><em>${r[0]}–${r[1]}</em><b>聖誕老人巡場</b><i>發糖果・合照</i></div></div>`}).join('');
-    const nl=live&&live.di===di?`<div class="nowline" style="top:${(live.m-S0)*PX}px"></div>`:'';
-    return `<div class="col" style="height:${H}px">${lines}${blk}${rec}${nl}</div>`};
+  /* 清單式：節目依序排、間距固定（不照時間比例），活動當天在現在時間的位置插一條紅線 */
+  const col=(d,di)=>{let out='',placed=false;const today=live&&live.di===di;
+    const mark=()=>`<div class="ag-now"><span>現在 ${hm(live.m)}</span></div>`;
+    d.items.forEach((it,i)=>{const a=mins(it[0]),b=mins(it[1]),now=today&&live.m>=a&&live.m<b,past=today&&live.m>=b;
+      if(today&&!placed&&(now||live.m<a)){out+=mark();placed=true}
+      out+=`<div class="ag ${i%2?'p':'g'}${now?' now':''}${past?' past':''}"><span class="tm">${it[0]}–${it[1]}</span><b>${esc(it[2])}</b>${it[3]?`<i>${esc(it[3])}</i>`:''}</div>`});
+    if(today&&!placed)out+=mark();
+    return `<div class="agcol">${out}</div>`};
   V.innerHTML=`<div class="chips stg" role="group" aria-label="切換舞台">${STG_.map((x,i)=>`<button class="chip" type="button" data-stg="${i}" aria-pressed="${i===stg}">${esc(x.name)}</button>`).join('')}</div>
   <div class="sch-h"><img src="${asset('char-sky-notes.png')}" alt=""><h2>${esc(S.name)}節目時刻表</h2></div>${bar}
   ${typeof EXTRA!=='undefined'&&EXTRA.length?`<div class="extra"><b>其他活動</b>${EXTRA.map(x=>`<p><em>${x.d}（${x.w}）</em>${x.items.map(esc).join('・')}</p>`).join('')}</div>`:''}
-  <div class="sch"><div></div>${S.days.map(d=>`<div class="dh">${d.d}<small>${d.w}</small></div>`).join('')}
-  <div class="tcol" style="height:${H}px">${hours}${live?`<span class="nowt" style="top:${(live.m-S0)*PX}px">${hm(live.m)}</span>`:''}</div>${S.days.map((d,i)=>col(d,i)).join('')}</div>
+  <div class="sch ag2">${S.days.map(d=>`<div class="dh">${d.d}<small>${d.w}</small></div>`).join('')}${S.days.map((d,i)=>col(d,i)).join('')}</div>
   <div class="sch-foot"><a class="btn k" href="#map" data-ping="${esc(S.name)}">${esc(S.name)}在哪裡？看地圖 →</a></div>`;
 }
 
