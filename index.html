@@ -201,7 +201,7 @@ footer img{width:84px;margin:0 auto 6px}
 /* 地圖小卡：上緣探頭小人物 */
 .bsheet .bs-peek{position:absolute;right:62px;top:-50px;width:64px;pointer-events:none;animation:hop 2.2s ease-in-out infinite;transition:opacity .2s}
 .bsheet:not(.on) .bs-peek{opacity:0}
-@media(prefers-reduced-motion:reduce){.parade .pt,.parade img,.empty.fav0 img,.nowbar .peek,.bsheet .bs-peek{animation:none}.parade{-webkit-mask:none;mask:none}.parade .pt{width:auto;flex-wrap:wrap;justify-content:center;gap:8px 6px}.parade img{width:46px;height:46px}.parade img:nth-child(n+16){display:none}}
+@media(prefers-reduced-motion:reduce) and (hover:none){.parade .pt,.parade img,.empty.fav0 img,.nowbar .peek,.bsheet .bs-peek{animation:none}.parade{-webkit-mask:none;mask:none}.parade .pt{width:auto;flex-wrap:wrap;justify-content:center;gap:8px 6px}.parade img{width:46px;height:46px}.parade img:nth-child(n+16){display:none}}
 @media(max-width:600px){.mapbox{overflow:visible}.mapbox svg{border-radius:22px}.tools{position:static;justify-content:center;gap:6px;padding:6px 6px 6px;border-top:1.5px solid var(--line)}.tools .btn{min-height:34px;padding:0 12px;font-size:14px}.tools .z{width:34px;font-size:18px}.sheet{margin:10px;border-radius:24px}footer{padding-bottom:96px}}
 
 
@@ -221,7 +221,7 @@ footer img{width:84px;margin:0 auto 6px}
 @keyframes peek{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-3px)}}
 @keyframes jump{0%{transform:translateY(0) scale(1)}30%{transform:translateY(8px) scale(1.08,.9)}70%{transform:translateY(-34px) scale(.95,1.05)}100%{transform:translateY(-120px)}}
 @media(max-width:600px){.totop{width:78px;height:100px;right:auto;left:14px}.totop img{width:74px}}
-@media(prefers-reduced-motion:reduce){.totop,.totop img{animation:none!important;transition:none}}
+@media(prefers-reduced-motion:reduce) and (hover:none){.totop,.totop img{animation:none!important;transition:none}}
 
 /* ---------- 倒數／進行中 ---------- */
 .count{display:inline-flex;align-items:center;gap:10px;margin:12px auto 2px;padding:6px 18px 6px 6px;border-radius:999px;background:var(--butter);font-size:15px;color:var(--ink);text-decoration:none}
@@ -256,7 +256,7 @@ footer img{width:84px;margin:0 auto 6px}
 .toast.on img{animation:tj .6s cubic-bezier(.3,1.6,.5,1)}
 @keyframes tj{0%{transform:translateY(10px) scale(.7)}60%{transform:translateY(-8px) scale(1.1)}100%{transform:none}}
 @media(max-width:600px){.toast{bottom:104px}}
-@media(prefers-reduced-motion:reduce){.dot,.heart.pop svg,.heart.pop::after,.btn.pop,.chip.bump,.toast img{animation:none!important}}
+@media(prefers-reduced-motion:reduce) and (hover:none){.dot,.heart.pop svg,.heart.pop::after,.btn.pop,.chip.bump,.toast img{animation:none!important}}
 
 /* ---------- 地圖攤位浮出卡片 ---------- */
 .bsheet{position:fixed;left:50%;bottom:0;z-index:25;width:min(100%,560px);translate:-50% 0;transform:translateY(calc(100% + 80px));transition:transform .35s cubic-bezier(.25,1.2,.5,1);
@@ -275,7 +275,7 @@ footer img{width:84px;margin:0 auto 6px}
 .bs-act .heart{border:1.5px solid var(--line-2);width:48px;height:48px}
 body.sheet-open .totop{transform:translateY(110%)!important}
 body.sheet-open .toast{bottom:calc(var(--sh,220px) + 12px)}
-@media(prefers-reduced-motion:reduce){.bsheet{transition:none}}
+@media(prefers-reduced-motion:reduce) and (hover:none){.bsheet{transition:none}}
 
 /* ---------- 地圖：設計稿風格 ---------- */
 .m-road{fill:#e6cdb8}.m-dash{fill:#fffdf9}
@@ -311,7 +311,7 @@ body.sheet-open .toast{bottom:calc(var(--sh,220px) + 12px)}
 @keyframes fl{0%,35%{background:var(--butter);border-color:var(--marigold)}100%{}}
 .vc.flash{animation:fl 1.6s ease-out}
 .vc a:active{opacity:.7}
-@media(prefers-reduced-motion:reduce){.ping,.in-r,.in-l,.in-f,.vc.flash,.kv .c{animation:none}}
+@media(prefers-reduced-motion:reduce) and (hover:none){.ping,.in-r,.in-l,.in-f,.vc.flash,.kv .c{animation:none}}
 
 /* 倒數（活動時間頁）、節目表即將公布、舞台切換 */
 .nowbar .cdt{font-size:17px;font-weight:700}.nowbar .cdt b{font-size:22px;font-weight:900;margin:0 3px;font-variant-numeric:tabular-nums}
@@ -350,7 +350,7 @@ body.sheet-open .toast{bottom:calc(var(--sh,220px) + 12px)}
 @media(min-width:601px){.totop{right:auto;left:max(14px,calc(50% - 480px + 14px))}}
 @media(max-width:600px){.flinks{gap:8px;right:10px}.flink{width:auto}.flink .bub{width:44px;height:44px;border-width:1.5px}.flink .bub img{width:36px;margin-top:3px}.flink .ico{width:18px;height:18px;right:-5px;top:-5px;border-width:1.5px}.flink .ico svg{width:10px;height:10px}.flink .lb{font-size:13px;padding:8px 11px}}
 body.sheet-open .flinks{transform:translateX(130%);opacity:0;pointer-events:none}
-@media(prefers-reduced-motion:reduce){.flinks .flink .bub img{animation:none!important}}
+@media(prefers-reduced-motion:reduce) and (hover:none){.flinks .flink .bub img{animation:none!important}}
 
 /* ---------- 心情寄放所（在本頁開啟） ---------- */
 .psheet{position:fixed;inset:0;z-index:40;visibility:hidden}
@@ -365,7 +365,7 @@ body.sheet-open .flinks{transform:translateX(130%);opacity:0;pointer-events:none
 .ps-body{position:relative;flex:1}.ps-body iframe[hidden]{display:none}.ps-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--paper)}
 .ps-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}.ps-load[hidden]{display:none}
 body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;pointer-events:none}
-@media(prefers-reduced-motion:reduce){.psheet .ps-panel,.psheet .ps-back{transition:none}}
+@media(prefers-reduced-motion:reduce) and (hover:none){.psheet .ps-panel,.psheet .ps-back{transition:none}}
 .pan.moving [filter]{filter:url(#hand-m)}
 
 /* ---------- 地圖 v3：照 2026 現場配置圖的配色 ---------- */
@@ -412,7 +412,7 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
 .gift-ping{stroke:#ff8a00;stroke-width:9;stroke-dasharray:none;fill:rgba(255,200,0,.18)}
 .giftbox .btn{margin-top:8px}.giftbox em.live{margin-left:8px;background:var(--coral);color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-style:normal}
 .giftbox.on{background:#ffe7a8;border-color:#f2b200}
-@media(prefers-reduced-motion:reduce){.gift.on{animation:none}}
+@media(prefers-reduced-motion:reduce) and (hover:none){.gift.on{animation:none}}
 </style>
 </head>
 <body>
@@ -636,7 +636,7 @@ function panner(svg,start){
   let mvT=0;const moving=()=>{if(!svg.classList.contains('moving'))svg.classList.add('moving');clearTimeout(mvT);mvT=setTimeout(()=>svg.classList.remove('moving'),180)};
   /* 拖曳、滾輪一幀內可能觸發很多次，合併成每幀畫一次 */
   let rf=0;P.set=v=>{P.vb=lim(v);moving();if(!rf)rf=requestAnimationFrame(()=>{rf=0;svg.setAttribute('viewBox',P.vb.join(' '))})};
-  P.zoomTo=t=>{cancelAnimationFrame(P.anim);cancelAnimationFrame(rf);rf=0;t=lim(t);const s=P.vb.slice(),t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?0:380;
+  P.zoomTo=t=>{cancelAnimationFrame(P.anim);cancelAnimationFrame(rf);rf=0;t=lim(t);const s=P.vb.slice(),t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce) and (hover:none)').matches?0:380;
     const step=n=>{const q=D?Math.min(1,(n-t0)/D):1,e=1-(1-q)**3;P.vb=s.map((v,i)=>v+(t[i]-v)*e);moving();svg.setAttribute('viewBox',P.vb.join(' '));if(q<1)P.anim=requestAnimationFrame(step)};P.anim=requestAnimationFrame(step)};
   const toSvg=(cx,cy)=>{const r=svg.getBoundingClientRect(),[x,y,w,h]=P.vb,k=Math.max(w/r.width,h/r.height),ox=(r.width*k-w)/2,oy=(r.height*k-h)/2;return [x-ox+(cx-r.left)*k,y-oy+(cy-r.top)*k,k]};
   P.zoomBy=(f,px,py)=>{const [x,y,w,h]=P.vb;if(px==null){px=x+w/2;py=y+h/2}P.set([px-(px-x)*f,py-(py-y)*f,w*f,h*f])};
@@ -930,7 +930,7 @@ const TT=document.getElementById('totop');
 const onScroll=()=>{const on=scrollY>Math.max(600,innerHeight*.9);TT.classList.toggle('on',on);TT.tabIndex=on?0:-1};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 TT.addEventListener('click',()=>{TT.classList.remove('jump');void TT.offsetWidth;TT.classList.add('jump');
-  const smooth=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const smooth=!matchMedia('(prefers-reduced-motion:reduce) and (hover:none)').matches;
   setTimeout(()=>{scrollTo({top:0,behavior:smooth?'smooth':'instant'});TT.classList.remove('jump')},smooth?380:0)});
 /* page-view counter (GoatCounter) */
 if(location.hostname.endsWith('github.io'))fetch('https://yeshuayeah.goatcounter.com/counter/TOTAL.json') /* 全站總人數 */
