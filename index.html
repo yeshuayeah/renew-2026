@@ -298,7 +298,10 @@ body.sheet-open .toast{bottom:calc(var(--sh,220px) + 12px)}
 .nowbar .cdt{font-size:17px;font-weight:700}.nowbar .cdt b{font-size:22px;font-weight:900;margin:0 3px;font-variant-numeric:tabular-nums}
 .soon{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:28px 18px 24px;border-radius:22px;background:var(--paper);border:1.5px dashed var(--line-2)}
 .soon img{width:92px}.soon b{font-size:22px;font-weight:900}.soon p{margin:0;color:var(--mute);font-size:15px}
-.chips.stg{margin-bottom:6px}
+.stgbar{position:sticky;top:70px;z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);margin:0 -4px 6px;padding:8px 4px 10px}
+.stgbar button{font:inherit;font-size:17px;font-weight:700;min-height:48px;border-radius:16px;border:1.5px solid var(--line-2);background:var(--paper);color:var(--ink);cursor:pointer;line-height:1.2}
+.stgbar button small{display:block;font-size:12px;font-weight:500;opacity:.7}
+.stgbar button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 /* 分類列：右邊還有東西時淡出提示 */
 .chips.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
 /* 手機：地圖高一點 */
@@ -374,6 +377,7 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
 .blk.short{flex-direction:row;gap:6px;padding:2px 8px}.blk.short b{font-size:13px}.blk.short .tm{font-size:11px}
 .extra{margin:0 0 14px;padding:12px 16px;border-radius:18px;background:#fff6db;border:1.5px dashed var(--line-2);font-size:14px}.extra b{display:block;margin-bottom:4px}.extra p{margin:2px 0}.extra em{font-style:normal;font-weight:900;margin-right:6px}
 .sch.ag2{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.sch.ag2 .dh{position:sticky;top:136px;z-index:3;background:var(--card);padding:4px 0 8px;font-size:20px}
 .agcol{display:flex;flex-direction:column;gap:8px}
 .ag{border-radius:16px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;gap:2px;line-height:1.25}
 .ag.g{background:#d8effb}.ag.p{background:#fee0ec}
@@ -693,7 +697,7 @@ function scheduleView(){
       out+=`<div class="ag ${i%2?'p':'g'}${now?' now':''}${past?' past':''}"><span class="tm">${it[0]}–${it[1]}</span><b>${esc(it[2])}</b>${it[3]?`<i>${esc(it[3])}</i>`:''}</div>`});
     if(today&&!placed)out+=mark();
     return `<div class="agcol">${out}</div>`};
-  V.innerHTML=`<div class="chips stg" role="group" aria-label="切換舞台">${STG_.map((x,i)=>`<button class="chip" type="button" data-stg="${i}" aria-pressed="${i===stg}">${esc(x.name)}</button>`).join('')}</div>
+  V.innerHTML=`<div class="stgbar" role="group" aria-label="切換舞台">${STG_.map((x,i)=>`<button type="button" data-stg="${i}" aria-pressed="${i===stg}">${esc(x.name)}<small>${x.days.reduce((n,d)=>n+d.items.length,0)} 個節目</small></button>`).join('')}</div>
   <div class="sch-h"><img src="${asset('char-sky-notes.png')}" alt=""><h2>${esc(S.name)}節目時刻表</h2></div>${bar}
   ${GIFT_.length?(()=>{const g=giftNow();return `<div class="extra giftbox${g&&g.cur?' on':''}"><b>服務台兌換禮物${g&&g.cur?`<em class="live">兌換中・到 ${hm(g.cur[1])}</em>`:''}</b>${GIFT_.map(x=>`<p><em>${x.d}（${x.w}）</em>${x.times.map(t=>t.join('–')).join('、')}</p>`).join('')}<a class="btn" href="#map" data-ping="服務台">服務台在哪裡？看地圖 →</a></div>`})():''}
   ${typeof EXTRA!=='undefined'&&EXTRA.length?`<div class="extra"><b>其他活動</b>${EXTRA.map(x=>`<p><em>${x.d}（${x.w}）</em>${x.items.map(esc).join('・')}</p>`).join('')}</div>`:''}
@@ -818,7 +822,7 @@ document.addEventListener('click',e=>{
   const f=e.target.closest('[data-f]');if(f){e.preventDefault();toggleFav(f.dataset.f);return}
   const sh=e.target.closest('[data-share]');if(sh){shareVendor(byId(sh.dataset.share));return}
   const c=e.target.closest('[data-c]');if(c){cat=c.dataset.c;listView();const L=document.getElementById('list'),y=L.getBoundingClientRect().top+scrollY-140;if(scrollY>y)scrollTo({top:y,behavior:'instant'});return}
-  const sg=e.target.closest('[data-stg]');if(sg){stg=+sg.dataset.stg;scheduleView();return}
+  const sg=e.target.closest('[data-stg]');if(sg){stg=+sg.dataset.stg;scheduleView();const h=document.querySelector('#v-schedule .sch');if(h){const nb=document.querySelector('#v-schedule .stgbar'),y=h.getBoundingClientRect().top-nb.getBoundingClientRect().bottom;if(y<0)scrollBy(0,y-4)}return}
   const zm=e.target.closest('[data-zoom]');if(zm)pendingZoom=zm.dataset.zoom;
   const pg=e.target.closest('[data-ping]');if(pg)pendingPing=pg.dataset.ping;
   const zi=e.target.closest('[data-zin]');if(zi){PANS[zi.dataset.zin]?.zoomBy(.7);return}
