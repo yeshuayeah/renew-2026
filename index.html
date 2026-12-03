@@ -199,7 +199,8 @@ footer img{width:84px;margin:0 auto 6px}
 .nowbar.live{position:relative;padding-right:84px}
 .nowbar .peek{position:absolute;right:10px;bottom:-4px;width:70px;animation:hop 2s ease-in-out infinite;pointer-events:none}
 /* 地圖小卡：上緣探頭小人物 */
-.bsheet .bs-peek{position:absolute;right:62px;top:-50px;width:64px;pointer-events:none;animation:hop 2.2s ease-in-out infinite}
+.bsheet .bs-peek{position:absolute;right:62px;top:-50px;width:64px;pointer-events:none;animation:hop 2.2s ease-in-out infinite;transition:opacity .2s}
+.bsheet:not(.on) .bs-peek{opacity:0}
 @media(prefers-reduced-motion:reduce){.parade .pt,.parade img,.empty.fav0 img,.nowbar .peek,.bsheet .bs-peek{animation:none}.parade{overflow-x:auto}}
 @media(max-width:600px){.mapbox{overflow:visible}.mapbox svg{border-radius:22px}.tools{position:static;justify-content:center;gap:6px;padding:6px 6px 6px;border-top:1.5px solid var(--line)}.tools .btn{min-height:34px;padding:0 12px;font-size:14px}.tools .z{width:34px;font-size:18px}.sheet{margin:10px;border-radius:24px}footer{padding-bottom:96px}}
 
@@ -258,7 +259,7 @@ footer img{width:84px;margin:0 auto 6px}
 @media(prefers-reduced-motion:reduce){.dot,.heart.pop svg,.heart.pop::after,.btn.pop,.chip.bump,.toast img{animation:none!important}}
 
 /* ---------- 地圖攤位浮出卡片 ---------- */
-.bsheet{position:fixed;left:50%;bottom:0;z-index:25;width:min(100%,560px);translate:-50% 0;transform:translateY(105%);transition:transform .35s cubic-bezier(.25,1.2,.5,1);
+.bsheet{position:fixed;left:50%;bottom:0;z-index:25;width:min(100%,560px);translate:-50% 0;transform:translateY(calc(100% + 80px));transition:transform .35s cubic-bezier(.25,1.2,.5,1);
   background:var(--paper);border-radius:26px 26px 0 0;box-shadow:0 -6px 28px rgba(62,58,57,.16);padding:8px 18px calc(16px + env(safe-area-inset-bottom));touch-action:pan-x}
 .bsheet.on{transform:none}
 .bsheet.drag{transition:none}
