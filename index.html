@@ -49,9 +49,11 @@ h1,h2,h3{font-weight:700;margin:0}
 .kv .c1{animation:bob 3.6s ease-in-out infinite}
 .kv .c2{animation:bob 3.6s ease-in-out -1.8s infinite}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
-.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 4px}
-.meta span{display:inline-flex;align-items:center;gap:8px;font-size:15px;padding:4px 14px 4px 4px;border-radius:999px;background:var(--paper);border:1.5px solid var(--line)}
-.meta b{font-weight:700;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--butter);color:var(--ink)}
+.meta{display:grid;grid-template-columns:1.15fr 1fr 1.1fr;max-width:520px;margin:14px auto 4px;border-radius:20px;background:var(--paper);border:1.5px solid var(--line)}
+.meta span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;font-size:15px;font-weight:700;line-height:1.25;text-align:center}
+.meta span+span{border-left:1.5px dashed var(--line)}
+.meta small{font-size:12px;color:var(--mute);font-weight:700}
+.meta b{font-weight:700;font-size:12px;padding:1px 10px;border-radius:999px;background:var(--butter);color:var(--ink)}
 .meta span:nth-child(2) b{background:var(--blush)}
 .meta span:nth-child(3) b{background:#d6effb}
 
@@ -409,12 +411,14 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
 .ag-now{display:flex;align-items:center;gap:6px;color:var(--coral);font-weight:900;font-size:13px}
 .ag-now::after{content:"";flex:1;height:2.5px;background:var(--coral);border-radius:2px}
 .ag-now span{background:var(--coral);color:#fff;border-radius:999px;padding:3px 9px}
+.alerts{max-width:520px;margin:8px auto 0;display:flex;flex-direction:column;gap:8px;text-align:left}
+.alerts .gift{margin:0;padding:8px 10px}.alerts .gift img{width:32px}.alerts .gift b{font-size:15px}.alerts .gift .btn{min-height:38px;padding:6px 14px;font-size:14px}
 .gift{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:18px;background:#fff6db;border:1.5px dashed var(--line-2)}
 .gift img{width:38px}.gift span{flex:1;display:flex;flex-direction:column;line-height:1.3}.gift small{color:var(--mute);font-size:13px}.gift .btn{white-space:nowrap}
 .gift.on{background:#ffe7a8;border:2px solid #f2b200;animation:giftpulse 2s ease-in-out infinite}
 @keyframes giftpulse{50%{box-shadow:0 0 0 6px rgba(242,178,0,.25)}}
 .gift-ping{stroke:#ff8a00;stroke-width:9;stroke-dasharray:none;fill:rgba(255,200,0,.18)}
-.trail-bar img{width:44px}
+.alerts .trail-bar img{width:36px}
 .trail-bar.on{background:#ffd9a0;border-color:#ff9f1c}
 /* Gift Trail 專頁 */
 .gt-hero{position:relative;overflow:hidden;border-radius:26px;padding:26px 20px 22px;background:linear-gradient(160deg,#ffcf6b,#ffa62b);text-align:center;color:#3a2a10;margin-bottom:16px}
@@ -460,8 +464,9 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
     <img class="c c2" src="assets/characters/char-pink-sparkle.png" alt="">
   </div>
   <h1 class="vh-only">2026 耶YEAH!市集 ReNEW!</h1>
-  <div class="meta"><span><b>日期</b>12/12（六）– 12/13（日）</span><span><b>時間</b>15:00 – 20:30</span><span><b>地點</b>台塑王氏昆仲公園</span></div>
+  <div class="meta"><span><b>日期</b>12/12–12/13<small>週六・週日</small></span><span><b>時間</b>15:00–20:30<small>兩天都一樣</small></span><span><b>地點</b>台塑王氏<br>昆仲公園</span></div>
   <a class="count" id="count" href="#schedule" hidden></a>
+  <div class="alerts"><div class="gift trail-bar" id="trailbar" hidden></div><div class="gift" id="giftx" hidden></div></div>
 </div></header>
 <nav><div class="wrap">
   <a class="tab" href="#brands" id="t-brands">攤商</a>
@@ -475,9 +480,7 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
     <div id="list"></div>
   </section>
   <section id="v-map" hidden>
-    <div class="gift trail-bar" id="trailbar" hidden></div>
-    <div class="gift" id="giftx" hidden></div>
-    <div class="chips" id="fac" role="group" aria-label="設施快速找"></div>
+        <div class="chips" id="fac" role="group" aria-label="設施快速找"></div>
     <div class="legend"><span><i style="background:var(--coral)"></i>我的最愛 <b id="favn" style="font-weight:400"></b></span><span><i style="background:var(--sky-deep)"></i>選中的攤位</span><span>點區域放大，點攤位看簡介</span></div>
     <div class="mapbox"><svg id="bigmap" class="pan" role="img" aria-label="台塑王氏昆仲公園場地地圖"></svg>
       <div class="tools"><button class="btn z" type="button" data-zin="bigmap" aria-label="放大">＋</button><button class="btn z" type="button" data-zout="bigmap" aria-label="縮小">－</button><button class="btn k" id="all" type="button">全區</button></div></div>
@@ -797,8 +800,7 @@ const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2
 let giftOn=null;
 function updateGift(){const g=giftNow(),el=document.getElementById('giftx');if(!el)return;const on=!!(g&&g.cur);
   if(on)el.innerHTML=`<img src="${asset('star-yellow.png')}" alt=""><span><b>服務台兌換禮物中！</b><small>到 ${hm(g.cur[1])} 為止</small></span><button class="btn k" type="button" data-gift>帶我去 →</button>`;
-  else if(g&&g.nxt)el.innerHTML=`<img src="${asset('star-yellow.png')}" alt=""><span><b>服務台兌換禮物</b><small>今天下一個時段 ${hm(g.nxt[0])}–${hm(g.nxt[1])}</small></span><button class="btn" type="button" data-gift>在哪裡？</button>`;
-  el.hidden=!(g&&(g.cur||g.nxt));el.classList.toggle('on',on);
+  el.hidden=!on;el.classList.toggle('on',on);
   if(giftOn!==null&&giftOn!==on&&route==='map')drawMap(big,sel);giftOn=on}
 /* ---------- Gift Trail（資料在 data/event.js 的 TRAIL） ---------- */
 const TRAIL_=typeof TRAIL!=='undefined'?TRAIL:null;
@@ -925,7 +927,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-gback]')){if(prev)history.back();else location.hash='map';return}
   if(e.target.closest('[data-gshare]')){shareTrail();return}
   if(e.target.closest('#all')){ping=null;render();zoomTo(VB.slice());return}
-  const gb=e.target.closest('[data-gift]');if(gb){const i=FAC.findIndex(f=>f.t==='服務台');ping=FAC[i];render();BP.zoomTo(fit(facBox(FAC[i]),20*K));return}
+  const gb=e.target.closest('[data-gift]');if(gb){if(route!=='map'){pendingPing='服務台';location.hash='map';return}const i=FAC.findIndex(f=>f.t==='服務台');ping=FAC[i];render();BP.zoomTo(fit(facBox(FAC[i]),20*K));return}
   const fc=e.target.closest('[data-fac]');if(fc){const t=FAC[+fc.dataset.fac],on=ping!==t;ping=on&&t.pts?t:null;render();if(on&&t.area){document.querySelector(`[data-fac="${fc.dataset.fac}"]`)?.setAttribute('aria-pressed','true')}zoomTo(on?fit(facBox(t),20*K):VB.slice());return}
   if(e.target.closest('[data-close]')){closeSheet();return}
   const gs=e.target.closest('[data-gostage]');if(gs){stg=+gs.dataset.gostage;closeSheet();location.hash='#schedule';scheduleView();return}
