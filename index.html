@@ -16,10 +16,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="assets/fonts/puhuiti-bold.woff2?v=2019i" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/puhuiti-bold.woff2?v=2019j" as="font" type="font/woff2" crossorigin>
 <style>
 /* 阿里巴巴普惠體 Bold（2019 版）：全站統一用這一個字重（只留網站用到的字，新增文字後用 tools/subset-font.py 重新產生） */
-@font-face{font-family:"Alibaba PuHuiTi";src:url(assets/fonts/puhuiti-bold.woff2?v=2019i) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Alibaba PuHuiTi";src:url(assets/fonts/puhuiti-bold.woff2?v=2019j) format("woff2");font-weight:100 900;font-display:swap}
 /* 耶YEAH!市集 2026 RENEW! — 與「心事寄放所」同一套外觀：
    奶油黃底、白色圓角卡片、RENEW! 手寫字兩側配角色、阿里巴巴普惠體、角色當圖示 */
 :root{color-scheme:light;
@@ -414,6 +414,37 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
 .gift.on{background:#ffe7a8;border:2px solid #f2b200;animation:giftpulse 2s ease-in-out infinite}
 @keyframes giftpulse{50%{box-shadow:0 0 0 6px rgba(242,178,0,.25)}}
 .gift-ping{stroke:#ff8a00;stroke-width:9;stroke-dasharray:none;fill:rgba(255,200,0,.18)}
+.trail-bar img{width:44px}
+.trail-bar.on{background:#ffd9a0;border-color:#ff9f1c}
+/* Gift Trail 專頁 */
+.gt-hero{position:relative;overflow:hidden;border-radius:26px;padding:26px 20px 22px;background:linear-gradient(160deg,#ffcf6b,#ffa62b);text-align:center;color:#3a2a10;margin-bottom:16px}
+.gt-hero h2{font-size:clamp(40px,11vw,64px);line-height:1;color:#a8dcff;-webkit-text-stroke:2.5px #2c4a7a;paint-order:stroke fill;letter-spacing:.5px;margin:4px 0 6px}
+.gt-hero .sub{font-size:20px;font-weight:900;margin:0 0 12px}
+.gt-hero .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.gt-hero .pills span{background:#fff;border-radius:999px;padding:5px 12px;font-weight:900;font-size:14px}
+.gt-hero .pills span.r{background:var(--coral);color:#fff}
+.gt-hero .s1{position:absolute;left:8px;top:8px;width:54px;opacity:.95}.gt-hero .s2{position:absolute;right:10px;top:10px;width:56px}
+.gt-st{display:flex;align-items:center;gap:8px;justify-content:center;margin:12px auto 0;background:rgba(255,255,255,.7);border-radius:999px;padding:6px 14px;font-weight:900;font-size:14px;width:max-content;max-width:100%}
+.gt-st.on{background:var(--coral);color:#fff}
+.gt-box{background:#fff7e6;border-radius:22px;padding:16px 18px;margin:0 0 14px;border:1.5px solid #f6d9a8}
+.gt-box h3{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.gt-box p{margin:0 0 10px;font-size:16px;line-height:1.65}.gt-box p:last-child{margin-bottom:0}
+.vp .gt-box em,.gt-hero em,.gt-gift em{font-style:normal;color:#d63a3a}
+.gt-box ol{margin:0;padding-left:22px;font-size:16px;line-height:1.7}
+.gt-gifts{display:grid;gap:12px;margin:0 0 14px}
+@media(min-width:720px){.gt-gifts{grid-template-columns:repeat(3,1fr)}}
+.gt-gift{position:relative;border-radius:22px;padding:16px 16px 18px;background:var(--gbg);border:2px solid var(--gc)}
+.gt-gift .gk{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.gt-gift .gk b{font-size:28px;color:var(--gc);-webkit-text-stroke:1px rgba(0,0,0,.15)}
+.gt-gift .gk img{width:46px}
+.gt-gift p{margin:0 0 6px;font-size:15px;line-height:1.6}
+.gt-gift .find{margin-top:10px;font-weight:900}
+.gt-gift .say{margin-top:8px;background:#fff;border-radius:16px;padding:10px 12px;font-weight:900;font-size:16px;position:relative}
+.gt-gift .say::before{content:"";position:absolute;left:22px;top:-8px;border:8px solid transparent;border-top:0;border-bottom-color:#fff}
+.gt-gift .say small{display:block;color:var(--mute);font-size:12px;font-weight:700;margin-bottom:2px}
+.gt-fin{text-align:center;background:#233f94;color:#fff;border-radius:22px;padding:18px;margin:0 0 14px;font-weight:900;font-size:17px;line-height:1.6}
+.gt-fin img{width:46px;display:block;margin:0 auto 6px}
+.gt-fin small{display:block;font-weight:700;opacity:.8;font-size:13px;margin-top:4px}
 .giftbox .btn{margin-top:8px}.giftbox em.live{margin-left:8px;background:var(--coral);color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-style:normal}
 .giftbox.on{background:#ffe7a8;border-color:#f2b200}
 @media(prefers-reduced-motion:reduce) and (hover:none){.gift.on{animation:none}}
@@ -444,7 +475,8 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
     <div id="list"></div>
   </section>
   <section id="v-map" hidden>
-    <div class="gift" id="gift" hidden></div>
+    <div class="gift trail-bar" id="trailbar" hidden></div>
+    <div class="gift" id="giftx" hidden></div>
     <div class="chips" id="fac" role="group" aria-label="設施快速找"></div>
     <div class="legend"><span><i style="background:var(--coral)"></i>我的最愛 <b id="favn" style="font-weight:400"></b></span><span><i style="background:var(--sky-deep)"></i>選中的攤位</span><span>點區域放大，點攤位看簡介</span></div>
     <div class="mapbox"><svg id="bigmap" class="pan" role="img" aria-label="台塑王氏昆仲公園場地地圖"></svg>
@@ -453,6 +485,7 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
   </section>
   <section id="v-vendor" class="vp" hidden></section>
   <section id="v-schedule" hidden></section>
+  <section id="v-gift" class="vp" hidden></section>
 </div></main>
 <footer><div class="parade" aria-hidden="true"><div class="pt" id="parade"></div></div><p class="parade-cap">讓不同的美好，在此相聚！</p><img src="assets/brand/logo-yeah-market.png" alt="耶YEAH!市集">2026 耶YEAH!市集 ReNEW!<span id="views"></span></footer>
 </div>
@@ -476,7 +509,7 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
 /* 不管從哪個網址進來（/、/index.html、帶 ?fbclid= 等分享參數），都記在同一條路徑 */
 window.goatcounter={path:function(){return location.pathname.replace(/index\.html?$/,'')||'/'}};
 </script>
-<script src="data/event.js?v=20261204b"></script>
+<script src="data/event.js?v=20261204c"></script>
 <script src="data/vendors.js?v=20261204b"></script>
 <script data-goatcounter="https://yeshuayeah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
@@ -734,8 +767,10 @@ function scheduleView(){
 }
 
 /* ---------- 分享攤商 ---------- */
-async function shareVendor(v){
-  const url=location.origin+location.pathname+'#v-'+v.id.toLowerCase(),title=`${v.name}｜2026 耶YEAH!市集`,text=`${v.name}（${v.truck&&!v.slot?'A 區貨卡車':'攤位 '+sid(v)}）在 12/12–12/13 耶YEAH!市集，一起去逛！`;
+function shareVendor(v){
+  shareLink(location.origin+location.pathname+'#v-'+v.id.toLowerCase(),`${v.name}｜2026 耶YEAH!市集`,`${v.name}（${v.truck&&!v.slot?'A 區貨卡車':'攤位 '+sid(v)}）在 12/12–12/13 耶YEAH!市集，一起去逛！`)}
+function shareTrail(){const t=TRAIL_;shareLink(location.origin+location.pathname+'#gift','Gift Trail・小小東方博士｜2026 耶YEAH!市集',`${t.d}（${t.w}）${t.start}–${t.end} 在耶YEAH!市集當小小東方博士，一起找黃金、乳香、沒藥！`)}
+async function shareLink(url,title,text){
   if(navigator.share){try{await navigator.share({title,text,url});return}catch(e){if(e.name==='AbortError')return}}
   let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){
     const t=document.createElement('textarea');t.value=url;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(_){}t.remove()}
@@ -760,12 +795,41 @@ function nowItem(di,m,k=0){const S=STG_[k];const its=S.days[di].items.map(i=>({a
   its.sort((x,y)=>x.a-y.a);return {cur:its.find(x=>m>=x.a&&m<x.b),next:its.find(x=>x.a>m)}}
 const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 let giftOn=null;
-function updateGift(){const g=giftNow(),el=document.getElementById('gift');if(!el)return;const on=!!(g&&g.cur);
+function updateGift(){const g=giftNow(),el=document.getElementById('giftx');if(!el)return;const on=!!(g&&g.cur);
   if(on)el.innerHTML=`<img src="${asset('star-yellow.png')}" alt=""><span><b>服務台兌換禮物中！</b><small>到 ${hm(g.cur[1])} 為止</small></span><button class="btn k" type="button" data-gift>帶我去 →</button>`;
   else if(g&&g.nxt)el.innerHTML=`<img src="${asset('star-yellow.png')}" alt=""><span><b>服務台兌換禮物</b><small>今天下一個時段 ${hm(g.nxt[0])}–${hm(g.nxt[1])}</small></span><button class="btn" type="button" data-gift>在哪裡？</button>`;
   el.hidden=!(g&&(g.cur||g.nxt));el.classList.toggle('on',on);
   if(giftOn!==null&&giftOn!==on&&route==='map')drawMap(big,sel);giftOn=on}
-function updateCount(){updateGift();const c=document.getElementById('count'),st=status();c.hidden=false;c.classList.toggle('live',st.k==='live');
+/* ---------- Gift Trail（資料在 data/event.js 的 TRAIL） ---------- */
+const TRAIL_=typeof TRAIL!=='undefined'?TRAIL:null;
+const rich=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<em>$1</em>').replace(/\n/g,'<br>');
+function trailNow(){if(!TRAIL_)return null;const d=new Date(tpNow()),a=mins(TRAIL_.start),b=mins(TRAIL_.end),m=d.getUTCHours()*60+d.getUTCMinutes(),day=d.toISOString().slice(0,10);
+  if(day<TRAIL_.date)return 'before';if(day>TRAIL_.date)return 'after';return m<a-30?'today':m<a?'soon':m<b?'on':'after'}
+function trailLeft(){const d=new Date(tpNow());return mins(TRAIL_.start)-(d.getUTCHours()*60+d.getUTCMinutes())}
+function updateTrail(){const el=document.getElementById('trailbar');if(!el)return;const s=trailNow();
+  if(s==='soon')el.innerHTML=`<img src="${asset('char-teal-crown.png')}" alt=""><span><b>Gift Trail 快開始了！</b><small>${trailLeft()} 分鐘後開始（${TRAIL_.start}）</small></span><a class="btn" href="#gift">玩法 →</a>`;
+  else if(s==='on')el.innerHTML=`<img src="${asset('char-teal-crown.png')}" alt=""><span><b>Gift Trail 闖關中！</b><small>到 ${TRAIL_.end} 為止</small></span><a class="btn k" href="#gift">線索 →</a>`;
+  el.hidden=!(s==='soon'||s==='on');el.classList.toggle('on',s==='on');
+  if(route==='gift')trailStatus()}
+function trailStatus(){const el=document.getElementById('gt-st');if(!el)return;const s=trailNow(),t=TRAIL_;
+  el.className='gt-st'+(s==='on'?' on':'');
+  el.textContent=s==='on'?`闖關進行中！到 ${t.end} 為止`:s==='soon'?`${trailLeft()} 分鐘後開始，準備出發！`:s==='today'?`今天 ${t.start} 開始！`:s==='after'?'今年的闖關已經結束，謝謝小小博士們！':`${t.d}（${t.w}）${t.start} 準時開始`}
+function trailView(){const t=TRAIL_,el=document.getElementById('v-gift');if(!t)return;
+  el.innerHTML=`<button class="btn back" type="button" data-gback>← 返回</button>
+  <div class="gt-hero"><img class="s1" src="${asset('star-white-glow.png')}" alt=""><img class="s2" src="${asset('char-mango.png')}" alt="">
+    <h2>Gift Trail</h2><p class="sub">小小東方博士</p>
+    <div class="pills"><span class="r">${t.d}（${t.w}）限定</span><span>闖關 ${t.start}–${t.end}</span><span>${t.meet} 回到舞台</span></div>
+    <div class="gt-st" id="gt-st" role="status"></div></div>
+  <div class="gt-box"><h3>前導</h3>${t.intro.map(p=>`<p>${rich(p)}</p>`).join('')}</div>
+  <div class="gt-box"><h3>規則</h3><ol>${t.rules.map(r=>`<li>${rich(r)}</li>`).join('')}</ol></div>
+  <h3>三份禮物的線索</h3>
+  <div class="gt-gifts">${t.gifts.map(g=>`<div class="gt-gift" style="--gc:${g.c};--gbg:${g.bg}"><div class="gk"><img src="${asset(g.img)}" alt=""><b>${esc(g.k)}</b></div>
+    ${g.lines.map(l=>`<p>${rich(l)}</p>`).join('')}<p class="find">請找到：<em>${esc(g.find)}</em></p>
+    <div class="say"><small>${esc(g.act)}：</small>「${esc(g.say)}」</div></div>`).join('')}</div>
+  <div class="gt-fin"><img src="${asset('star-yellow.png')}" alt="">${rich(t.finale)}</div>
+  <div class="row"><button class="btn k" type="button" data-gshare>分享給朋友</button><a class="btn" href="#map">看場地地圖 →</a></div>`;
+  trailStatus()}
+function updateCount(){updateGift();updateTrail();const c=document.getElementById('count'),st=status();c.hidden=false;c.classList.toggle('live',st.k==='live');
   if(st.k==='before')c.innerHTML=`<img src="${asset('char-mango.png')}" alt="">距離開幕還有 ${cdHTML(st.left)}`;
   else if(st.k==='live'){const cur=SHOW_SCHED?nowItem(st.di,st.m).cur:null;c.innerHTML=`<span class="dot"></span>市集進行中！${cur?`主舞台：<strong>${esc(cur.t)}</strong>`:'快來逛逛'}`}
   else if(st.k==='between')c.innerHTML=`<img src="${asset('char-sky-cloud.png')}" alt="">${st.morning?`今天 ${OPEN} 開門，等你喔！`:`今天辛苦了，明天 ${OPEN} 見！`}`;
@@ -819,10 +883,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&(sel||artSel))closeSheet()})
  BS.addEventListener('pointerup',end);BS.addEventListener('pointercancel',end);}
 let route='brands',prev=null,pendingZoom=null,pendingPing=null;
 function render(){
-  const h=location.hash.slice(1)||'brands',v=h.startsWith('v-')?byId(h.slice(2)):null,r=v?'vendor':(['map','schedule'].includes(h)?h:'brands');
-  for(const n of ['brands','map','vendor','schedule'])document.getElementById('v-'+n).hidden=n!==r;
+  const h=location.hash.slice(1)||'brands',v=h.startsWith('v-')?byId(h.slice(2)):null,r=v?'vendor':(['map','schedule','gift'].includes(h)&&!(h==='gift'&&!TRAIL_)?h:'brands');
+  for(const n of ['brands','map','vendor','schedule','gift'])document.getElementById('v-'+n).hidden=n!==r;
   document.getElementById('t-brands').setAttribute('aria-current',r==='brands'||r==='vendor'?'page':'false');
-  document.getElementById('t-schedule').setAttribute('aria-current',r==='schedule'?'page':'false');
+  document.getElementById('t-schedule').setAttribute('aria-current',r==='schedule'||r==='gift'?'page':'false');
   document.getElementById('t-map').setAttribute('aria-current',r==='map'?'page':'false');
   if(r!=='map')closeSheet(false);
   if(r==='brands')listView();
@@ -832,6 +896,7 @@ function render(){
     if(pendingZoom){const z=ZONES.find(x=>x.id===pendingZoom);pendingZoom=null;if(z){BP.set(VB.slice());zoomTo(fit(z,60*K))}}}
   if(r==='vendor')vendorView(v);
   if(r==='schedule')scheduleView();
+  if(r==='gift')trailView();
   return r;
 }
 try{history.scrollRestoration='manual'}catch(e){}
@@ -841,11 +906,11 @@ addEventListener('hashchange',()=>{
   SCROLL[route]=scrollY;prev=route;route=render();
   const hd=document.querySelector('header'),top=hd.offsetTop+hd.offsetHeight;
   if(route==='vendor')lastVendor=location.hash.slice(3);
-  enter(document.getElementById('v-'+route),route==='vendor'?'in-r':prev==='vendor'?'in-l':'in-f');
+  enter(document.getElementById('v-'+route),route==='vendor'||route==='gift'?'in-r':prev==='vendor'||prev==='gift'?'in-l':'in-f');
   if(route==='brands'&&SCROLL.brands!=null){scrollTo({top:SCROLL.brands,behavior:'instant'});
     if(prev==='vendor'&&lastVendor){const c=document.querySelector(`.vc a[href="#v-${lastVendor}"]`)?.closest('.vc');if(c){c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1700)}}}
   else scrollTo({top:Math.min(scrollY,top),behavior:'instant'});
-  if(route==='vendor'||(route!=='brands'&&scrollY<top))scrollTo({top,behavior:'instant'});
+  if(route==='vendor'||route==='gift'||(route!=='brands'&&scrollY<top))scrollTo({top,behavior:'instant'});
 });
 document.addEventListener('click',e=>{
   const f=e.target.closest('[data-f]');if(f){e.preventDefault();toggleFav(f.dataset.f);return}
@@ -857,6 +922,8 @@ document.addEventListener('click',e=>{
   const zi=e.target.closest('[data-zin]');if(zi){PANS[zi.dataset.zin]?.zoomBy(.7);return}
   const zo=e.target.closest('[data-zout]');if(zo){PANS[zo.dataset.zout]?.zoomBy(1.4);return}
   if(e.target.closest('#back')){if(prev&&prev!=='vendor')history.back();else location.hash='brands';return}
+  if(e.target.closest('[data-gback]')){if(prev)history.back();else location.hash='map';return}
+  if(e.target.closest('[data-gshare]')){shareTrail();return}
   if(e.target.closest('#all')){ping=null;render();zoomTo(VB.slice());return}
   const gb=e.target.closest('[data-gift]');if(gb){const i=FAC.findIndex(f=>f.t==='服務台');ping=FAC[i];render();BP.zoomTo(fit(facBox(FAC[i]),20*K));return}
   const fc=e.target.closest('[data-fac]');if(fc){const t=FAC[+fc.dataset.fac],on=ping!==t;ping=on&&t.pts?t:null;render();if(on&&t.area){document.querySelector(`[data-fac="${fc.dataset.fac}"]`)?.setAttribute('aria-pressed','true')}zoomTo(on?fit(facBox(t),20*K):VB.slice());return}
