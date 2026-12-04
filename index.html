@@ -408,6 +408,7 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
 .ag.ex{background:var(--butter);padding:22px 8px 8px;margin-top:10px;position:relative}
 .ag.ex .tm{position:absolute;left:-4px;top:-10px;background:var(--coral);color:#fff;font-weight:900;font-size:13px;padding:4px 12px;border-radius:12px;transform:rotate(-4deg);box-shadow:0 2px 0 rgba(0,0,0,.08)}
 .ag.ex b{background:#fff;border-radius:999px;padding:6px 8px}
+a.ag.ex{color:inherit;text-decoration:none}a.ag.ex b{color:#c2410c}
 .ag-now{display:flex;align-items:center;gap:6px;color:var(--coral);font-weight:900;font-size:13px}
 .ag-now::after{content:"";flex:1;height:2.5px;background:var(--coral);border-radius:2px}
 .ag-now span{background:var(--coral);color:#fff;border-radius:999px;padding:3px 9px}
@@ -419,6 +420,7 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
 @keyframes giftpulse{50%{box-shadow:0 0 0 6px rgba(242,178,0,.25)}}
 .gift-ping{stroke:#ff8a00;stroke-width:9;stroke-dasharray:none;fill:rgba(255,200,0,.18)}
 .alerts .trail-bar img{width:36px}
+.trail-bar.pre{background:#fff1dc;border:1.5px solid #ffc978}
 .trail-bar.on{background:#ffd9a0;border-color:#ff9f1c}
 /* Gift Trail 專頁 */
 .gt-hero{position:relative;overflow:hidden;border-radius:26px;padding:26px 20px 22px;background:linear-gradient(160deg,#ffcf6b,#ffa62b);text-align:center;color:#3a2a10;margin-bottom:16px}
@@ -512,7 +514,7 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
 /* 不管從哪個網址進來（/、/index.html、帶 ?fbclid= 等分享參數），都記在同一條路徑 */
 window.goatcounter={path:function(){return location.pathname.replace(/index\.html?$/,'')||'/'}};
 </script>
-<script src="data/event.js?v=20261204c"></script>
+<script src="data/event.js?v=20261204d"></script>
 <script src="data/vendors.js?v=20261204b"></script>
 <script data-goatcounter="https://yeshuayeah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
@@ -758,7 +760,7 @@ function scheduleView(){
     const ex=((EX_.find(x=>x.d===d.d)||{}).items||[]).filter(Array.isArray).map(r=>[...r,1]);
     [...d.items,...ex].map((it,i)=>[it,i]).sort((x,y)=>mins(x[0][0])-mins(y[0][0])||x[1]-y[1]).forEach(([it])=>{const a=mins(it[0]),b=mins(it[1]),now=today&&live.m>=a&&live.m<b,past=today&&live.m>=b,isx=it[4];
       if(!isx&&today&&!placed&&(now||live.m<a)){out+=mark();placed=true}
-      out+=isx?`<div class="ag ex${now?' now':''}${past?' past':''}"><span class="tm">${it[0]}–${it[1]}</span><b>${esc(it[2])}</b></div>`
+      out+=isx?(it[3]==='#gift'?`<a class="ag ex lk${now?' now':''}${past?' past':''}" href="#gift"><span class="tm">${it[0]}–${it[1]}</span><b>${esc(it[2])} →</b></a>`:`<div class="ag ex${now?' now':''}${past?' past':''}"><span class="tm">${it[0]}–${it[1]}</span><b>${esc(it[2])}</b></div>`)
         :`<div class="ag ${k++%2?'p':'g'}${now?' now':''}${past?' past':''}"><span class="tm">${it[0]}–${it[1]}</span><b>${esc(it[2])}</b>${it[3]?`<i>${esc(it[3])}</i>`:''}</div>`});
     if(today&&!placed)out+=mark();
     return `<div class="agcol">${out}</div>`};
@@ -811,7 +813,8 @@ function trailLeft(){const d=new Date(tpNow());return mins(TRAIL_.start)-(d.getU
 function updateTrail(){const el=document.getElementById('trailbar');if(!el)return;const s=trailNow();
   if(s==='soon')el.innerHTML=`<img src="${asset('char-teal-crown.png')}" alt=""><span><b>Gift Trail 快開始了！</b><small>${trailLeft()} 分鐘後開始（${TRAIL_.start}）</small></span><a class="btn" href="#gift">玩法 →</a>`;
   else if(s==='on')el.innerHTML=`<img src="${asset('char-teal-crown.png')}" alt=""><span><b>Gift Trail 闖關中！</b><small>到 ${TRAIL_.end} 為止</small></span><a class="btn k" href="#gift">線索 →</a>`;
-  el.hidden=!(s==='soon'||s==='on');el.classList.toggle('on',s==='on');
+  else if(s==='before'||s==='today')el.innerHTML=`<img src="${asset('char-teal-crown.png')}" alt=""><span><b>Gift Trail・小小東方博士</b><small>${s==='today'?'今天':TRAIL_.d+'（'+TRAIL_.w+'）'} ${TRAIL_.start} 限定闖關</small></span><a class="btn" href="#gift">看玩法 →</a>`;
+  el.hidden=!s||s==='after';el.classList.toggle('on',s==='on');el.classList.toggle('pre',s==='before'||s==='today');
   if(route==='gift')trailStatus()}
 function trailStatus(){const el=document.getElementById('gt-st');if(!el)return;const s=trailNow(),t=TRAIL_;
   el.className='gt-st'+(s==='on'?' on':'');
