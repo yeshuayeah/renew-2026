@@ -16,10 +16,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="assets/fonts/puhuiti-bold.woff2?v=2019g" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/puhuiti-bold.woff2?v=2019h" as="font" type="font/woff2" crossorigin>
 <style>
 /* 阿里巴巴普惠體 Bold（2019 版）：全站統一用這一個字重（只留網站用到的字，新增文字後用 tools/subset-font.py 重新產生） */
-@font-face{font-family:"Alibaba PuHuiTi";src:url(assets/fonts/puhuiti-bold.woff2?v=2019g) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Alibaba PuHuiTi";src:url(assets/fonts/puhuiti-bold.woff2?v=2019h) format("woff2");font-weight:100 900;font-display:swap}
 /* 耶YEAH!市集 2026 RENEW! — 與「心事寄放所」同一套外觀：
    奶油黃底、白色圓角卡片、RENEW! 手寫字兩側配角色、阿里巴巴普惠體、角色當圖示 */
 :root{color-scheme:light;
@@ -319,7 +319,6 @@ body.sheet-open .toast{bottom:calc(var(--sh,220px) + 12px)}
 .soon img{width:92px}.soon b{font-size:22px;font-weight:900}.soon p{margin:0;color:var(--mute);font-size:15px}
 .stgbar{position:sticky;top:70px;z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);margin:0 -4px 6px;padding:8px 4px 10px}
 .stgbar button{font:inherit;font-size:17px;font-weight:700;min-height:48px;border-radius:16px;border:1.5px solid var(--line-2);background:var(--paper);color:var(--ink);cursor:pointer;line-height:1.2}
-.stgbar button small{display:block;font-size:12px;font-weight:500;opacity:.7}
 .stgbar button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 /* 分類列：右邊還有東西時淡出提示 */
 .chips.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
@@ -450,7 +449,7 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
   <section id="v-vendor" class="vp" hidden></section>
   <section id="v-schedule" hidden></section>
 </div></main>
-<footer><div class="parade" aria-hidden="true"><div class="pt" id="parade"></div></div><p class="parade-cap">各從其類，一起來歡慶！</p><img src="assets/brand/logo-yeah-market.png" alt="耶YEAH!市集">2026 耶YEAH!市集 ReNEW!<span id="views"></span></footer>
+<footer><div class="parade" aria-hidden="true"><div class="pt" id="parade"></div></div><p class="parade-cap">讓不同的美好，在此相聚！</p><img src="assets/brand/logo-yeah-market.png" alt="耶YEAH!市集">2026 耶YEAH!市集 ReNEW!<span id="views"></span></footer>
 </div>
 <div class="bsheet" id="bsheet" role="dialog" aria-modal="false" aria-labelledby="bs-name" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"><img alt="" src="assets/characters/char-pink-sparkle.png"><span></span></div>
@@ -472,7 +471,7 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
 /* 不管從哪個網址進來（/、/index.html、帶 ?fbclid= 等分享參數），都記在同一條路徑 */
 window.goatcounter={path:function(){return location.pathname.replace(/index\.html?$/,'')||'/'}};
 </script>
-<script src="data/event.js?v=20261203c"></script>
+<script src="data/event.js?v=20261204"></script>
 <script src="data/vendors.js?v=20261204"></script>
 <script data-goatcounter="https://yeshuayeah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
@@ -719,7 +718,7 @@ function scheduleView(){
       out+=`<div class="ag ${i%2?'p':'g'}${now?' now':''}${past?' past':''}"><span class="tm">${it[0]}–${it[1]}</span><b>${esc(it[2])}</b>${it[3]?`<i>${esc(it[3])}</i>`:''}</div>`});
     if(today&&!placed)out+=mark();
     return `<div class="agcol">${out}</div>`};
-  V.innerHTML=`<div class="stgbar" role="group" aria-label="切換舞台">${STG_.map((x,i)=>`<button type="button" data-stg="${i}" aria-pressed="${i===stg}">${esc(x.name)}<small>${x.days.reduce((n,d)=>n+d.items.length,0)} 個節目</small></button>`).join('')}</div>
+  V.innerHTML=`<div class="stgbar" role="group" aria-label="切換舞台">${STG_.map((x,i)=>`<button type="button" data-stg="${i}" aria-pressed="${i===stg}">${esc(x.name)}</button>`).join('')}</div>
   <div class="sch-h"><img src="${asset(['char-teal-crown.png','char-lavender-notes.png'][stg]||'char-sky-notes.png')}" alt=""><h2>${esc(S.name)}節目時刻表</h2></div>${bar}
   ${GIFT_.length?(()=>{const g=giftNow();return `<div class="extra giftbox${g&&g.cur?' on':''}"><b>服務台兌換禮物${g&&g.cur?`<em class="live">兌換中・到 ${hm(g.cur[1])}</em>`:''}</b>${GIFT_.map(x=>`<p><em>${x.d}（${x.w}）</em>${x.times.map(t=>t.join('–')).join('、')}</p>`).join('')}<a class="btn" href="#map" data-ping="服務台">服務台在哪裡？看地圖 →</a></div>`})():''}
   ${typeof EXTRA!=='undefined'&&EXTRA.length?`<div class="extra"><b>其他活動</b>${EXTRA.map(x=>`<p><em>${x.d}（${x.w}）</em>${x.items.map(esc).join('・')}</p>`).join('')}</div>`:''}
