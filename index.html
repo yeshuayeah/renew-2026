@@ -69,6 +69,8 @@ nav .wrap{display:flex;gap:6px;padding-top:10px;padding-bottom:10px}
 
 main{padding:14px 0 36px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar,.gal::-webkit-scrollbar,.parade::-webkit-scrollbar{display:none}
+@media(min-width:720px) and (hover:hover){.chips{flex-wrap:wrap;overflow:visible}#fac{gap:6px}#fac .chip{padding:0 13px;font-size:15px}}
 .chip{flex:none;font:inherit;font-size:16px;font-weight:500;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--paper);color:var(--ink);cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 button:focus-visible,a:focus-visible{outline:3px solid var(--sky-deep);outline-offset:3px}
@@ -226,7 +228,7 @@ footer img{width:84px;margin:0 auto 6px}
 @media(prefers-reduced-motion:reduce) and (hover:none){.totop,.totop img{animation:none!important;transition:none}}
 
 /* ---------- 倒數／進行中 ---------- */
-.count{display:inline-flex;align-items:center;gap:10px;margin:12px auto 2px;padding:6px 18px 6px 6px;border-radius:999px;background:var(--butter);font-size:15px;color:var(--ink);text-decoration:none}
+.count{display:flex;justify-content:center;width:100%;max-width:520px;box-sizing:border-box;align-items:center;gap:10px;margin:12px auto 2px;padding:6px 18px 6px 6px;border-radius:999px;background:var(--butter);font-size:15px;color:var(--ink);text-decoration:none}
 .count img{width:36px;height:36px;object-fit:contain}
 .count b{font-size:22px;font-weight:900;margin:0 2px;font-variant-numeric:tabular-nums}
 .count.live{background:#fee0ec}
@@ -773,7 +775,7 @@ function scheduleView(){
 /* ---------- 分享攤商 ---------- */
 function shareVendor(v){
   shareLink(location.origin+location.pathname+'#v-'+v.id.toLowerCase(),`${v.name}｜2026 耶YEAH!市集`,`${v.name}（${v.truck&&!v.slot?'A 區貨卡車':'攤位 '+sid(v)}）在 12/12–12/13 耶YEAH!市集，一起去逛！`)}
-function shareTrail(){const t=TRAIL_;shareLink(location.origin+location.pathname+'#gift','Gift Trail・小小東方博士｜2026 耶YEAH!市集',`${t.d}（${t.w}）${t.start}–${t.end} 在耶YEAH!市集當小小東方博士，一起找黃金、乳香、沒藥！`)}
+function shareTrail(){const t=TRAIL_;shareLink(location.origin+location.pathname.replace(/[^/]*$/,'')+'gift/','Gift Trail・小小東方博士｜2026 耶YEAH!市集',`${t.d}（${t.w}）${t.start}–${t.end} 在耶YEAH!市集當小小東方博士，一起找黃金、乳香、沒藥！`)}
 async function shareLink(url,title,text){
   if(navigator.share){try{await navigator.share({title,text,url});return}catch(e){if(e.name==='AbortError')return}}
   let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){

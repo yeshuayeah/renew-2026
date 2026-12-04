@@ -94,3 +94,7 @@ const SLOTS={
 - 地圖背景是設計師的圖：`assets/map/map-full.webp`（含標記）。純底圖 `map-base.webp` 和各標記 `assets/map/markers/` 留著以後改圖用。
 - 攤位格子、裝置藝術的點擊範圍是程式疊上去的，座標用原圖像素（6586×4500），寫在 index.html 的「位置＝底圖上的黃線」那一段。
 - 換新底圖時，尺寸維持 6586×4500、黃線位置不變，直接覆蓋 map-full.webp 就好；位置有變的話要一起改座標。
+
+## 10. Gift Trail 分享頁
+- 活動專頁在 `#gift`，內容在 `data/event.js` 的 `TRAIL`。
+- 對外分享請用 `https://yeshuayeah.github.io/renew-2026/gift/`：這頁只放分享預覽圖（`assets/brand/og-gift.jpg`）和標題，打開後會自動跳到 `#gift`。
