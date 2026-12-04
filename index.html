@@ -16,10 +16,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="assets/fonts/puhuiti-bold.woff2?v=2019h" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/puhuiti-bold.woff2?v=2019i" as="font" type="font/woff2" crossorigin>
 <style>
 /* 阿里巴巴普惠體 Bold（2019 版）：全站統一用這一個字重（只留網站用到的字，新增文字後用 tools/subset-font.py 重新產生） */
-@font-face{font-family:"Alibaba PuHuiTi";src:url(assets/fonts/puhuiti-bold.woff2?v=2019h) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Alibaba PuHuiTi";src:url(assets/fonts/puhuiti-bold.woff2?v=2019i) format("woff2");font-weight:100 900;font-display:swap}
 /* 耶YEAH!市集 2026 RENEW! — 與「心事寄放所」同一套外觀：
    奶油黃底、白色圓角卡片、RENEW! 手寫字兩側配角色、阿里巴巴普惠體、角色當圖示 */
 :root{color-scheme:light;
@@ -270,6 +270,7 @@ footer img{width:84px;margin:0 auto 6px}
 .bs-top b{display:block;font-size:20px;line-height:1.3}
 .bs-top small{color:var(--mute);font-size:14px}
 .bsheet p{margin:10px 0 12px;font-size:15px;color:var(--ink)}
+.bsheet p.bs-note{margin:-6px 0 12px;font-size:13px;color:var(--mute)}
 .bs-act{display:flex;gap:10px}
 .bs-act .btn.k{flex:1;justify-content:center}
 .bs-act .heart{border:1.5px solid var(--line-2);width:48px;height:48px}
@@ -472,7 +473,7 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
 window.goatcounter={path:function(){return location.pathname.replace(/index\.html?$/,'')||'/'}};
 </script>
 <script src="data/event.js?v=20261204"></script>
-<script src="data/vendors.js?v=20261204"></script>
+<script src="data/vendors.js?v=20261204b"></script>
 <script data-goatcounter="https://yeshuayeah.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
 <script>
@@ -509,16 +510,16 @@ const V=[];
 /* ---------- A 區・貨卡車（依進場順序安排） ----------
    TRUCKS：16 家貨卡車攤商（分類、介紹會由下面的攤商資料覆蓋）。
    SLOTS：活動當天進場後，在這裡填「車位號碼: 店名」，網頁就會把攤商指到那台車。
-   例如 'A-01':'力正讚好韓式炸雞',   沒填的攤商會顯示「位置當天公布」。 */
+   例如 'A1':'力正讚好韓式炸雞',   沒填的攤商會顯示「位置當天公布」。 */
 const TDESC={'熟食':'貨卡車熱食，在 A 區貨卡車街。','甜點':'貨卡車甜點，在 A 區貨卡車街。','文創':'貨卡車文創，在 A 區貨卡車街。'};
 TRUCKS.forEach(([name,cat],i)=>V.push({id:'TK'+String(i+1).padStart(2,'0'),zone:'A',truck:1,slot:null,cat,name,desc:TDESC[cat],ig:''}));
 for(const sl in SLOTS){const v=V.find(x=>x.truck&&x.name===SLOTS[sl]);if(v)v.slot=sl}
 /* 車位幾何：沿牛車廣場斜向走道，兩側交錯共 16 格 */
 const TSLOT=(()=>{const ang=-26.4,out=[];
-  /* 兩條斜向黃線：上排 A-01、03…15，下排 A-02、04…16，由西南往東北 */
+  /* 兩條斜向黃線：上排 A1、3…15，下排 A2、4…16，由西南往東北 */
   const U=[[3173,3451],[5094,2497]],L=[[3453,3609],[5341,2672]],at=(l,t)=>[l[0][0]+(l[1][0]-l[0][0])*t,l[0][1]+(l[1][1]-l[0][1])*t];
   for(let i=0;i<8;i++){const t=.07+i*.123,[ux,uy]=at(U,t),[lx,ly]=at(L,t);
-    out.push({id:'A-'+String(i*2+1).padStart(2,'0'),cx:ux,cy:uy,ang});out.push({id:'A-'+String(i*2+2).padStart(2,'0'),cx:lx,cy:ly,ang})}
+    out.push({id:'A'+(i*2+1),cx:ux,cy:uy,ang});out.push({id:'A'+(i*2+2),cx:lx,cy:ly,ang})}
   return {list:out,ang}})();
 
 /* ---------- 牛車廣場四周：B 區、C 區 ----------
@@ -614,7 +615,7 @@ function drawMap(svg,here){
      const a=v?{class:'stall truck'+(h?' here':f?' fav':''),'data-b':v.id,tabindex:0,role:'link','aria-label':sl.id+' '+v.name}:{class:'stall truck empty'};
      const t=el(L1,'g',a),tf=`rotate(${sl.ang} ${sl.cx} ${sl.cy})`;
      rect(t,sl.cx-88,sl.cy-50,176,100,50).setAttribute('transform',tf);
-     const n=txt(t,sl.cx,sl.cy+22,sl.id.slice(2),62,'middle');n.setAttribute('font-weight',900);n.setAttribute('transform',tf)}}
+     const n=txt(t,sl.cx,sl.cy+22,sl.id.slice(1).padStart(2,'0'),62,'middle');n.setAttribute('font-weight',900);n.setAttribute('transform',tf)}}
   /* B / C 攤位 */
   V.forEach(v=>{if(v.truck||v.unplaced)return;const f=isFav(v.id),h=here===v.id;
     const g=el(L1,'g',{class:'stall sm z'+v.zone+(v.tbd?' tbd':'')+(h?' here':f?' fav':''),'data-b':v.id,tabindex:0,role:'link','aria-label':sid(v)+' '+vname(v)});
@@ -673,7 +674,7 @@ function vendorView(v){
   const z=v.unplaced?null:ZONES.find(x=>x.id===v.zone),f=isFav(v.id),el2=document.getElementById('v-vendor');
   el2.innerHTML=`<button class="btn back" id="back" type="button">← 返回</button>
   <div class="vh">${vthumb(v)}<div><h2>${esc(v.name)}</h2>
-  <span class="tag n">${v.truck?(v.slot?'車位 '+v.slot:'A 區・位置當天公布'):v.unplaced?(v.stallNo?'攤位 '+v.stallNo:'位置待公布'):'攤位 '+sid(v)}</span><span class="tag">${esc(v.cat)}</span>${z?`<span class="tag">${z.truck?'A 區貨卡車':ZNAME[z.id]}</span>`:v.area?`<span class="tag">${v.area} 區</span>`:''}</div></div>
+  <span class="tag n">${v.truck?(v.slot?'車位 '+v.slot+'（暫定）':'A 區・位置當天公布'):v.unplaced?(v.stallNo?'攤位 '+v.stallNo:'位置待公布'):'攤位 '+sid(v)}</span><span class="tag">${esc(v.cat)}</span>${z?`<span class="tag">${z.truck?'A 區貨卡車':ZNAME[z.id]}</span>`:v.area?`<span class="tag">${v.area} 區</span>`:''}</div></div>
   ${v.photos&&v.photos.length?`<div class="gal ph">${v.photos.map(src=>`<div><img src="${esc(src)}" alt="${esc(v.name)} 的商品照片" loading="lazy" onerror="this.parentNode.remove()"></div>`).join('')}</div>`
    :`<div class="gal">${GAL[v.cat].map(g=>`<div style="--t:${CTINT[v.cat]}"><img src="${asset(g)}" alt="" loading="lazy"></div>`).join('')}</div><p class="note">＊攤商照片示意</p>`}
   ${v.about?v.about.split('\n\n').map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join(''):v.sells?'':`<p>${esc(v.desc)}</p>`}
@@ -683,7 +684,7 @@ function vendorView(v){
   <div class="row"><button class="btn f" type="button" data-f="${v.id}" aria-pressed="${f}">${f?'♥ 已加入最愛':'♡ 加入我的最愛'}</button><button class="btn" type="button" data-share="${v.id}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>分享這攤</button>${v.ig?`<a class="btn" href="${esc(v.ig)}" target="_blank" rel="noopener">${/instagram/.test(v.ig)?'Instagram':/facebook/.test(v.ig)?'Facebook':'社群連結'} ↗</a>`:''}${v.post?`<a class="btn" href="${esc(v.post)}" target="_blank" rel="noopener">市集介紹貼文 ↗</a>`:''}</div>
   ${z?`<h3>攤位位置</h3>
   <div class="mapbox"><svg id="mini" class="pan" viewBox="${fit(vbox(v),20*K).join(' ')}" role="img" aria-label="${esc(v.name)} 位於 ${sid(v)}"></svg><div class="tools"><button class="btn z" type="button" data-zin="mini" aria-label="放大">＋</button><button class="btn z" type="button" data-zout="mini" aria-label="縮小">－</button></div></div>
-  <p class="hint">${v.truck&&!v.slot?'貨卡車依進場順序停放，確切車位活動當天公布，先找藍色那一區就對了！':'可以拖曳地圖看看周邊。'}</p>
+  <p class="hint">${v.truck?'貨卡車依當天進場順序停放，車位可能會再調整，以現場為準！先找 A 區貨卡車街就對了。':'可以拖曳地圖看看周邊。'}</p>
   <div class="legend"><span><i style="background:var(--sky-deep)"></i>這個攤位</span><span><i style="background:var(--coral)"></i>我的最愛</span></div>
   <a class="btn k" href="#map" data-zoom="${z.id}">看完整場地地圖 →</a>`:`<h3>攤位位置</h3><p class="note">${v.stallNo?v.area+' 區 '+v.stallNo+'，地圖上的位置整理中。':'攤位位置確定後會在這裡公布。'}</p>`}`;
   if(z){const mz=vbox(v);const mi=document.getElementById('mini');drawMap(mi,v.id);panner(mi,fit(mz,20*K))}
@@ -770,8 +771,8 @@ let sel=null;const BS=document.getElementById('bsheet');
 const peek=f=>`<img class="bs-peek" src="${asset(f)}" alt="">`;
 function fillSheet(){const v=byId(sel);if(!v)return;const z=ZONES.find(x=>x.id===v.zone),f=isFav(v.id);
   BS.innerHTML=`${peek(CHAR[v.cat]||'char-sky-cloud.png')}<div class="grab"></div><button class="x" type="button" data-close aria-label="關閉">×</button>
-  <div class="bs-top">${vthumb(v)}<div><b id="bs-name">${esc(vname(v))}</b><small>${v.truck?'A 區貨卡車・車位 '+sid(v):'攤位 '+sid(v)}${v.tbd?'':'・'+esc(v.cat)}・${z.truck?'貨卡車':ZNAME[z.id]}</small></div></div>
-  <p>${esc(v.desc)}</p>
+  <div class="bs-top">${vthumb(v)}<div><b id="bs-name">${esc(vname(v))}</b><small>${v.truck?'A 區貨卡車・車位 '+sid(v)+'（暫定）':'攤位 '+sid(v)}${v.tbd?'':'・'+esc(v.cat)}・${z.truck?'貨卡車':ZNAME[z.id]}</small></div></div>
+  <p>${esc(v.desc)}</p>${v.truck?'<p class="bs-note">＊貨卡車依當天進場順序停放，車位可能調整</p>':''}
   ${v.tbd?'':`<div class="bs-act"><a class="btn k" href="#v-${v.id.toLowerCase()}">看攤商介紹 →</a><button class="heart" type="button" data-f="${v.id}" aria-pressed="${f}" aria-label="${f?'取消收藏':'加入我的最愛'}">${heart(f)}</button></div>`}`;
   document.documentElement.style.setProperty('--sh',BS.offsetHeight+'px')}
 let kbOpen=false,artSel=null;
