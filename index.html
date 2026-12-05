@@ -953,7 +953,8 @@ addEventListener('hashchange',()=>{
   if(route==='vendor')lastVendor=location.hash.slice(3);
   enter(document.getElementById('v-'+route),route==='vendor'&&navDir<0?'in-l':route==='vendor'||route==='gift'?'in-r':prev==='vendor'||prev==='gift'?'in-l':'in-f');navDir=0;
   if(route==='brands'&&SCROLL.brands!=null){scrollTo({top:SCROLL.brands,behavior:'instant'});
-    if(prev==='vendor'&&lastVendor){const c=document.querySelector(`.vc a[href="#v-${lastVendor}"]`)?.closest('.vc');if(c){c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1700)}}}
+    /* 從攤商頁返回：捲到最後看的那一家（左右滑換過攤商也會跟上），並閃一下 */
+    if(prev==='vendor'&&lastVendor){const c=document.querySelector(`.vc a[href="#v-${lastVendor}"]`)?.closest('.vc');if(c){const r=c.getBoundingClientRect();if(r.top<140||r.bottom>innerHeight-20)scrollTo({top:r.top+scrollY-innerHeight/2+r.height/2,behavior:'instant'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1700)}}}
   else scrollTo({top:Math.min(scrollY,top),behavior:'instant'});
   if(route==='vendor'||route==='gift'||(route!=='brands'&&scrollY<top))scrollTo({top,behavior:'instant'});
 });
