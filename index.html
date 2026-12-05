@@ -423,6 +423,8 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
 .gift.on{background:#ffe7a8;border:2px solid #f2b200;animation:giftpulse 2s ease-in-out infinite}
 @keyframes giftpulse{50%{box-shadow:0 0 0 6px rgba(242,178,0,.25)}}
 .gift-ping{stroke:#ff8a00;stroke-width:9;stroke-dasharray:none;fill:rgba(255,200,0,.18)}
+.ping.ret{stroke:#ff8a00;stroke-width:10;stroke-dasharray:none;fill:rgba(255,200,0,.15);animation:retp .8s ease-in-out 3}
+@keyframes retp{50%{opacity:.25}}
 .alerts .trail-bar img{width:36px}
 .trail-bar.pre{background:#fff1dc;border:1.5px solid #ffc978}
 .trail-bar.on{background:#ffd9a0;border-color:#ff9f1c}
@@ -932,7 +934,12 @@ function render(){
   if(r==='map'){if(pendingPing!=null)ping=FAC.find(f=>f.t===pendingPing)||null;document.getElementById('fac').innerHTML=FAC.map((f,i)=>`<button class="chip" type="button" data-fac="${i}" aria-pressed="${ping===f}">${esc(f.t)}</button>`).join('');
     document.getElementById('favn').textContent=favs.length?`（已收藏 ${favs.length} 攤）`:'';drawMap(big,sel);if(sel)fillSheet();
     if(pendingPing!=null){const t=FAC.find(f=>f.t===pendingPing);pendingPing=null;if(t){BP.set(VB.slice());zoomTo(fit(facBox(t),20*K))}}
-    if(pendingZoom){const z=ZONES.find(x=>x.id===pendingZoom);pendingZoom=null;if(z){BP.set(VB.slice());zoomTo(fit(z,60*K))}}}
+    if(pendingZoom){const z=ZONES.find(x=>x.id===pendingZoom);pendingZoom=null;if(z){BP.set(VB.slice());zoomTo(fit(z,60*K))}}
+    /* 從攤商頁返回地圖：移到最後看的那一攤，標成藍色並閃一圈 */
+    if(route==='vendor'&&vSrc==='map'&&curV&&!sel){const v=byId(curV),b=v&&!v.unplaced&&vbox(v);if(b){drawMap(big,curV);
+      const se=big.querySelector(`[data-b="${curV}"]`),bb=se&&se.getBBox?se.getBBox():{x:b.x+b.w/2-60,y:b.y+b.h/2-60,width:120,height:120};
+      const c=el(big,'circle',{class:'ping ret',cx:bb.x+bb.width/2,cy:bb.y+bb.height/2,r:Math.max(bb.width,bb.height)*.95+20});setTimeout(()=>c.remove(),2600);
+      zoomTo(fit(b,90*K))}}}
   if(r==='vendor'){vendorView(v);swipeTip()}
   if(r==='schedule')scheduleView();
   if(r==='gift')trailView();
