@@ -731,10 +731,14 @@ function listView(){
   document.getElementById('list').innerHTML=html;
 }
 /* ---------- 攤商頁：左右滑動（或按上一家／下一家）切換，順序跟攤商列表目前的分類一樣 ---------- */
-let navDir=0;
+let navDir=0,vSrc='list';
 function vOrder(){const all=CATS.flatMap(c=>V.filter(v=>v.cat===c&&!v.tbd));
   if(cat==='我的最愛')return all.filter(v=>isFav(v.id));return cat==='全部'?all:all.filter(v=>v.cat===cat)}
-function vNeighbors(v){let o=vOrder(),lab=cat==='全部'?'全部攤商':cat;if(!o.some(x=>x.id===v.id)){o=CATS.flatMap(c=>V.filter(x=>x.cat===c&&!x.tbd));lab='全部攤商'}
+/* 從地圖點進來的：照攤位編號排（A1…A16、B1…B34、C1…、D1…） */
+const skey=v=>{const m=/^([A-Z])(\d+)$/.exec(sid(v));return m?m[1].charCodeAt(0)*1000+ +m[2]:null};
+function mapOrder(){return V.filter(v=>!v.tbd&&skey(v)!=null).sort((a,b)=>skey(a)-skey(b))}
+function vNeighbors(v){if(vSrc==='map'){const o=mapOrder(),i=o.findIndex(x=>x.id===v.id);if(i>=0)return {o,i,lab:'地圖順序',prev:o[i-1],next:o[i+1]}}
+  let o=vOrder(),lab=cat==='全部'?'全部攤商':cat;if(!o.some(x=>x.id===v.id)){o=CATS.flatMap(c=>V.filter(x=>x.cat===c&&!x.tbd));lab='全部攤商'}
   const i=o.findIndex(x=>x.id===v.id);return {o,i,lab,prev:o[i-1],next:o[i+1]}}
 function addPager(v){const n=vNeighbors(v),el2=document.getElementById('v-vendor');if(n.i<0)return;
   el2.insertAdjacentHTML('beforeend',`<nav class="pager" aria-label="切換攤商">
@@ -948,6 +952,7 @@ try{history.scrollRestoration='manual'}catch(e){}
 const SCROLL={};let lastVendor=null;
 function enter(e,cls){e.classList.remove('in-r','in-l','in-f');void e.offsetWidth;e.classList.add(cls)}
 addEventListener('hashchange',()=>{
+  if(/^#v-/.test(location.hash)&&route!=='vendor')vSrc=route==='map'?'map':'list';
   SCROLL[route]=scrollY;prev=route;route=render();
   const hd=document.querySelector('header'),top=hd.offsetTop+hd.offsetHeight;
   if(route==='vendor')lastVendor=location.hash.slice(3);
