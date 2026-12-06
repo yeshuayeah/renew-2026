@@ -838,9 +838,9 @@ function scheduleView(){
       ${ex.map(x=>{const on=today&&live.m>=mins(x[0])&&live.m<mins(x[1]),past=today&&live.m>=mins(x[1]);return `<div class="tfoc${on?' on':''}${past?' past':''}">焦點活動 ▸ ${x[0]}–${x[1]}　${esc(x[2])}${on?'<em>進行中</em>':''}</div>`}).join('')}
       <div class="tg"><span></span><b class="th m">${esc(STG_[0].name)}</b><b class="th s">${esc(STG_[1]?.name||'')}</b>${out}</div></section>`};
   V.innerHTML=`<div class="sch-h"><img src="${asset('char-sky-notes.png')}" alt=""><h2>舞台節目表</h2></div>${bar}
+  ${GIFT_.length?(()=>{const g=giftNow();return `<div class="extra giftbox${g&&g.cur?' on':''}"><b>服務台兌換禮物${g&&g.cur?`<em class="live">兌換中・到 ${hm(g.cur[1])}</em>`:''}</b>${GIFT_.map(x=>`<p><em>${x.d}（${x.w}）</em>${x.times.map(t=>t.join('–')).join('、')}</p>`).join('')}<a class="btn" href="#map" data-ping="服務台">服務台在哪裡？看地圖 →</a></div>`})():''}
   <div class="dayseg" role="group" aria-label="切換日期">${STG_[0].days.map((d,i)=>`<button type="button" data-sday="${i}" aria-pressed="${i===sday}">${d.d}<small>（${d.w}）</small>${live&&live.di===i?'<em>今天</em>':''}</button>`).join('')}</div>
   <div class="tcard">${day(sday)}</div>
-  ${GIFT_.length?(()=>{const g=giftNow();return `<div class="extra giftbox${g&&g.cur?' on':''}"><b>服務台兌換禮物${g&&g.cur?`<em class="live">兌換中・到 ${hm(g.cur[1])}</em>`:''}</b>${GIFT_.map(x=>`<p><em>${x.d}（${x.w}）</em>${x.times.map(t=>t.join('–')).join('、')}</p>`).join('')}<a class="btn" href="#map" data-ping="服務台">服務台在哪裡？看地圖 →</a></div>`})():''}
   <div class="sch-foot">${where}</div>`;
 }
 
