@@ -416,9 +416,26 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
 .dayseg button{font:inherit;font-size:18px;font-weight:900;min-height:48px;border-radius:16px;border:1.5px solid var(--line-2);background:var(--paper);color:var(--ink);cursor:pointer}
 .dayseg button small{font-size:14px}.dayseg button em{font-style:normal;font-size:11px;background:var(--coral);color:#fff;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
 .dayseg button[aria-pressed=true]{background:#ffd93b;border-color:#ffd93b}
-.simg{display:block;border-radius:18px;overflow:hidden;background:#fff;border:1.5px solid var(--line);margin:0 0 4px}
-.simg img{display:block;width:100%;height:auto}
-.simg-tip{margin:0 0 14px;text-align:center;font-size:12.5px;color:var(--mute)}
+.tcard{background:#fff;border-radius:22px;padding:14px 12px 16px;border:1.5px solid var(--line);margin:0 auto 16px;max-width:720px}
+/* 筆刷邊：色塊放在 ::before，套上 #brush 濾鏡讓邊緣不規則，文字保持清楚 */
+.tdh,.tfoc,.th,.tp{position:relative;z-index:0;isolation:isolate}
+.tdh::before,.tfoc::before,.th::before,.tp::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:14px;background:var(--bg);filter:url(#brush)}
+.tdh{--bg:#fdd835;margin:0 0 10px;text-align:center;padding:8px;font-size:26px;font-weight:900;letter-spacing:1px;color:#1d1d1d}
+.tdh::before{border-radius:20px;box-shadow:inset 0 0 0 2px #3d5a99}
+.tfoc{--bg:#d8435a;color:#fff;padding:8px 10px;text-align:center;font-weight:900;font-size:16px;margin:0 0 12px;letter-spacing:.5px}
+.tfoc em{font-style:normal;white-space:nowrap;display:inline-block;background:#fff;color:#d8435a;border-radius:999px;padding:1px 8px;margin-left:6px;font-size:12px}
+.tfoc.on::after{content:"";position:absolute;inset:-5px;border:2.5px solid #d8435a;border-radius:18px}.tfoc.past{opacity:.45}
+.tg{display:grid;grid-template-columns:auto 1fr 1fr;gap:7px 10px;align-items:center}
+.th{color:#fff;text-align:center;padding:6px 4px;font-size:18px;font-weight:900;letter-spacing:2px}.th.m{--bg:#3d6a80}.th.s{--bg:#9b4d4b}
+.tt{font-weight:900;font-size:17px;color:#111;font-variant-numeric:tabular-nums;white-space:nowrap;align-self:stretch;display:flex;align-items:center;border-bottom:2px solid #222;padding:0 2px 2px 0}
+.tt.past{opacity:.4}
+.tp{padding:9px 6px;text-align:center;font-weight:900;font-size:17px;line-height:1.2;min-height:42px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;color:#2c3a46;letter-spacing:1px}
+.tp.m{--bg:#7fd3f8}.tp.s{--bg:#f9a9a9;color:#6b3a3a}.tp.y{--bg:#fdd835;color:#2b2b2b}
+.tp.span{grid-column:span 2}
+.tp.now::after{content:"";position:absolute;inset:-4px;border:3px solid var(--coral);border-radius:16px}.tp.past{opacity:.4}
+.t-now{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:0}.t-now::after{content:"";flex:1;height:2.5px;background:var(--coral);border-radius:2px}
+.t-now span{background:var(--coral);color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:3px 10px}
+@media(max-width:600px){.tcard{padding:12px 8px 14px}.tt{font-size:13.5px}.tp{font-size:15px;padding:8px 4px;min-height:38px;letter-spacing:0}.th{font-size:16px}.tg{gap:6px 6px}.tdh{font-size:22px}.tfoc{font-size:14px}}
 .ag.ex{background:var(--butter);padding:22px 8px 8px;margin-top:10px;position:relative}
 .ag.ex .tm{position:absolute;left:-4px;top:-10px;background:var(--coral);color:#fff;font-weight:900;font-size:13px;padding:4px 12px;border-radius:12px;transform:rotate(-4deg);box-shadow:0 2px 0 rgba(0,0,0,.08)}
 .ag.ex b{background:#fff;border-radius:999px;padding:6px 8px}
@@ -524,12 +541,13 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
       <iframe data-pk="photos" title="上傳市集照片" allow="camera; microphone; clipboard-write" hidden></iframe></div>
   </div>
 </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="brush" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.09" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <button class="totop" id="totop" type="button" aria-label="回到最上面" tabindex="-1"><span class="say">回到最上面！</span><img src="assets/characters/char-sky-notes.webp" alt=""></button>
 <script>
 /* 不管從哪個網址進來（/、/index.html、帶 ?fbclid= 等分享參數），都記在同一條路徑 */
 window.goatcounter={path:function(){return location.pathname.replace(/index\.html?$/,'')||'/'}};
 </script>
-<script src="data/event.js?v=20261207c"></script>
+<script src="data/event.js?v=20261207d"></script>
 <script src="data/vendors.js?v=20261205e"></script>
 <script>
 /* 只在正式網站計數：預覽連結（raw.githack.com）、本機測試、加了 ?now= 的模擬時間都不算 */
@@ -802,13 +820,26 @@ function scheduleView(){
     V.innerHTML=`<div class="sch-h"><img src="${asset('char-sky-notes.png')}" alt=""><h2>舞台節目表</h2></div>${bar}
     <div class="soon"><img src="${asset('char-peach.png')}" alt=""><b>節目表即將公布</b><p>${STG_.map(x=>esc(x.name)).join('、')}的節目正在安排中，敬請期待！</p></div>
     <div class="sch-foot">${where}</div>`;return}
-  /* 節目表直接用官方圖片（data/event.js 的 SCHED_IMG），用上方按鈕切換六／日 */
-  const IMGS=typeof SCHED_IMG!=='undefined'?SCHED_IMG:[];
+  /* 節目表：照設計師的節目表圖片做成網頁（筆刷感色塊），保留「現在」時間線；上方按鈕切換六／日 */
+  const EX_=typeof EXTRA!=='undefined'?EXTRA:[];
   if(sday==null)sday=live?live.di:(new Date(tpNow()).toISOString().slice(0,10)>=EVDAYS[1]?1:0);
-  const alt=di=>{const d0=STG_[0].days[di];return `${d0.d}（${d0.w}）節目表：`+STG_.map(S=>S.name+'：'+(S.days[di]?.items||[]).map(i=>i[0]+'–'+i[1]+' '+i[2]).join('、')).join('；')};
+  const pill=(it,cls,now,past,span)=>`<div class="tp ${cls}${it[4]==='y'||span?' y':''}${now?' now':''}${past?' past':''}${span?' span':''}">${span?'全場域 ▸ ':''}${esc(it[2])}</div>`;
+  const day=di=>{const d0=STG_[0].days[di],today=live&&live.di===di,rows={};
+    STG_.forEach((S,si)=>(S.days[di]?.items||[]).forEach(it=>{const k=it[0]+'-'+it[1];(rows[k]||(rows[k]={a:it[0],b:it[1],c:[null,null]})).c[si]=it}));
+    const list=Object.values(rows).sort((x,y)=>mins(x.a)-mins(y.a));let out='',placed=false;
+    const mark=()=>`<div class="t-now"><span>現在 ${hm(live.m)}</span></div>`;
+    for(const r of list){const a=mins(r.a),b=mins(r.b),now=today&&live.m>=a&&live.m<b,past=today&&live.m>=b;
+      if(today&&!placed&&(now||live.m<a)){out+=mark();placed=true}
+      const sp=r.c[0]&&r.c[1]&&r.c[0][3]==='全場域';
+      out+=`<span class="tt${past?' past':''}">${r.a}–${r.b}</span>`+(sp?pill(r.c[0],'m',now,past,1):(r.c[0]?pill(r.c[0],'m',now,past):'<i></i>')+(r.c[1]?pill(r.c[1],'s',now,past):'<i></i>'))}
+    if(today&&!placed)out+=mark();
+    const ex=((EX_.find(x=>x.d===d0.d)||{}).items||[]).filter(Array.isArray);
+    return `<section class="tday${today?' today':''}"><h3 class="tdh">${d0.d}（${d0.w}）</h3>
+      ${ex.map(x=>{const on=today&&live.m>=mins(x[0])&&live.m<mins(x[1]),past=today&&live.m>=mins(x[1]);return `<div class="tfoc${on?' on':''}${past?' past':''}">焦點活動 ▸ ${x[0]}–${x[1]}　${esc(x[2])}${on?'<em>進行中</em>':''}</div>`}).join('')}
+      <div class="tg"><span></span><b class="th m">${esc(STG_[0].name)}</b><b class="th s">${esc(STG_[1]?.name||'')}</b>${out}</div></section>`};
   V.innerHTML=`<div class="sch-h"><img src="${asset('char-sky-notes.png')}" alt=""><h2>舞台節目表</h2></div>${bar}
   <div class="dayseg" role="group" aria-label="切換日期">${STG_[0].days.map((d,i)=>`<button type="button" data-sday="${i}" aria-pressed="${i===sday}">${d.d}<small>（${d.w}）</small>${live&&live.di===i?'<em>今天</em>':''}</button>`).join('')}</div>
-  ${IMGS[sday]?`<a class="simg" href="${IMGS[sday]}" target="_blank" rel="noopener"><img src="${IMGS[sday]}" alt="${esc(alt(sday))}" width="900" height="700"></a><p class="simg-tip">點圖片可以放大看</p>`:''}
+  <div class="tcard">${day(sday)}</div>
   ${GIFT_.length?(()=>{const g=giftNow();return `<div class="extra giftbox${g&&g.cur?' on':''}"><b>服務台兌換禮物${g&&g.cur?`<em class="live">兌換中・到 ${hm(g.cur[1])}</em>`:''}</b>${GIFT_.map(x=>`<p><em>${x.d}（${x.w}）</em>${x.times.map(t=>t.join('–')).join('、')}</p>`).join('')}<a class="btn" href="#map" data-ping="服務台">服務台在哪裡？看地圖 →</a></div>`})():''}
   <div class="sch-foot">${where}</div>`;
 }

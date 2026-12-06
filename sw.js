@@ -19,7 +19,6 @@ async function precacheList() {
   /* 程式和資料裡用到的小人物、插圖 */
   const ev = await grab((html.match(/src="(data\/event\.js[^"]*)"/) || [])[1] || 'data/event.js');
   for (const m of (html + ev).matchAll(/['"]((?:char|tree|trees|house|note|notes|string|star|face|piano|kv|wordmark)[\w-]*\.png)['"]/g)) files.add('assets/' + toWebp(m[1]));
-  for (const m of ev.matchAll(/'(assets\/[^']+)'/g)) files.add(m[1]);   /* 節目表圖片等 */
   for (const n of (html.match(/const P=\[([^\]]+)\]/) || ['', ''])[1].matchAll(/'([\w-]+)'/g)) files.add('assets/characters/char-' + n[1] + '.webp');
   /* 攤商列表的小頭像 */
   const vj = await grab((html.match(/src="(data\/vendors\.js[^"]*)"/) || [])[1] || 'data/vendors.js');
