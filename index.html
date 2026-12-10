@@ -547,7 +547,7 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
 /* 不管從哪個網址進來（/、/index.html、帶 ?fbclid= 等分享參數），都記在同一條路徑 */
 window.goatcounter={path:function(){return location.pathname.replace(/index\.html?$/,'')||'/'}};
 </script>
-<script src="data/event.js?v=20261207d"></script>
+<script src="data/event.js?v=20261210"></script>
 <script src="data/vendors.js?v=20261205e"></script>
 <script>
 /* 只在正式網站計數：預覽連結（raw.githack.com）、本機測試、加了 ?now= 的模擬時間都不算 */
@@ -1012,7 +1012,9 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-gshare]')){shareTrail();return}
   if(e.target.closest('#all')){ping=null;render();zoomTo(VB.slice());return}
   const gb=e.target.closest('[data-gift]');if(gb){if(route!=='map'){pendingPing='服務台';location.hash='map';return}const i=FAC.findIndex(f=>f.t==='服務台');ping=FAC[i];render();BP.zoomTo(fit(facBox(FAC[i]),20*K));return}
-  const fc=e.target.closest('[data-fac]');if(fc){const t=FAC[+fc.dataset.fac],on=ping!==t;ping=on&&t.pts?t:null;render();if(on&&t.area){document.querySelector(`[data-fac="${fc.dataset.fac}"]`)?.setAttribute('aria-pressed','true')}zoomTo(on?fit(facBox(t),20*K):VB.slice());return}
+  const fc=e.target.closest('[data-fac]');if(fc){const t=FAC[+fc.dataset.fac],on=ping!==t;ping=on&&t.pts?t:null;render();if(on&&t.area){document.querySelector(`[data-fac="${fc.dataset.fac}"]`)?.setAttribute('aria-pressed','true')}zoomTo(on?fit(facBox(t),20*K):VB.slice());
+    /* 裝置藝術：點上方按鈕直接打開介紹卡 */
+    if(on){const aid=Object.keys(ARTS_).find(k=>ARTS_[k].name===t.t);if(aid)setTimeout(()=>openArt(aid),250)}return}
   if(e.target.closest('[data-close]')){closeSheet();return}
   const gs=e.target.closest('[data-gostage]');if(gs){stg=+gs.dataset.gostage;closeSheet();location.hash='#schedule';scheduleView();return}
   const sp=e.target.closest('#bigmap [data-stage]');if(sp){openStage(sp.dataset.stage,e.detail===0);return}
