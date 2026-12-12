@@ -548,7 +548,7 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
 window.goatcounter={path:function(){return location.pathname.replace(/index\.html?$/,'')||'/'}};
 </script>
 <script src="data/event.js?v=20261210"></script>
-<script src="data/vendors.js?v=20261205e"></script>
+<script src="data/vendors.js?v=20261212c"></script>
 <script>
 /* 只在正式網站計數：預覽連結（raw.githack.com）、本機測試、加了 ?now= 的模擬時間都不算 */
 if(location.hostname==='yeshuayeah.github.io'&&!/[?&]now=/.test(location.search)){const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://yeshuayeah.goatcounter.com/count';document.head.appendChild(s)}
@@ -780,7 +780,7 @@ function vendorView(v){curV=v.id;
   const z=v.unplaced?null:ZONES.find(x=>x.id===v.zone),f=isFav(v.id),el2=document.getElementById('v-vendor');
   el2.innerHTML=`<button class="btn back" id="back" type="button">← 返回</button>
   <div class="vh">${vthumb(v)}<div><h2>${esc(v.name)}</h2>
-  <span class="tag n">${v.truck?(v.slot?'車位 '+v.slot+'（暫定）':'A 區・位置當天公布'):v.unplaced?(v.stallNo?'攤位 '+v.stallNo:'位置待公布'):'攤位 '+sid(v)}</span><span class="tag">${esc(v.cat)}</span>${z?`<span class="tag">${z.truck?'A 區貨卡車':ZNAME[z.id]}</span>`:v.area?`<span class="tag">${v.area} 區</span>`:''}</div></div>
+  <span class="tag n">${v.truck?(v.slot?'車位 '+v.slot:'A 區貨卡車'):v.unplaced?(v.stallNo?'攤位 '+v.stallNo:'位置待公布'):'攤位 '+sid(v)}</span><span class="tag">${esc(v.cat)}</span>${z?`<span class="tag">${z.truck?'A 區貨卡車':ZNAME[z.id]}</span>`:v.area?`<span class="tag">${v.area} 區</span>`:''}</div></div>
   ${v.photos&&v.photos.length?`<div class="gal ph">${v.photos.map(src=>`<div><img src="${esc(src)}" alt="${esc(v.name)} 的商品照片" loading="lazy" onerror="this.parentNode.remove()"></div>`).join('')}</div>`
    :`<div class="gal">${GAL[v.cat].map(g=>`<div style="--t:${CTINT[v.cat]}"><img src="${asset(g)}" alt="" loading="lazy"></div>`).join('')}</div><p class="note">＊攤商照片示意</p>`}
   ${v.about?v.about.split('\n\n').map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join(''):v.sells?'':`<p>${esc(v.desc)}</p>`}
@@ -790,7 +790,7 @@ function vendorView(v){curV=v.id;
   <div class="row"><button class="btn f" type="button" data-f="${v.id}" aria-pressed="${f}">${f?'♥ 已加入最愛':'♡ 加入我的最愛'}</button><button class="btn" type="button" data-share="${v.id}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>分享這攤</button>${v.ig?`<a class="btn" href="${esc(v.ig)}" target="_blank" rel="noopener">${/instagram/.test(v.ig)?'Instagram':/facebook/.test(v.ig)?'Facebook':'社群連結'} ↗</a>`:''}${v.post?`<a class="btn" href="${esc(v.post)}" target="_blank" rel="noopener">市集介紹貼文 ↗</a>`:''}</div>
   ${z?`<h3>攤位位置</h3>
   <div class="mapbox"><svg id="mini" class="pan" viewBox="${fit(vbox(v),20*K).join(' ')}" role="img" aria-label="${esc(v.name)} 位於 ${sid(v)}"></svg><div class="tools"><button class="btn z" type="button" data-zin="mini" aria-label="放大">＋</button><button class="btn z" type="button" data-zout="mini" aria-label="縮小">－</button></div></div>
-  <p class="hint">${v.truck?'貨卡車依當天進場順序停放，車位可能會再調整，以現場為準！先找 A 區貨卡車街就對了。':'可以拖曳地圖看看周邊。'}</p>
+  <p class="hint">可以拖曳地圖看看周邊。</p>
   <div class="legend"><span><i style="background:var(--sky-deep)"></i>這個攤位</span><span><i style="background:var(--coral)"></i>我的最愛</span></div>
   <a class="btn k" href="#map" data-zoom="${z.id}">看完整場地地圖 →</a>`:`<h3>攤位位置</h3><p class="note">${v.stallNo?v.area+' 區 '+v.stallNo+'，地圖上的位置整理中。':'攤位位置確定後會在這裡公布。'}</p>`}`;
   if(z){const mz=vbox(v);const mi=document.getElementById('mini');drawMap(mi,v.id);panner(mi,fit(mz,20*K))}
@@ -919,8 +919,8 @@ let sel=null;const BS=document.getElementById('bsheet');
 const peek=f=>`<img class="bs-peek" src="${asset(f)}" alt="">`;
 function fillSheet(){const v=byId(sel);if(!v)return;const z=ZONES.find(x=>x.id===v.zone),f=isFav(v.id);
   BS.innerHTML=`${peek(CHAR[v.cat]||'char-sky-cloud.png')}<div class="grab"></div><button class="x" type="button" data-close aria-label="關閉">×</button>
-  <div class="bs-top">${vthumb(v)}<div><b id="bs-name">${esc(vname(v))}</b><small>${v.truck?'A 區貨卡車・車位 '+sid(v)+'（暫定）':'攤位 '+sid(v)}${v.tbd?'':'・'+esc(v.cat)}・${z.truck?'貨卡車':ZNAME[z.id]}</small></div></div>
-  <p>${esc(v.desc)}</p>${v.truck?'<p class="bs-note">＊貨卡車依當天進場順序停放，車位可能調整</p>':''}
+  <div class="bs-top">${vthumb(v)}<div><b id="bs-name">${esc(vname(v))}</b><small>${v.truck?'A 區貨卡車・車位 '+sid(v):'攤位 '+sid(v)}${v.tbd?'':'・'+esc(v.cat)}・${z.truck?'貨卡車':ZNAME[z.id]}</small></div></div>
+  <p>${esc(v.desc)}</p>
   ${v.tbd?'':`<div class="bs-act"><a class="btn k" href="#v-${v.id.toLowerCase()}">看攤商介紹 →</a><button class="heart" type="button" data-f="${v.id}" aria-pressed="${f}" aria-label="${f?'取消收藏':'加入我的最愛'}">${heart(f)}</button></div>`}`;
   document.documentElement.style.setProperty('--sh',BS.offsetHeight+'px')}
 let kbOpen=false,artSel=null;
