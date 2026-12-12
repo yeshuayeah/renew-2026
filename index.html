@@ -548,7 +548,7 @@ body.ps-open{overflow:hidden}body.ps-open .flinks,body.ps-open .totop{opacity:0;
 window.goatcounter={path:function(){return location.pathname.replace(/index\.html?$/,'')||'/'}};
 </script>
 <script src="data/event.js?v=20261210"></script>
-<script src="data/vendors.js?v=20261205e"></script>
+<script src="data/vendors.js?v=20261212"></script>
 <script>
 /* 只在正式網站計數：預覽連結（raw.githack.com）、本機測試、加了 ?now= 的模擬時間都不算 */
 if(location.hostname==='yeshuayeah.github.io'&&!/[?&]now=/.test(location.search)){const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://yeshuayeah.goatcounter.com/count';document.head.appendChild(s)}
@@ -950,7 +950,7 @@ function openArt(id,kb){const a=ARTS_[id];if(!a)return;kbOpen=!!kb;sel=null;artS
   if(kb)BS.querySelector('.x')?.focus({preventScroll:true})}
 function openSheet(id,kb){kbOpen=!!kb;artSel=null;sel=byId(id).id;drawMap(big,sel);fillSheet();BS.classList.add('on');BS.setAttribute('aria-hidden','false');document.body.classList.add('sheet-open');
   if(kb)BS.querySelector('.btn.k,.x')?.focus({preventScroll:true})}
-function closeSheet(redraw=true){if(!sel&&!BS.classList.contains('on'))return;const was=sel||artSel;sel=null;artSel=null;BS.classList.remove('on');BS.setAttribute('aria-hidden','true');document.body.classList.remove('sheet-open');
+function closeSheet(redraw=true){if(truckPending)setTimeout(slotsChanged,400);if(!sel&&!BS.classList.contains('on'))return;const was=sel||artSel;sel=null;artSel=null;BS.classList.remove('on');BS.setAttribute('aria-hidden','true');document.body.classList.remove('sheet-open');
   if(redraw&&route==='map')drawMap(big,null);if(was&&kbOpen)document.querySelector(`#bigmap [data-b="${was}"],#bigmap [data-art="${was}"]`)?.focus({preventScroll:true})}   /* 只有用鍵盤打開時才把焦點還給攤位 */
 addEventListener('keydown',e=>{if(e.key==='Escape'&&(sel||artSel))closeSheet()});
 /* 往下滑關閉 */
@@ -1030,6 +1030,27 @@ document.addEventListener('click',e=>{
 big.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const s=e.target.closest('.stall'),a=e.target.closest('[data-art]');
   const st=e.target.closest('[data-stage]');
   if(s){e.preventDefault();openSheet(s.dataset.b,true)}else if(st){e.preventDefault();openStage(st.dataset.stage,true)}else if(a){e.preventDefault();openArt(a.dataset.art,true)}});
+/* ---------- A 區貨卡車車位：從 Google 試算表即時更新 ----------
+   data/vendors.js 的 TRUCK_SHEET 填上試算表「發布到網路」的 CSV 網址後，
+   工作人員在試算表改車位，網頁大約 2 分鐘內就會跟著更新（試算表本身發布約有 5 分鐘延遲）。
+   試算表格式：第一欄「車位」（A1～A16），第二欄「攤商名稱」。抓不到時沿用上次的結果或 SLOTS。 */
+const TS_=typeof TRUCK_SHEET!=='undefined'?TRUCK_SHEET:'';
+function applySlots(map){const T=V.filter(v=>v.truck),key=s=>String(s||'').replace(/\s/g,'').toLowerCase(),want={};
+  for(const [sl,n] of Object.entries(map)){const k=key(n);if(!k)continue;const v=T.find(x=>key(x.name)===k)||T.find(x=>key(x.name).includes(k)||k.includes(key(x.name)));if(v&&!want[v.id])want[v.id]=sl}
+  let ch=false;for(const v of T){const s=want[v.id]||null;if(v.slot!==s){v.slot=s;ch=true}}return ch}
+function csvRows(t){const out=[];for(const line of t.split(/\r?\n/)){const c=[];let cur='',q=false;for(let i=0;i<line.length;i++){const ch=line[i];
+    if(q){if(ch==='"'&&line[i+1]==='"'){cur+='"';i++}else if(ch==='"')q=false;else cur+=ch}else if(ch==='"')q=true;else if(ch===','){c.push(cur);cur=''}else cur+=ch}
+  c.push(cur);out.push(c)}return out}
+let truckPending=false;
+function slotsChanged(){if(document.body.classList.contains('sheet-open')){truckPending=true;return}truckPending=false;route=render()}
+async function syncTrucks(){if(!TS_)return;
+  try{const r=await fetch(TS_,{cache:'no-store'});if(!r.ok)return;const map={};
+    for(const row of csvRows(await r.text())){const sl=String(row[0]||'').trim().toUpperCase().replace(/^A[-\s]?0?/,'A');if(/^A([1-9]|1[0-6])$/.test(sl))map[sl]=(row[1]||'').trim()}
+    if(!Object.keys(map).length)return;
+    try{localStorage.setItem('yeah-trucks',JSON.stringify(map))}catch(e){}
+    if(applySlots(map))slotsChanged()}catch(e){}}
+if(TS_){try{const m=JSON.parse(localStorage.getItem('yeah-trucks')||'null');if(m)applySlots(m)}catch(e){}
+  syncTrucks();setInterval(syncTrucks,120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncTrucks()})}
 route=render();updateCount();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(route==='map'||route==='vendor')render()});setInterval(updateCount,30000);
 
