@@ -113,6 +113,6 @@ const SLOTS={
 - 攤商頁的「分享」按鈕已經用這個網址。改了店名、介紹或照片後執行：`python3 tools/make-share.py`
 
 ## 14. A 區貨卡車車位（Google 試算表即時更新）
-- `data/vendors.js` 的 `TRUCK_SHEET` 填試算表「發布到網路」的 CSV 網址（檔案 → 共用 → 發布到網路 → 選「車位」工作表、格式選 CSV）。
+- `data/vendors.js` 的 `TRUCK_SHEET` 是試算表的 CSV 網址：`https://docs.google.com/spreadsheets/d/<試算表ID>/gviz/tq?tqx=out:csv&sheet=車位`。試算表要設成「知道連結的任何人」至少可檢視。
 - 試算表第一欄「車位」（A1～A16）、第二欄「攤商名稱」（從下拉選單選）。留白的攤商網頁顯示「位置當天公布」。
-- 網頁每 2 分鐘、以及手機切回網頁時會重新抓；Google 發布本身約有 5 分鐘延遲。抓不到時用上次抓到的結果，再不行用 `SLOTS`。
+- 網頁每 2 分鐘、以及手機切回網頁時會重新抓；試算表一改就讀得到，沒有發布延遲。抓不到時用上次抓到的結果，再不行用 `SLOTS`。

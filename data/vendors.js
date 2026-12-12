@@ -13,8 +13,8 @@ const TRUCKS=[
  ['一口口雞蛋糕','甜點'],['幸福地瓜球','甜點'],['法國道地吉拿棒','甜點'],['甜了點手作甜點','甜點'],['壹壹貳貳紅豆餅','甜點'],
  ['靚百貨襪舖','文創']];
 
-/* 貨卡車車位的 Google 試算表（發布到網路的 CSV 網址）。填了之後以試算表為準，下面的 SLOTS 只在試算表抓不到時使用。 */
-const TRUCK_SHEET='';
+/* 貨卡車車位的 Google 試算表（gviz CSV 網址；試算表要設成「知道連結的任何人」可檢視）。填了之後以試算表為準，下面的 SLOTS 只在試算表抓不到時使用。 */
+const TRUCK_SHEET='https://docs.google.com/spreadsheets/d/1O1_T7joEGCFQYCnEDm7RLMKLWOZetydl/gviz/tq?tqx=out:csv&sheet=%E8%BB%8A%E4%BD%8D';   /* 「A區貨卡車車位」試算表的「車位」分頁 */
 
 const SLOTS={
  'A1':'力正讚好韓式炸雞',  /* ↓ 先照名單順序暫放，當天依實際進場改號碼 */
